@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "feat-*", "UI-*", "fix-*", "chore-*", "claude/**"]
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether this push needs a full run
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci_scope.py >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v6
+        if: steps.scope.outputs.full == 'true' && hashFiles('gradlew') != ''
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+        if: steps.scope.outputs.full == 'true' && hashFiles('gradlew') != ''
+
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.full == 'true' && hashFiles('package.json') != ''
+        with:
+          node-version: 22
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.scope.outputs.full == 'true' && hashFiles('bun.lock', 'bun.lockb') != ''
+
+      - name: Restore the test signing key, if there is one
+        if: steps.scope.outputs.full == 'true'
+        env:
+          KEY: ${{ secrets.CARSIM_TEST_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEY" ]; then
+            echo "$KEY" | base64 -d > "$RUNNER_TEMP/test.keystore"
+            echo "CARSIM_TEST_KEYSTORE=$RUNNER_TEMP/test.keystore" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run all checks
+        if: steps.scope.outputs.full == 'true'
+        env:
+          CARSIM_TEST_KEYSTORE_PASSWORD: ${{ secrets.CARSIM_TEST_KEYSTORE_PASSWORD }}
+        run: bash scripts/check.sh
+
+      - name: Upload the test app
+        if: steps.scope.outputs.full == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: CarSim-test-app
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-reports
+          path: |
+            **/build/reports/
+            **/build/test-results/
+            **/build/outputs/roborazzi/
+          retention-days: 7
+
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Scan history for keys, passwords and tokens
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --redact --verbose

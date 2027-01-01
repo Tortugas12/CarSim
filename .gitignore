@@ -21,3 +21,7 @@ reference/html-game/tests/out/
 *.keystore
 .env
 keystore.properties
+
+# Emulator audit output and Python caches
+test_artifacts/
+__pycache__/
