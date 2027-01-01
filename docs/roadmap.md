@@ -1,24 +1,45 @@
 # CarSim Roadmap
 
-Set on 2027-01-01. CarSim is a working title for an offline Android game about building, tuning, diagnosing and racing cars. The next step is update 2: the electrical system.
+Set on 2027-01-01. CarSim is a working title for an offline Android game about building, tuning, diagnosing and racing cars. The current work is the move from HTML to a native Android app. The electrical system comes next.
 
-The playable version is the [Tuning garage demo](https://claude.ai/artifact/KHMenZ8iHgYH1gsfGHwtCr), which is private to you. The repository link goes here once the repository exists.
+The original is playable as the [Tuning garage demo](https://claude.ai/artifact/KHMenZ8iHgYH1gsfGHwtCr), which is private to you, or by opening `reference/html-game/game/index.html`.
 
 ## Order and status
 
 | Step | What | Status |
 |---|---|---|
 | 1 | Time, key and cold start | Built. Waiting for a playtest on real devices |
+| A | Native Android app | In progress |
 | 2 | Electrical system and diagnosis | Next |
 | 3 | Custom cars and the garage | Planned |
 | 4 | Road course racing by hand | Planned |
 | 5 | Used cars and engine swaps | Planned |
 | 6 | The remaining engine types | Planned |
-| Later | Android app, story expansion, 3D | Undecided |
+| Later | Story expansion, 3D | Undecided |
 
 Each step is one playable update, followed by feedback before the next begins. A step that grows too large gets split.
 
+## Step A: Native Android app
+
+Rebuild everything listed under "Already built" in Kotlin, in stages. Each stage must pass every check, including the emulators, before the next begins.
+
+| Stage | What | Status |
+|---|---|---|
+| 1 | Android foundation and automatic checks | In progress |
+| 2 | Physics and a simple dyno | Planned |
+| 3 | Game logic and saving | Planned |
+| 4 | Engine view | Planned |
+| 5 | Garage: parts, tuning and problems | Planned |
+| 6 | Dyno, gearbox and suspension | Planned |
+| 7 | Racing | Planned |
+| 8 | Sound | Planned |
+| 9 | Full check against the original | Planned |
+
+**Done when:** everything in the original works in the app, and you have played it on your own devices.
+
 ## Already built
+
+This describes the original HTML game.
 
 - Animated engine from the front, side and top, with 36 part categories and 148 options
 - One physics model behind the engine view, the dyno and every race
@@ -91,5 +112,4 @@ Order, from simplest to most complex: flat-four (H4), V6, V8, V10, V12. Release 
 |---|---|
 | Do cold cranking time and the starter sound feel right, and is the replay easy to use? | Before step 2 |
 | Are the green launch and shift zones too easy or too hard? | Before step 4 |
-| Which Android route: wrap the web version, native Kotlin and Compose, or Godot? | After step 4 |
-| Final name, and whether the repository stays private | Before any release |
+| Final name and app ID, and whether the repository stays public | Before any release |

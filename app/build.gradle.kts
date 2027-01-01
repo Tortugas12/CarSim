@@ -1,0 +1,66 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.roborazzi)
+}
+
+// A fixed key lets a new test build install over the old one. See docs/testing.md.
+val testKey = providers.environmentVariable("CARSIM_TEST_KEYSTORE")
+val testKeyPassword = providers.environmentVariable("CARSIM_TEST_KEYSTORE_PASSWORD")
+
+android {
+    namespace = "com.tortugas12.carsim.app"
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
+
+    defaultConfig {
+        applicationId = "com.tortugas12.carsim"
+        minSdk = 29
+        targetSdk = 37
+        versionCode = 1
+        versionName = "0.7.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    if (testKey.isPresent) {
+        signingConfigs.getByName("debug") {
+            storeFile = file(testKey.get())
+            storePassword = testKeyPassword.get()
+            keyAlias = "carsim"
+            keyPassword = testKeyPassword.get()
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+    lint {
+        warningsAsErrors = true
+        // New library releases must not turn an unchanged build red.
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+    }
+    testOptions.unitTests.isIncludeAndroidResources = true
+}
+
+roborazzi { outputDir.set(file("src/test/screenshots")) }
+
+dependencies {
+    implementation(project(":render"))
+    implementation(libs.compose.material3)
+    implementation(libs.activity.compose)
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.lifecycle.runtime.compose)
+    debugImplementation(libs.compose.test.manifest)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.compose.test.junit4)
+
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.test.junit4)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
+}

@@ -1,0 +1,79 @@
+# Code limits for every module. The build fails on any finding.
+# Do not raise a limit to get a change through. Split the code instead.
+config:
+  validation: true
+  warningsAsErrors: true
+  excludes: 'carsim>.*'
+
+carsim:
+  FileTooLong:
+    active: true
+    maxLines: 300
+  LongComposable:
+    active: true
+    maxLines: 60
+  PlatformCodeInCore:
+    active: true
+  UnexplainedSuppression:
+    active: true
+
+complexity:
+  LongMethod:
+    active: true
+    threshold: 41
+    ignoreAnnotated: ['Composable'] # LongComposable covers these
+  LargeClass:
+    active: true
+    threshold: 201
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 11
+    ignoreSimpleWhenEntries: true
+  CognitiveComplexMethod:
+    active: true
+    threshold: 16
+  NestedBlockDepth:
+    active: true
+    threshold: 5
+  LongParameterList:
+    active: true
+    functionThreshold: 7
+    constructorThreshold: 9
+    ignoreDefaultParameters: true
+    ignoreDataClasses: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 16
+    thresholdInClasses: 16
+    thresholdInInterfaces: 16
+    thresholdInObjects: 16
+  ComplexCondition:
+    active: true
+    threshold: 5
+
+style:
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+  MagicNumber:
+    active: true
+    # Drawing coordinates and the parts catalog are tables of numbers. Naming each one would only hide them.
+    excludes: ['**/test/**', '**/androidTest/**', '**/render/src/**', '**/sim/catalog/**']
+    ignorePropertyDeclaration: true
+    ignoreNamedArgument: true
+  ForbiddenComment:
+    active: true
+  UnusedImports:
+    active: true
+  WildcardImport:
+    active: true
+  ReturnCount:
+    active: true
+    max: 4
+    excludeGuardClauses: true
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable']
