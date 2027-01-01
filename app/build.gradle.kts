@@ -40,7 +40,16 @@ android {
         // New library releases must not turn an unchanged build red.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
     }
-    testOptions.unitTests.isIncludeAndroidResources = true
+    testOptions.unitTests {
+        isIncludeAndroidResources = true
+        all {
+            // Robolectric downloads Android itself. Use the same mirror as settings.gradle.kts.
+            it.systemProperty(
+                "robolectric.dependency.repo.url",
+                "https://maven-central.storage-download.googleapis.com/maven2/",
+            )
+        }
+    }
 }
 
 roborazzi { outputDir.set(file("src/test/screenshots")) }

@@ -19,5 +19,7 @@
 - Compose's `hasVisualOverflow` reports short text in a wide row as cut off. `LayoutChecks.kt` measures the lines instead.
 - Compose 1.13 needs Android SDK 37.1 to build. The phone does not need it.
 
+- Maven Central refuses some large test downloads with error 429, both locally and on GitHub. The build asks Google's official mirror first. The setting is in `settings.gradle.kts` and `app/build.gradle.kts`.
+
 ## Known gaps
 - The pages are empty.
