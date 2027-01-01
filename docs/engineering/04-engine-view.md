@@ -31,6 +31,7 @@
 - Compose's test tools hold the page's clock still. That is why those tests call `frame` themselves, and why the emulator test uses UiAutomator, a free library from Google.
 
 ## Known gaps
+- Right after a touch, the first Space press only switches Android to keyboard control. The second one runs. This is how Android treats Space, Tab and the arrows in every app.
 - Sound comes in stage 8.
 - Part close-ups, previews, the problem list and its demonstrations come with the garage in stage 5.
 - The held rpm can only be changed by touch or mouse so far.

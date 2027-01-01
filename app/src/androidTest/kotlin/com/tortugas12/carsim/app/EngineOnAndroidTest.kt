@@ -82,7 +82,9 @@ class EngineOnAndroidTest {
     }
 
     @Test
-    fun theGamepadStartsTheEngineAndTurnsPages() {
+    fun theKeyboardAndGamepadWorkAfterTouch() {
+        // Android keeps the first Space, Tab or arrow after a touch for itself, to switch to keyboard control.
+        device.pressKeyCode(KeyEvent.KEYCODE_TAB)
         device.pressKeyCode(KeyEvent.KEYCODE_SPACE)
         find("Stop")
         device.pressKeyCode(KeyEvent.KEYCODE_BUTTON_R1)
