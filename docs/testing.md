@@ -36,6 +36,9 @@ Saved pictures are in `app/src/test/screenshots/`. Open screens with `showScreen
 The emulators are a small phone (Android 10, 360 dp), a phone (14), a foldable (16), a tablet (16) and a
 resizable desktop screen (14). Each run keeps its screenshot, log and frame times as a download.
 
+The log audit is `scripts/emulator_audit.sh`. It counts only CarSim's own crashes and freezes, because Google's
+apps sometimes stall on a slow emulator.
+
 A push that only changes documentation, on top of a commit that passed, skips the long checks in `verify`.
 
 ## Settings only the owner can change

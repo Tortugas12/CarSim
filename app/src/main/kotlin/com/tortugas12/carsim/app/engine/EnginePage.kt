@@ -1,6 +1,7 @@
 package com.tortugas12.carsim.app.engine
 
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tortugas12.carsim.app.GameStore
 import com.tortugas12.carsim.app.GameViewModel
+import com.tortugas12.carsim.app.garage.PartsMenu
+import com.tortugas12.carsim.app.ui.Settling
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.Look
 import com.tortugas12.carsim.render.Palette
@@ -43,10 +46,12 @@ fun EnginePage(game: GameViewModel, modifier: Modifier = Modifier) {
     RunFrames(game.engine)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val room = PageRoom(maxWidth, maxHeight)
-        when {
-            screen.isMenuOpen -> WithMenu(game, screen, room)
-            room.isWide -> SideBySide(game, screen, room)
-            else -> Stacked(game, screen, room)
+        Settling(screen.isMenuOpen) { isMenuOpen ->
+            when {
+                isMenuOpen -> WithMenu(game, screen, room)
+                room.isWide -> SideBySide(game, screen, room)
+                else -> Stacked(game, screen, room)
+            }
         }
     }
 }
@@ -101,6 +106,10 @@ private fun SideBySide(game: GameViewModel, screen: EngineScreen, room: PageRoom
 @Composable
 private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) {
     val state by game.state.collectAsStateWithLifecycle()
+    val shop by game.garage.screen.collectAsStateWithLifecycle()
+    // Kept while the menu fades away, so that it does not turn into the other menu on its way out.
+    val isShop = remember { shop.isOpen }
+    BackHandler { if (shop.category == null) game.closeMenu() else game.garage.show(null) }
     val engine: @Composable (Modifier) -> Unit = { place ->
         Column(place) {
             Engine(game, showsGauges = false, Modifier.weight(1f).fillMaxWidth())
@@ -108,7 +117,11 @@ private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) 
         }
     }
     val menu: @Composable (Modifier) -> Unit = {
-        StartingMenu(game.engine, state.morning, onClose = { game.engine.openMenu(false) }, it)
+        if (isShop) {
+            PartsMenu(game, onClose = game::closeMenu, it)
+        } else {
+            StartingMenu(game.engine, state.morning, onClose = game::closeMenu, it)
+        }
     }
     if (room.isWide) {
         Row {
@@ -150,6 +163,7 @@ private fun MoreControls(game: GameViewModel, screen: EngineScreen) {
     Row(horizontalArrangement = RowGap) {
         SideButtons(EngineSide.withId(state.preferences.engineSide), onChoose = game::lookFrom)
         Spacer(Modifier.weight(1f))
+        GameButton("Parts", Look.Primary, onClick = game::openShop, isCompact = true)
         GameButton("Starting", Look.Plain, onClick = { game.engine.openMenu(true) }, isCompact = true)
     }
     TimeBar(screen, game.engine)

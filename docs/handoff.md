@@ -5,28 +5,23 @@ Read this first. Keep it short and current: replace old content, do not pile it 
 Last green commit: none yet
 
 ## Current branch
-`claude/friendly-einstein-86qtv8`, in draft [pull request 1](https://github.com/Tortugas12/CarSim/pull/1).
-Only the owner merges it. `main` holds only the original game, license and readme.
+`feat-garage`, from `main`. Version 0.8.0. No pull request yet: create it only after the steps in `AGENTS.md`.
 
 ## Done
-- Stages 1 to 4 of the Android app.
-- The owner's shared rules and checks (`AGENTS.md`, `docs/decisions/0004-shared-rules-and-checks.md`).
+- Stages 1 to 4 and the shared rules are merged into `main`.
+- Stage 5, first step: the parts shop (`docs/engineering/05-garage.md` lists what is left).
 
 ## In progress
-- Getting the new checks to pass. Stage 5 has not been started.
+- Stage 5, the garage.
 
-## Next step: stage 5, the garage
+## Next step: part drawings, then previews and sliders
 **Done when:** a full buy, fit and tune loop works.
 
 **Port from:** `reference/html-game/game/ui-panels.js` and `views.js`. For part close-ups, see `BEST_VIEW` in `ui-panels.js` and `SPAN` in `ui-screens.js`.
 
-**To build:**
-- The parts picker, previews and tuning sliders
-- The problem list, and its demonstrations on the running engine
-- The delivery crate
-- The header: money, story job, undo, career or sandbox, and the menu
+**To build:** see "Still to build" in `docs/engineering/05-garage.md`.
 
-**Already there in `game`:** `garage/` (money, parts, undo, repairs), `career/` (story, bonuses), `faults/FaultFinder`, and `engine/Demonstrations`. Part previews, results after fitting and slider limits still need writing.
+**Already there in `game`:** `career/` (story, bonuses), `faults/FaultFinder` and `engine/Demonstrations`.
 
 ## The stages after that
 
@@ -47,7 +42,8 @@ Each stage ends with green checks, tests, screenshots that were looked at, emula
 
 ## Known problems and what was not tested
 - Nothing has run on the owner's real devices.
-- The rule guard and the release workflow do not run until they are on `main`.
+- The pull request for this branch needs the owner's labels `test-change-approved` (the header changed the saved
+  screen pictures) and `guard-change-approved` (the emulator audit changed).
 - The shared rules ask for animated transitions. Stages 1 to 4 have not been reviewed against that rule.
 
 ## Lessons that save time

@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.tortugas12.carsim.app.engine.EngineStation
+import com.tortugas12.carsim.app.garage.Garage
 import com.tortugas12.carsim.game.GameState
 import com.tortugas12.carsim.game.save.SaveFile
 import kotlinx.coroutines.CoroutineDispatcher
@@ -28,6 +29,7 @@ class GameViewModel(app: Application, random: Random) : AndroidViewModel(app), G
     override val state: StateFlow<GameState> = current.asStateFlow()
 
     val engine = EngineStation(this, random)
+    val garage = Garage(this)
 
     override fun update(action: (GameState) -> GameState) = current.update(action)
 
@@ -36,8 +38,21 @@ class GameViewModel(app: Application, random: Random) : AndroidViewModel(app), G
     }
 
     fun open(section: Section) {
-        if (section != Section.Engine) engine.leave()
+        if (section != Section.Engine) {
+            garage.close()
+            engine.leave()
+        }
         prefer { it.copy(page = section.id) }
+    }
+
+    fun openShop() {
+        garage.open()
+        engine.openMenu(true)
+    }
+
+    fun closeMenu() {
+        garage.close()
+        engine.openMenu(false)
     }
 
     /** Saves before returning. Android may close the app right after it leaves the screen. */

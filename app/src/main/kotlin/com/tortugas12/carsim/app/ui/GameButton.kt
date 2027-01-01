@@ -18,6 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tortugas12.carsim.render.Palette
 import com.tortugas12.carsim.render.Saira
 
 /** The one button style used everywhere, tall enough for a thumb. */
@@ -39,7 +40,13 @@ fun GameButton(
             enabled = enabled,
             shape = RoundedCornerShape(6.dp),
             border = BorderStroke(1.dp, look.border),
-            colors = ButtonDefaults.buttonColors(containerColor = look.background, contentColor = look.text),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = look.background,
+                contentColor = look.text,
+                // Still readable while it cannot be pressed.
+                disabledContainerColor = Palette.Raised,
+                disabledContentColor = Palette.Dim,
+            ),
             contentPadding = PaddingValues(horizontal = if (isCompact) 7.dp else 14.dp, vertical = 4.dp),
             modifier = modifier
                 .defaultMinSize(minWidth = 42.dp, minHeight = if (isCompact) 44.dp else 48.dp)
