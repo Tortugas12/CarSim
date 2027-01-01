@@ -8,7 +8,7 @@ Work stopped after stage 4, at the owner's request.
 - Stages 1 to 4 of the Android app are built. Stage 5, the garage, has not been started.
 - Everything is on the branch `claude/friendly-einstein-86qtv8`, in [pull request 1](https://github.com/Tortugas12/CarSim/pull/1), which is a draft. Only the owner merges it.
 - `main` holds only the original game, license and readme.
-- **Stage 4 is not confirmed yet.** Its emulator runs failed or hung at first, and a fix to the emulator test was pushed. Look at the checks on the newest commit of the pull request. If all are green, mark stage 4 Done in `docs/roadmap.md` and tick it in the pull request. If not, fix that before starting stage 5.
+- All checks passed for stage 4, including all three emulators, on commit `5bcc25a`. Commits after it change only documentation.
 
 ## Next: stage 5, the garage
 **Done when:** a full buy, fit and tune loop works.

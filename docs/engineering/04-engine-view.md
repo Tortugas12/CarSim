@@ -21,6 +21,11 @@
 ## A mistake the emulator led to
 - With a keyboard, Android gives the first button focus, and Space then pressed that button instead of running the engine. Our keys now come before the buttons, and Enter presses the focused one. `KeyboardTest` covers it.
 
+## What the emulators taught
+- `ActivityScenario` waits for an app to have nothing left to do. A running engine never does, so the test opens the app itself.
+- Android keeps the first Space, Tab or arrow after a touch, to switch to keyboard control.
+- The smallest screen shows less of a page, so a test should only look for what is visible there.
+
 ## Changed from the original
 - On wide screens all buttons are on the right, under the graph. On a handheld this leaves room for the engine.
 - A thin light edge around the front intercooler is now dark. In the original it was left over from the part drawn before it.
