@@ -22,6 +22,9 @@ sleep 5
 adb exec-out screencap -p > "$out/first-screen.png"
 adb shell dumpsys gfxinfo "$app" > "$out/frame-times.txt"
 
+echo "Frame times after opening the app:"
+grep -E "Total frames|Janky frames|percentile" "$out/frame-times.txt" | head -8
+
 if adb logcat -d | grep -A 20 "FATAL EXCEPTION" | grep -q "Process: $app"; then
   echo "The app crashed. See logcat.txt."
   result=1

@@ -14,12 +14,65 @@ CarSim is a native Android game in Kotlin and Jetpack Compose. It is being rebui
 
 `sim` and `game` contain no Android code. Their tests run in seconds without a phone, and a custom rule keeps it that way.
 
+## Physics
+
+A `Build` is one car: the option fitted in each category, and its `Tune`. Builds never change. Fitting a part or moving a setting makes a new one.
+
+| Ask | Get |
+|---|---|
+| `EngineModel(build).point(...)` | One full-throttle point: torque, boost, mixture, knock, misfire, loads and damage |
+| `Dyno.pull(build)` | A dyno sweep at the wheels |
+| `Starting.startUp(build, celsius)` and `Starting.spark(build)` | Cranking, cold idle, and spark at each plug |
+| `Driveline.shares(build)` | Power lost in each part of the driveline |
+| `limitsOf(build)` and `effectiveTune(build)` | Which settings are unlocked, and the values in force |
+| `build.fit(category, option)` | The car with a part fitted and its settings carried over sensibly |
+| `Chassis.of(build)` | Cornering grip, balance, roll and load on each tire |
+| `Races.run(build, track)` | A whole simulated race |
+| `DragRace` | The hands-on drag race |
+| `Races.odds(build, rival)` | The estimate behind the readiness meter |
+
+Inside `sim`: `catalog` holds parts, rivals, presets and tracks. `engine`, `chassis` and `race` hold the physics. Numbers in the physics have names at the top of each file, so a value can be tuned without reading the formula.
+
+## How to add things
+
+**A part option:** add a `PartOption` at the end of its category in `sim/.../catalog/`. Never put it in between, because saves store positions. Then update `docs/parts-and-rivals.md`.
+
+**A part category:** add its numbers to `PartSpec.kt` or `DrivePartSpec.kt`, its options to a catalog file, and the category to the end of `Catalog.categories`.
+
+**A rival:** add it to `SeriousRivals.kt` and to the list in `Rivals.kt`.
+
+**A track:** add its corner points to `Tracks.kt` and to `Tracks.all`.
+
+**A setting:** add it to `Setting.kt`, and its limits to `Limits.kt`.
+
+## Values to replace for other engines and cars
+
+| Fixed today | Where |
+|---|---|
+| Displacement of 2.389 L | `AirPath.kt` |
+| Four injectors | `FuelSystem.kt` |
+| Four plugs | `Starting.kt` |
+| Weight of 1,245 kg plus driver | `Build.kt` |
+| Wheelbase, track width and 55% front weight | `Chassis.kt` and `CorneringBody.kt` |
+| Rear-wheel drive grip | `RaceStep.kt` and `DragRace.kt` |
+
+## Outline for the electrical system
+
+1. Add battery, alternator, starter and wiring categories.
+2. Write the electrical model in a new `sim/.../electrics/` package: demand, alternator output by rpm, charge, and voltage at each test point.
+3. Give `Conditions` a voltage that scales spark strength and fuel pump flow. At normal voltage, results must match today's.
+4. Give `Starting.startUp` a voltage that scales cranking speed and time to catch.
+5. Save battery charge and part wear for each car.
+6. Add voltage to the gauges, the new symptoms, and the multimeter.
+7. Test each fault: its symptom, its readings, and both clearing after the repair.
+
 ## Other folders
 
 | Path | Contents |
 |---|---|
 | `config/detekt/detekt.yml` | Every code limit |
 | `gradle/libs.versions.toml` | The version of every tool and library |
+| `tools/reference/` | Records answers from the original game |
 | `scripts/` | The documentation check and the emulator run |
 | `.github/workflows/` | What GitHub runs on each push |
 | `docs/engineering/` | A record of each stage of work |

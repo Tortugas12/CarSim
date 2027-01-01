@@ -2,6 +2,7 @@ package com.tortugas12.carsim.app
 
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -27,13 +28,15 @@ private val Body = TextStyle(
     fontWeight = FontWeight.Medium,
     fontSize = 16.sp,
     lineHeight = 1.4.em,
-    color = Palette.Ink,
 )
 
 /** The dark workshop look used by every screen. */
 @Composable
 fun CarSimTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = Colors) {
-        CompositionLocalProvider(LocalTextStyle provides Body, content = content)
+        // Surface sets the background and the text color that goes with it. Buttons then set their own.
+        Surface(color = Palette.Background, contentColor = Palette.Ink) {
+            CompositionLocalProvider(LocalTextStyle provides Body, content = content)
+        }
     }
 }

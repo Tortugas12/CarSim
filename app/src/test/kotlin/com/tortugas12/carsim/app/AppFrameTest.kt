@@ -9,11 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
@@ -32,7 +30,7 @@ class AppFrameTest(private val device: String, private val qualifiers: String) {
         RuntimeEnvironment.setQualifiers(qualifiers)
         compose.setContent { CarSimTheme { CarSimApp() } }
         compose.assertLayoutRules()
-        compose.onRoot().captureRoboImage("src/test/screenshots/frame_$device.png")
+        compose.takePicture("frame_$device")
     }
 
     @Test

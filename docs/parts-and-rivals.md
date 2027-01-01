@@ -1,6 +1,6 @@
 # CarSim Parts and Rivals
 
-The game has 36 part categories and 148 options. This list is generated from the game code, so update it after changing `parts.js` or `rivals.js`.
+The game has 36 part categories and 148 options. Update it after changing anything in `sim/.../catalog/`.
 
 ## Parts
 

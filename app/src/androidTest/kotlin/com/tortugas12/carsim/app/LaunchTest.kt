@@ -2,8 +2,10 @@ package com.tortugas12.carsim.app
 
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import org.junit.Test
 
@@ -24,5 +26,14 @@ class LaunchTest {
         compose.onNodeWithText("Dyno").performClick()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText("Dyno").assertIsSelected()
+    }
+
+    @Test
+    fun theDynoRunsTheSamePhysicsOnAndroid() {
+        compose.onNodeWithText("Dyno").performClick()
+        compose.onNodeWithText("Run the dyno").performScrollTo().performClick()
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText("117 whp").fetchSemanticsNodes().isNotEmpty()
+        }
     }
 }

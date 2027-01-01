@@ -41,8 +41,22 @@ Open the red check on GitHub and go to the failed step.
 |---|---|
 | `[LongMethod]`, `[FileTooLong]` and similar | Code passed a size limit. Split it |
 | `... is cut off`, `... is off the side of the screen` | A screen doesn't fit the device in the test's name |
+| `... is hard to read` | Text is too close in color to what is behind it |
+| `... has no size` | A drawing collapsed to nothing |
+| `build 12 ... [3]: 1.5 became 1.6` | The physics no longer matches the original. See below |
 | `CHANGELOG.md was not updated` | The branch is missing documentation |
 | Roborazzi comparison failure | A screen looks different. The `reports` download shows old and new side by side |
+
+## Physics compared with the original
+
+`sim/src/test/resources/physics-reference.json` holds the original game's answers for 461 cars: every preset, rival and single part, and 300 random builds. The Kotlin physics must match to about nine digits.
+
+- **If you did not mean to change the physics,** a failure is a bug.
+- **If you did,** the original is no longer the right answer for what changed. Agree the new numbers with the owner, replace that comparison with tests of the new behavior, and record the decision in `docs/decisions/`.
+
+`CareerPacingTest` plays a whole career and expects 43 races. Check it after changing prices, rivals or power.
+
+To make the file again from the original, run `node tools/reference/export-physics.js`.
 
 ## Installing a test build on your phone
 

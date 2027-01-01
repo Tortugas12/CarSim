@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tortugas12.carsim.app.dyno.DynoPage
 import com.tortugas12.carsim.render.Palette
 
 /** The frame around every page: header, the page itself and the bottom bar. */
@@ -27,7 +28,10 @@ fun CarSimApp(modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
         Header()
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text("${section.title} page is being built", color = Palette.Dim)
+            when (section) {
+                Section.Dyno -> DynoPage()
+                else -> Text("${section.title} page is being built", color = Palette.Dim)
+            }
         }
         SectionBar(section, onSelect = { section = it })
     }

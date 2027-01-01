@@ -8,6 +8,7 @@ object Palette {
     val Bay = Color(0xFF1C1F20)
     val Raised = Color(0xFF272B2C)
     val Line = Color(0xFF3A4041)
+    val Grid = Color(0xFF2F3536)
     val Ink = Color(0xFFF1ECE0)
     val Dim = Color(0xFFADAEA6)
     val Red = Color(0xFFFF5130)
