@@ -10,21 +10,20 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tortugas12.carsim.app.dyno.DynoPage
 import com.tortugas12.carsim.render.Palette
 
 /** The frame around every page: header, the page itself and the bottom bar. */
 @Composable
-fun CarSimApp(modifier: Modifier = Modifier) {
-    var section by rememberSaveable { mutableStateOf(Section.Engine) }
+fun CarSimApp(game: GameViewModel, modifier: Modifier = Modifier) {
+    val state by game.state.collectAsStateWithLifecycle()
+    val section = Section.withId(state.preferences.page)
     Column(modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
         Header()
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -33,7 +32,7 @@ fun CarSimApp(modifier: Modifier = Modifier) {
                 else -> Text("${section.title} page is being built", color = Palette.Dim)
             }
         }
-        SectionBar(section, onSelect = { section = it })
+        SectionBar(section, onSelect = { chosen -> game.prefer { it.copy(page = chosen.id) } })
     }
 }
 

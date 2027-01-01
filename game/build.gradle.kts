@@ -6,5 +6,6 @@ kotlin { jvmToolchain(21) }
 
 dependencies {
     api(project(":sim"))
-    testImplementation(libs.junit)
+    implementation(libs.serialization.json)
+    testImplementation(testFixtures(project(":sim")))
 }

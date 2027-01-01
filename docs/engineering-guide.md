@@ -33,6 +33,27 @@ A `Build` is one car: the option fitted in each category, and its `Tune`. Builds
 
 Inside `sim`: `catalog` holds parts, rivals, presets and tracks. `engine`, `chassis` and `race` hold the physics. Numbers in the physics have names at the top of each file, so a value can be tuned without reading the formula.
 
+## The game
+
+`GameState` is the whole saved game: a career car, a sandbox car and how the player left the screens. It never changes. `GameViewModel.change { ... }` swaps in a new one and saves it.
+
+| Package in `game` | What it does |
+|---|---|
+| `garage` | One car with its money, parts and wear. Buying, selling, undo, failures and repairs |
+| `career` | Story jobs, which rivals are open, purses and the speed shop's bonuses |
+| `faults` | `FaultFinder.check(build)` lists everything wrong with a car, in the player's words |
+| `engine` | The live engine: key, starting, heat, wear, runs, recording and replay |
+| `dyno` | One dyno pull in real time |
+| `race` | `RoadRace` and `DragSession`, run one frame at a time |
+| `save` | Reading and writing the save file |
+
+**The live engine.** `EngineRoom` holds everything on the engine screen. `EngineControls` is what the player can do. `EngineLoop.tick(seconds)` moves it one frame and returns the wear to add to the car. Sounds are only asked for, as `SoundCue`. What they sound like is decided in `app`.
+
+**Saves.** The file is `career.json` in the app's private storage, with the original game's names and part numbers. Loading replaces anything missing or impossible and keeps the rest. A file that can't be read at all is kept as `career.unreadable.json`.
+
+- Never rename a saved field, reorder part options or change an id.
+- A new saved value needs a default, because older saves won't have it. Add it to `SaveWriter.kt`, `SaveReader.kt` and `SaveTest.kt`.
+
 ## How to add things
 
 **A part option:** add a `PartOption` at the end of its category in `sim/.../catalog/`. Never put it in between, because saves store positions. Then update `docs/parts-and-rivals.md`.
@@ -43,6 +64,10 @@ Inside `sim`: `catalog` holds parts, rivals, presets and tracks. `engine`, `chas
 
 **A track:** add its corner points to `Tracks.kt` and to `Tracks.all`.
 
+**A story job:** add it to the end of `Story.jobs`. Saves store the position.
+
+**A fault:** add it to `Fault.kt`, and write how to recognize it in one of the files in `faults/`.
+
 **A setting:** add it to `Setting.kt`, and its limits to `Limits.kt`.
 
 ## Values to replace for other engines and cars
@@ -52,6 +77,7 @@ Inside `sim`: `catalog` holds parts, rivals, presets and tracks. `engine`, `chas
 | Displacement of 2.389 L | `AirPath.kt` |
 | Four injectors | `FuelSystem.kt` |
 | Four plugs | `Starting.kt` |
+| Firing order and idle speeds | `Cylinders.kt` and `EngineCar.kt` in `game/engine` |
 | Weight of 1,245 kg plus driver | `Build.kt` |
 | Wheelbase, track width and 55% front weight | `Chassis.kt` and `CorneringBody.kt` |
 | Rear-wheel drive grip | `RaceStep.kt` and `DragRace.kt` |

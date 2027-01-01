@@ -58,6 +58,17 @@ Open the red check on GitHub and go to the failed step.
 
 To make the file again from the original, run `node tools/reference/export-physics.js`.
 
+## Game rules compared with the original
+
+`game/src/test/resources/game-reference.json` does the same for everything above the physics. It was recorded by running the original's own code without a browser:
+
+- Eight engine sessions with cold starts, runs, replays, held rpm, fault demonstrations and one destroyed engine, compared every fifth of a second
+- Every problem found on 461 cars, word for word, with the repair cost
+- Five road races and four drag races with the same choices at the same moments
+- Five dyno pulls with their bonuses, and the whole story text
+
+Random numbers are replaced by one fixed value in both versions. To record it again, run `node tools/reference/export-game.js`.
+
 ## Installing a test build on your phone
 
 1. Open the newest green **Checks** run on GitHub and download **CarSim-test-app**.

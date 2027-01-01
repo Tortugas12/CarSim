@@ -13,6 +13,17 @@ import com.tortugas12.carsim.sim.engine.Starting
 import com.tortugas12.carsim.sim.race.DragMistakes
 import com.tortugas12.carsim.sim.race.DragRace
 import com.tortugas12.carsim.sim.race.Races
+import com.tortugas12.carsim.sim.reference.assertSame
+import com.tortugas12.carsim.sim.reference.flag
+import com.tortugas12.carsim.sim.reference.list
+import com.tortugas12.carsim.sim.reference.number
+import com.tortugas12.carsim.sim.reference.numbers
+import com.tortugas12.carsim.sim.reference.numbersOrNull
+import com.tortugas12.carsim.sim.reference.obj
+import com.tortugas12.carsim.sim.reference.text
+import com.tortugas12.carsim.sim.reference.toBuild
+import com.tortugas12.carsim.sim.reference.toTune
+import com.tortugas12.carsim.sim.reference.whole
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.int
@@ -33,7 +44,7 @@ class PhysicsMatchesOriginalTest {
         assertEquals(name, want.obj("limits").keys, limits.keys.map { it.id }.toSet())
         want.obj("limits").forEach { (id, range) ->
             val got = limits.getValue(checkNotNull(Setting.find(id)))
-            Reference.same("$name $id", range.numbers(), listOf(got.low, got.high))
+            assertSame("$name $id", range.numbers(), listOf(got.low, got.high))
         }
         assertEquals(name, want.obj("effective").toTune(), effectiveTune(build))
     }
@@ -45,7 +56,7 @@ class PhysicsMatchesOriginalTest {
             val at = point.getValue("at").numbersOrNull()
             val rpm = checkNotNull(at[0])
             val got = engine.point(Conditions(rpm, spool = at[1], checkNotNull(at[2]), checkNotNull(at[3])))
-            Reference.same("$name at $rpm", point.getValue("n").numbers(), got.numbers())
+            assertSame("$name at $rpm", point.getValue("n").numbers(), got.numbers())
             assertEquals("$name at $rpm", point.text("weak"), got.weakestPart.id)
             assertEquals("$name at $rpm", point.flag("choke"), got.turboOutOfAir)
         }
@@ -63,9 +74,9 @@ class PhysicsMatchesOriginalTest {
             pull.points.size.toDouble(), pull.peakPower.horsepower, pull.peakPower.rpm,
             pull.peakTorque.torque, pull.peakTorque.rpm, pull.points.count { it.clutchSlips }.toDouble(),
         )
-        Reference.same("$name pull", want.getValue("pull").numbers(), got)
+        assertSame("$name pull", want.getValue("pull").numbers(), got)
         val totals = listOf(Driveline.efficiency(build), build.mass)
-        Reference.same("$name totals", listOf(want.number("drive"), want.number("mass")), totals)
+        assertSame("$name totals", listOf(want.number("drive"), want.number("mass")), totals)
     }
 
     @Test
@@ -77,9 +88,9 @@ class PhysicsMatchesOriginalTest {
                 got.rollCenterFront, got.rollCenterRear, got.mass, got.roll, got.shownG, got.frontRollShare,
                 got.bestCamber,
             )
-            Reference.same("$name chassis", expected.jsonObject.getValue("n").numbers(), numbers)
-            Reference.same("$name front", expected.jsonObject.getValue("F").numbers(), got.front.numbers())
-            Reference.same("$name rear", expected.jsonObject.getValue("R").numbers(), got.rear.numbers())
+            assertSame("$name chassis", expected.jsonObject.getValue("n").numbers(), numbers)
+            assertSame("$name front", expected.jsonObject.getValue("F").numbers(), got.front.numbers())
+            assertSame("$name rear", expected.jsonObject.getValue("R").numbers(), got.rear.numbers())
         }
     }
 
@@ -90,16 +101,16 @@ class PhysicsMatchesOriginalTest {
         listOf(-10.0, 20.0, 88.0).zip(want.list("startup")).forEach { (celsius, expected) ->
             val got = Starting.startUp(build, celsius)
             val numbers = listOf(got.crankingRpm, got.secondsToCatch, got.extraIdle, got.roughness)
-            Reference.same("$name at $celsius C", expected.numbers(), numbers)
+            assertSame("$name at $celsius C", expected.numbers(), numbers)
         }
-        Reference.same("$name spark", want.getValue("spark").numbers(), Starting.spark(build))
+        assertSame("$name spark", want.getValue("spark").numbers(), Starting.spark(build))
     }
 
     @Test
     fun `whole races match`() = eachBuild { name, want, build ->
         want.obj("runs").forEach { (track, end) ->
             val got = Races.run(build, checkNotNull(Tracks.find(track)), want.number("drv"))
-            Reference.same("$name on $track", end.numbers(), got.numbers())
+            assertSame("$name on $track", end.numbers(), got.numbers())
         }
     }
 
@@ -108,13 +119,13 @@ class PhysicsMatchesOriginalTest {
         val build = want.toBuild()
         val track = checkNotNull(Tracks.find(want.text("track")))
         val plan = checkNotNull(DragRace.prepare(build, track).drag)
-        Reference.same("drag $index launch", listOf(want.number("ideal")), listOf(plan.idealLaunch))
+        assertSame("drag $index launch", listOf(want.number("ideal")), listOf(plan.idealLaunch))
         assertEquals(want.flag("lc"), plan.hasLaunchControl)
         val windows = plan.shifts.flatMap { listOf(it.best, it.from, it.to) }
-        Reference.same("drag $index shifts", want.list("win").flatMap { it.numbers() }, windows)
+        assertSame("drag $index shifts", want.list("win").flatMap { it.numbers() }, windows)
         val (launch, shift, late) = want.getValue("off").numbers()
         val end = Races.dragPass(build, track, DragMistakes(launch, shift, late))
-        Reference.same("drag $index end", want.getValue("end").numbers(), end.numbers())
+        assertSame("drag $index end", want.getValue("end").numbers(), end.numbers())
     }
 
     @Test
@@ -124,7 +135,7 @@ class PhysicsMatchesOriginalTest {
             val name = "${want.text("build")} against ${want.text("rival")}"
             val got = Races.odds(builds.getValue(want.text("build")), checkNotNull(Rivals.find(want.text("rival"))))
             val numbers = listOf(got.gap, got.percent, got.rivalTime, got.yourTime, Races.rematchShare(got.percent))
-            Reference.same(name, want.getValue("n").numbers(), numbers)
+            assertSame(name, want.getValue("n").numbers(), numbers)
             assertEquals(name, want.whole("level"), got.outlook.ordinal)
         }
     }
@@ -136,7 +147,7 @@ class PhysicsMatchesOriginalTest {
             val got = Races.timeLost(builds.getValue(want.text("build")), checkNotNull(Tracks.find(want.text("track"))))
             val rows = want.list("rows").map { it.jsonArray }
             assertEquals(rows.map { it[0].jsonPrimitive.content }, got.map { it.holdup.id })
-            Reference.same(want.text("build"), rows.map { it[1].jsonPrimitive.double }, got.map { it.seconds })
+            assertSame(want.text("build"), rows.map { it[1].jsonPrimitive.double }, got.map { it.seconds })
         }
     }
 

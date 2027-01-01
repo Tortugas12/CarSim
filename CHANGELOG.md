@@ -7,6 +7,8 @@ The newest changes come first.
 - Started the Android app in Kotlin and Jetpack Compose. It opens, shows the workshop frame and switches between the five pages.
 - Moved all parts, rivals, tracks and physics to Kotlin. Every result matches the original game.
 - Added a simple dyno for the five ready-made cars.
+- Moved the career, story, shop rules, problems, engine behavior and races to Kotlin. They match recordings of the original game.
+- Added saving. The app reopens on the page you left, and a damaged save never stops it from starting.
 - Added size limits for files, classes and functions that fail the build.
 - Added automatic checks on GitHub, including play-throughs on three emulated devices.
 

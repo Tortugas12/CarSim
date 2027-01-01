@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ActivityScenario
 import org.junit.Rule
 import org.junit.Test
 
@@ -26,6 +27,15 @@ class LaunchTest {
         compose.onNodeWithText("Dyno").performClick()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText("Dyno").assertIsSelected()
+    }
+
+    @Test
+    fun theOpenPageSurvivesClosingTheApp() {
+        compose.onNodeWithText("Suspension").performClick()
+        compose.activityRule.scenario.close()
+        ActivityScenario.launch(MainActivity::class.java).use {
+            compose.onNodeWithText("Suspension").assertIsSelected()
+        }
     }
 
     @Test

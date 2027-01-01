@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
@@ -24,11 +25,12 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AppFrameTest(private val device: String, private val qualifiers: String) {
     @get:Rule val compose = createComposeRule()
+    private val game by lazy { GameViewModel(RuntimeEnvironment.getApplication()) }
 
     @Test
     fun frameFitsTheScreen() {
         RuntimeEnvironment.setQualifiers(qualifiers)
-        compose.showScreen { CarSimApp() }
+        compose.showScreen { CarSimApp(game) }
         compose.assertLayoutRules()
         compose.takePicture("frame_$device")
     }
@@ -36,11 +38,19 @@ class AppFrameTest(private val device: String, private val qualifiers: String) {
     @Test
     fun everyPageOpens() {
         RuntimeEnvironment.setQualifiers(qualifiers)
-        compose.showScreen { CarSimApp() }
+        compose.showScreen { CarSimApp(game) }
         Section.entries.forEach {
             compose.onNodeWithText(it.title).performClick()
             compose.onNodeWithText(it.title).assertIsSelected()
         }
+    }
+
+    @Test
+    fun theOpenPageIsSaved() {
+        game.prefer { it.copy(page = Section.Race.id) }
+        game.saveNow()
+        val reopened = GameViewModel(RuntimeEnvironment.getApplication())
+        assertEquals(Section.Race.id, reopened.state.value.preferences.page)
     }
 
     @Test

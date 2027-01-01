@@ -5,6 +5,14 @@ import com.tortugas12.carsim.sim.catalog.Presets
 import com.tortugas12.carsim.sim.catalog.Rivals
 import com.tortugas12.carsim.sim.catalog.Tracks
 import com.tortugas12.carsim.sim.race.Track
+import com.tortugas12.carsim.sim.reference.assertSame
+import com.tortugas12.carsim.sim.reference.flag
+import com.tortugas12.carsim.sim.reference.list
+import com.tortugas12.carsim.sim.reference.numbers
+import com.tortugas12.carsim.sim.reference.obj
+import com.tortugas12.carsim.sim.reference.text
+import com.tortugas12.carsim.sim.reference.toBuild
+import com.tortugas12.carsim.sim.reference.whole
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -38,9 +46,9 @@ class CatalogMatchesOriginalTest {
         assertEquals(want.flag("closed") to want.flag("map"), track.isLoop to track.hasCorners)
         val every40th = track.points.filterIndexed { i, _ -> i % 40 == 0 }
         val road = every40th.flatMap { listOf(it.x, it.y) }
-        Reference.same("${track.id} road", want.list("xy").flatMap { it.numbers() }, road)
+        assertSame("${track.id} road", want.list("xy").flatMap { it.numbers() }, road)
         val bends = track.curvature.filterIndexed { i, _ -> i % 40 == 0 }
-        Reference.same("${track.id} bends", want.getValue("k").numbers(), bends)
+        assertSame("${track.id} bends", want.getValue("k").numbers(), bends)
     }
 
     @Test

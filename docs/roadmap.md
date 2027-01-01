@@ -27,8 +27,8 @@ Rebuild everything listed under "Already built" in Kotlin, in stages. Each stage
 |---|---|---|
 | 1 | Android foundation and automatic checks | Done |
 | 2 | Physics and a simple dyno | Done |
-| 3 | Game logic and saving | Next |
-| 4 | Engine view | Planned |
+| 3 | Game logic and saving | Done |
+| 4 | Engine view | Next |
 | 5 | Garage: parts, tuning and problems | Planned |
 | 6 | Dyno, gearbox and suspension | Planned |
 | 7 | Racing | Planned |

@@ -1,11 +1,11 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    `java-test-fixtures`
 }
 
 kotlin { jvmToolchain(21) }
 
 dependencies {
-
-    testImplementation(libs.junit)
-    testImplementation(libs.serialization.json)
+    testFixturesApi(libs.junit)
+    testFixturesApi(libs.serialization.json)
 }

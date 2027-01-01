@@ -59,7 +59,7 @@ style:
   MagicNumber:
     active: true
     # Drawing coordinates and the parts catalog are tables of numbers. Naming each one would only hide them.
-    excludes: ['**/test/**', '**/androidTest/**', '**/render/src/**', '**/sim/catalog/**']
+    excludes: ['**/test/**', '**/testFixtures/**', '**/androidTest/**', '**/render/src/**', '**/sim/catalog/**']
     ignoreNumbers: ['-1', '0', '0.5', '1', '2', '3', '1000']
     ignorePropertyDeclaration: true
     ignoreEnums: true
