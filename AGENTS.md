@@ -4,6 +4,7 @@ This file is the single source of rules for every coding agent, including Claude
 
 CarSim is a native Android game in Kotlin and Jetpack Compose. Before you start, read:
 
+- `docs/handoff.md`: where the work stopped and what to do next
 - `docs/roadmap.md`: what comes next
 - `docs/game-design.md`: how the game should feel
 - `docs/engineering-guide.md`: how the code is organized
@@ -22,7 +23,7 @@ Before you hand over any branch, update all of these in that same branch:
 
 1. `CHANGELOG.md`: what changed, in plain language.
 2. `docs/engineering/`: the record for this piece of work. Add a new numbered file for a new roadmap step.
-3. `docs/roadmap.md`: the status of the step, and what is next.
+3. `docs/roadmap.md`: the status of the step, and what is next. Also `docs/handoff.md`: where things stand now.
 4. Every other document the change made wrong: `README.md`, `docs/engineering-guide.md`, `docs/testing.md`, `docs/game-design.md` and `docs/parts-and-rivals.md`.
 5. `docs/decisions/`: a short record for any choice that would be hard to undo.
 6. This file, if a rule changed.

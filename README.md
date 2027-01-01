@@ -18,6 +18,7 @@ It is a native Android app in Kotlin and Jetpack Compose, for Android 10 and lat
 
 **Documents**
 - `AGENTS.md`: the rules every coding agent follows
+- `docs/handoff.md`: where the work stopped and what to do next
 - `docs/roadmap.md`: what is built and what comes next
 - `docs/game-design.md`: how the game should feel and the rules it follows
 - `docs/engineering-guide.md`: how the code is organized
