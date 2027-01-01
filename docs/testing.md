@@ -69,6 +69,18 @@ To make the file again from the original, run `node tools/reference/export-physi
 
 Random numbers are replaced by one fixed value in both versions. To record it again, run `node tools/reference/export-game.js`.
 
+## Engine drawings compared with the original
+
+`render/src/test/resources/pictures/` holds 24 pictures drawn by the original game: three sides of the engine in eight states. The Kotlin drawings may differ clearly in at most 1% of the pixels. After a failure, look at the new pictures in `render/build/pictures/`.
+
+If you change how a part looks on purpose, the original is no longer right for that picture. Agree the change with the owner, then copy the new picture over the old one.
+
+To record the originals again, run `node tools/reference/export-pictures.js`. It needs Playwright and Chromium.
+
+## Tests of moving screens
+
+Compose tests hold the engine page's clock still, so each test calls `game.engine.frame(seconds)` to move the engine. `EngineOnAndroidTest` plays the real thing on an emulator, in real time.
+
 ## Installing a test build on your phone
 
 1. Open the newest green **Checks** run on GitHub and download **CarSim-test-app**.

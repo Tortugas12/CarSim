@@ -49,12 +49,30 @@ Inside `sim`: `catalog` holds parts, rivals, presets and tracks. `engine`, `chas
 
 **The live engine.** `EngineRoom` holds everything on the engine screen. `EngineControls` is what the player can do. `EngineLoop.tick(seconds)` moves it one frame and returns the wear to add to the car. Sounds are only asked for, as `SoundCue`. What they sound like is decided in `app`.
 
+**The engine page.** `EngineStation` in `app/engine` owns the engine. Each frame it moves the engine on, adds the wear to the car and updates `EngineScreen`, which holds what the buttons show. `GameInput` handles the keyboard and gamepad.
+
 **Saves.** The file is `career.json` in the app's private storage, with the original game's names and part numbers. Loading replaces anything missing or impossible and keeps the rest. A file that can't be read at all is kept as `career.unreadable.json`.
 
 - Never rename a saved field, reorder part options or change an id.
 - A new saved value needs a default, because older saves won't have it. Add it to `SaveWriter.kt`, `SaveReader.kt` and `SaveTest.kt`.
 
+## Drawings
+
+Drawings live in `render` and never decide anything. They draw the state they are given.
+
+| Piece | What it does |
+|---|---|
+| `Pen` | Draws shapes, pipes and words. `pen.part(category) { ... }` marks what belongs to a part, so the part can be drawn again by itself to make it glow |
+| `EngineDrawing` | One side of the engine: `FrontView`, `SideView` or `TopView`. `places` says where each part is, for labels |
+| `EngineScene` | Everything the drawings need to know about one moment |
+| `StageLayout` | Where the engine and gauges go for a given screen size |
+| `EngineStage` and `RevGraph` | The two composables that the engine page shows |
+
+Coordinates inside an engine drawing are the original's. Coordinates in gauges and graphs are in dp.
+
 ## How to add things
+
+**A part's drawing:** draw it inside `part(category) { ... }` in each view where it can be seen, and add its place to `places`. `Build.colorOf(category)` gives the color of its level.
 
 **A part option:** add a `PartOption` at the end of its category in `sim/.../catalog/`. Never put it in between, because saves store positions. Then update `docs/parts-and-rivals.md`.
 

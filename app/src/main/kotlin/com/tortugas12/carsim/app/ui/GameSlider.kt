@@ -1,0 +1,41 @@
+package com.tortugas12.carsim.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.tortugas12.carsim.render.Palette
+
+/** A slider with a thumb wide enough for a finger. [name] is read aloud. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GameSlider(
+    name: String,
+    value: Float,
+    onChange: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+    range: ClosedFloatingPointRange<Float> = 0f..1f,
+) {
+    val state = remember(range) { SliderState(value, trackRange = range) }
+    // The value can also change by other means, such as the buttons beside the slider.
+    SideEffect { if (!state.isDragging) state.value = value }
+    Slider(
+        state = state,
+        onValueChange = onChange,
+        modifier = modifier.semantics { contentDescription = name },
+        thumb = { Box(Modifier.size(18.dp, 30.dp).background(Palette.Ink, RoundedCornerShape(4.dp))) },
+        track = { Box(Modifier.fillMaxWidth().height(6.dp).background(Palette.Track, RoundedCornerShape(3.dp))) },
+    )
+}

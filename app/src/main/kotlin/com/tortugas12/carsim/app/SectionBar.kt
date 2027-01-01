@@ -17,16 +17,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tortugas12.carsim.render.Palette
 
-/** The bottom bar. Every button is at least 52 dp tall and shares the width equally. */
+/** The bottom bar. The buttons share the width equally. */
 @Composable
-fun SectionBar(selected: Section, onSelect: (Section) -> Unit, modifier: Modifier = Modifier) {
+fun SectionBar(selected: Section, onSelect: (Section) -> Unit, isShort: Boolean, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().background(Palette.Bay).selectableGroup()) {
         Section.entries.forEach { section ->
             val isSelected = section == selected
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 52.dp)
+                    .heightIn(min = if (isShort) 44.dp else 52.dp)
                     .background(if (isSelected) Palette.Ink else Palette.Bay)
                     .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(section) }),
                 contentAlignment = Alignment.Center,

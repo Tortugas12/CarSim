@@ -2,6 +2,7 @@ package com.tortugas12.carsim.game.engine
 
 import com.tortugas12.carsim.game.faults.leanLimit
 import com.tortugas12.carsim.sim.Build
+import com.tortugas12.carsim.sim.Driveline
 import com.tortugas12.carsim.sim.Setting
 import com.tortugas12.carsim.sim.catalog.AirParts
 import com.tortugas12.carsim.sim.catalog.BlockParts
@@ -44,6 +45,7 @@ class EngineCar(
     val clutchLimit = build[DriveParts.clutch].torqueLimit
     val cooling = build[FuelParts.radiator].capacity
     val plugSpark = Starting.spark(build)
+    val drivelineEfficiency = Driveline.efficiency(build)
     val leanLimit = leanLimit(build)
 
     fun point(rpm: Double, spool: Double, coolant: Double) = model.point(Conditions(rpm, spool, coolant))
