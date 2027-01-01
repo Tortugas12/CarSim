@@ -88,7 +88,7 @@ class EngineOnAndroidTest {
         device.pressKeyCode(KeyEvent.KEYCODE_SPACE)
         find("Stop")
         device.pressKeyCode(KeyEvent.KEYCODE_BUTTON_R1)
-        find("Run the dyno")
+        find("No runs yet")
         device.pressKeyCode(KeyEvent.KEYCODE_BUTTON_L1)
         find("Hold rpm")
     }
