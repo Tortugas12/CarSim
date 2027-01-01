@@ -28,7 +28,7 @@ class AppFrameTest(private val device: String, private val qualifiers: String) {
     @Test
     fun frameFitsTheScreen() {
         RuntimeEnvironment.setQualifiers(qualifiers)
-        compose.setContent { CarSimTheme { CarSimApp() } }
+        compose.showScreen { CarSimApp() }
         compose.assertLayoutRules()
         compose.takePicture("frame_$device")
     }
@@ -36,7 +36,7 @@ class AppFrameTest(private val device: String, private val qualifiers: String) {
     @Test
     fun everyPageOpens() {
         RuntimeEnvironment.setQualifiers(qualifiers)
-        compose.setContent { CarSimTheme { CarSimApp() } }
+        compose.showScreen { CarSimApp() }
         Section.entries.forEach {
             compose.onNodeWithText(it.title).performClick()
             compose.onNodeWithText(it.title).assertIsSelected()

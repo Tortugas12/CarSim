@@ -4,9 +4,9 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import com.tortugas12.carsim.app.CarSimTheme
 import com.tortugas12.carsim.app.Devices
 import com.tortugas12.carsim.app.assertLayoutRules
+import com.tortugas12.carsim.app.showScreen
 import com.tortugas12.carsim.app.takePicture
 import kotlinx.coroutines.Dispatchers
 import org.junit.Rule
@@ -24,7 +24,7 @@ class DynoPageTest(private val device: String, private val qualifiers: String) {
     private fun open() {
         RuntimeEnvironment.setQualifiers(qualifiers)
         val model = DynoViewModel(worker = Dispatchers.Unconfined)
-        compose.setContent { CarSimTheme { DynoPage(model) } }
+        compose.showScreen { DynoPage(model) }
     }
 
     private fun tap(label: String) = compose.onNodeWithText(label).performScrollTo().performClick()

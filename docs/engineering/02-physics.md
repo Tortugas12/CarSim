@@ -16,6 +16,7 @@
 - `clamp` is not `coerceIn`. Some limits can arrive in the wrong order, and `coerceIn` would crash.
 - The first dyno page had an invisible label and a graph with no height, and every check passed. The layout checks now look at real contrast and at the size of drawings.
 - In a scrolling page, a drawing needs a fixed height. A minimum height is not enough.
+- Tap ripples run in real time even when a test's clock is stopped. They made the saved pictures fail at random, so tests turn them off.
 - The emulators' pictures can't be opened from a Claude cloud session unless its network settings allow GitHub's file storage. Logs can be read.
 
 ## Known gaps

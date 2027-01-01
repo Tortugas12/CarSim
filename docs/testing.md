@@ -17,7 +17,7 @@ Install Android Studio, which brings everything needed. Then run this from the p
 | `./gradlew lintDebug` | Common Android mistakes |
 | `./gradlew connectedDebugAndroidTest` | Plays the app on a connected phone or emulator |
 
-Saved pictures are in `app/src/test/screenshots/`.
+Saved pictures are in `app/src/test/screenshots/`. Open screens with `showScreen` in tests. It turns off tap ripples, which Android animates in real time and which would make pictures differ on every run.
 
 ## What GitHub runs on every push
 
