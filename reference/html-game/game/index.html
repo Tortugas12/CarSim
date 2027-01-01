@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tuning garage demo</title>
+<meta name="claude:search" content="A playable car tuning and engine building game demo. Win races, save up for nearly 150 parts that unlock more tuning, preview each one live on a moving engine, start it cold on a freezing morning, test the spark, graph misfires and knock by rpm, replay any run in slow motion, compare crank and wheel horsepower on the dyno, cut drivetrain losses, set gearing and suspension geometry, drag race by hand with launches, shifts and nitrous, see your chances before each race, and race top-down with telemetry. Dark garage look with analog gauges. Also known as an engine simulator, dyno game or car tuning sim.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>Kitsune 2.4</h1><p id="spec"></p></div>
+  <b id="money" aria-label="Money"></b>
+  <button id="more" aria-expanded="false" aria-controls="tools">Menu</button>
+  <div class="tools" id="tools">
+    <button id="undo">Undo last change</button>
+    <button id="snd" aria-pressed="false">Sound off</button>
+    <button id="mode" aria-label="Switch between career and sandbox">Sandbox</button>
+  </div>
+</header>
+<button id="job" aria-expanded="false"><b id="jobwho"></b><span id="jobtxt"></span><em id="jobgoal"></em></button>
+<button id="goal" hidden><i id="goalb"></i><span id="goalt"></span><b id="goaln"></b></button>
+<main>
+  <section id="stage" aria-label="Workshop view">
+    <canvas id="cv" role="img" aria-label="Animated view of the current module"></canvas>
+    <div id="low">
+      <div id="cap" hidden><b id="capt"></b><button id="capx">Done</button></div>
+      <div id="opts"></div>
+      <div id="timebar" hidden><button id="run" class="go">Run</button><button id="tdn" aria-label="Slower">▼</button><label id="tl" for="ts"><span id="tlt">Speed of time</span><input type="range" id="ts" min="0" max="100" value="100"></label><button id="tup" aria-label="Faster">▲</button><span id="tnb"><input id="tsn" type="number" min="1" max="100" value="100" inputmode="numeric" aria-label="Speed of time in percent">%</span></div>
+      <div id="key" hidden><p id="kst" hidden></p><div><span role="group" aria-label="Ignition key"><button id="k0">Off</button><button id="k1">On</button><button id="k2">Start</button></span><button id="holdb" title="Hold the engine at one rpm">Hold rpm</button><button id="freeb" title="Rev with no load on the engine">Free rev</button><button id="rep" hidden>Replay</button></div></div>
+      <div id="drag" hidden><button id="dl">Gas</button><button id="dr">Launch</button></div>
+      <div id="dock" hidden><button id="parts" class="go">Parts</button><button id="startb">Starting</button><button id="fbtn">Problems</button></div>
+    </div>
+        <div id="gain" hidden role="status"></div>
+    <div id="boom" hidden role="alert"><h2 id="boomt"></h2><p id="boomd"></p><button id="rebuild" class="go">Rebuild the engine</button></div>
+  </section>
+  <section id="panel" aria-label="Controls"><button id="grip" aria-label="Resize this panel"></button><div id="phead"></div><div id="pbody"></div><div id="pfoot"></div></section>
+</main>
+<nav id="nav"></nav>
+<div id="crate" hidden role="dialog" aria-modal="true" aria-labelledby="cratet"><canvas id="cratec"></canvas><div><h2 id="cratet"></h2><p id="crated"></p><div id="crateb" hidden><button id="bolt" class="go">Bolt it in and see what it does</button></div></div></div>
+<script src="parts.js"></script>
+<script src="rivals.js"></script>
+<script src="sim.js"></script>
+<script src="draw.js"></script>
+<script src="views.js"></script>
+<script src="ui-state.js"></script>
+<script src="ui-sound.js"></script>
+<script src="ui-panels.js"></script>
+<script src="ui-stage.js"></script>
+<script src="ui-race.js"></script>
+<script src="ui-engine.js"></script>
+<script src="ui-screens.js"></script>
+<script src="ui-main.js"></script>
+</body>
+</html>
