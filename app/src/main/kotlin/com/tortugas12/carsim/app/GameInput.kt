@@ -5,9 +5,30 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import com.tortugas12.carsim.game.engine.Key
 
-/** Keyboard keys and gamepad buttons that work anywhere on a page. Buttons on the screen get their keys first. */
+/** Keyboard keys and gamepad buttons that work anywhere on a page, whatever has focus. Enter presses buttons. */
 class GameInput(private val game: GameViewModel) {
     private val page get() = Section.withId(game.state.value.preferences.page)
+
+    private var held = emptySet<Int>()
+
+    /** Returns true when the key was for us. A key that is held down sends the same event again and again. */
+    fun handle(event: KeyEvent): Boolean {
+        val key = event.keyCode
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            if (key !in held && press(key)) held += key
+            return key in held
+        }
+        val wasOurs = key in held
+        held -= key
+        release(key)
+        return wasOurs
+    }
+
+    /** Another window came to the front, so Android won't say when a key or button is let go. */
+    fun letGo() {
+        held = emptySet()
+        game.engine.releaseAll()
+    }
 
     /** Returns true when the key did something. */
     fun press(key: Int): Boolean {

@@ -92,7 +92,7 @@ fun HoldButton(
     }
 }
 
-private val PressKeys = setOf(Key.Enter, Key.NumPadEnter, Key.Spacebar, Key.DirectionCenter, Key.ButtonA)
+private val PressKeys = setOf(Key.Enter, Key.NumPadEnter, Key.DirectionCenter, Key.ButtonA)
 
 /** Holding a key down sends the same event again and again. */
 private fun KeyEvent.isFirstPress() = nativeKeyEvent.repeatCount == 0

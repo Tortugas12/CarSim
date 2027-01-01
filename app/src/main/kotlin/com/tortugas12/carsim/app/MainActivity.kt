@@ -1,5 +1,6 @@
 package com.tortugas12.carsim.app
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -19,13 +20,10 @@ class MainActivity : ComponentActivity() {
         setContent { CarSimTheme { CarSimApp(game) } }
     }
 
-    // These three get what no button on the screen wanted.
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        val isHeldDown = event.repeatCount > 0
-        return !isHeldDown && input.press(keyCode) || super.onKeyDown(keyCode, event)
-    }
-
-    override fun onKeyUp(keyCode: Int, event: KeyEvent) = input.release(keyCode) || super.onKeyUp(keyCode, event)
+    /** Our keys come before the buttons on the screen. Otherwise Space would press whichever one has focus. */
+    // Reason: Android documents this override for apps. Lint mistakes it for a private part of the library.
+    @SuppressLint("RestrictedApi")
+    override fun dispatchKeyEvent(event: KeyEvent) = input.handle(event) || super.dispatchKeyEvent(event)
 
     override fun onGenericMotionEvent(event: MotionEvent): Boolean {
         input.move(event)
@@ -34,7 +32,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (!hasFocus) game.engine.releaseAll()
+        if (!hasFocus) input.letGo()
     }
 
     override fun onStop() {

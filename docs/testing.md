@@ -45,6 +45,7 @@ Open the red check on GitHub and go to the failed step.
 | `... has no size` | A drawing collapsed to nothing |
 | `build 12 ... [3]: 1.5 became 1.6` | The physics no longer matches the original. See below |
 | `CHANGELOG.md was not updated` | The branch is missing documentation |
+| `FAILED` and a test name, in an emulator log | The play-through failed there. The lines below it say why |
 | Roborazzi comparison failure | A screen looks different. The `reports` download shows old and new side by side |
 
 ## Physics compared with the original

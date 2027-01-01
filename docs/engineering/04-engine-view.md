@@ -18,6 +18,9 @@
 - Tests press, hold, drag, type and use a gamepad, and check what reaches the engine and the saved game.
 - On the emulators, a test outside the app plays in real time: a full run with replay, a cold start, a gamepad, and rebuilding the screen while the engine runs.
 
+## A mistake the emulator led to
+- With a keyboard, Android gives the first button focus, and Space then pressed that button instead of running the engine. Our keys now come before the buttons, and Enter presses the focused one. `KeyboardTest` covers it.
+
 ## Changed from the original
 - On wide screens all buttons are on the right, under the graph. On a handheld this leaves room for the engine.
 - A thin light edge around the front intercooler is now dark. In the original it was left over from the part drawn before it.

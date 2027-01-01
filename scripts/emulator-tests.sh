@@ -12,6 +12,16 @@ adb logcat -c
 ./gradlew :app:connectedDebugAndroidTest
 result=$?
 
+# Gradle only says that something failed. This names each test and the first lines of its error.
+python3 - <<'PYTHON'
+import glob
+import xml.etree.ElementTree as xml
+for path in glob.glob("app/build/outputs/androidTest-results/**/*.xml", recursive=True):
+    for test in xml.parse(path).iter("testcase"):
+        for failure in test.findall("failure"):
+            print("FAILED", test.get("name"), "\n ", "\n  ".join((failure.text or "").splitlines()[:12]))
+PYTHON
+
 adb logcat -d > "$out/logcat.txt"
 cp -r app/build/reports/androidTests "$out/report" 2>/dev/null
 cp -r app/build/outputs/connected_android_test_additional_output "$out/screenshots" 2>/dev/null
