@@ -16,7 +16,7 @@
 - `tools/reference/export-pictures.js` draws the original's three views in a browser, each in eight states. The Kotlin drawings are compared pixel by pixel. At most 1% of pixels may differ clearly, and the worst is under that.
 - Screenshots of eight states of the page on four screen shapes, checked for cut-off, small or faint text.
 - Tests press, hold, drag, type and use a gamepad, and check what reaches the engine and the saved game.
-- On the emulators, a test outside the app plays in real time: a full run with replay, a cold start, a gamepad, and rebuilding the screen while the engine runs.
+- On the emulators, a test outside the app plays in real time: a full run with replay, a cold start, a gamepad, and turning the screen while the engine runs.
 
 ## A mistake the emulator led to
 - With a keyboard, Android gives the first button focus, and Space then pressed that button instead of running the engine. Our keys now come before the buttons, and Enter presses the focused one. `KeyboardTest` covers it.

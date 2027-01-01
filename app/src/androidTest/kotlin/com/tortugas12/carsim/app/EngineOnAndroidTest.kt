@@ -1,7 +1,7 @@
 package com.tortugas12.carsim.app
 
+import android.os.SystemClock
 import android.view.KeyEvent
-import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Configurator
@@ -13,30 +13,52 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.util.regex.Pattern
 
 /**
  * Plays with the engine the way a person would, from outside the app. Compose's own test tools would hold the engine
  * still, so this is the only place where it runs in real time on real Android.
+ *
+ * ActivityScenario is no use here. It waits for the app to have nothing left to do, and a running engine always has.
  */
 class EngineOnAndroidTest {
     private val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-    private lateinit var app: ActivityScenario<MainActivity>
+    private val app = InstrumentationRegistry.getInstrumentation().targetContext.packageName
 
     @Before
     fun open() {
-        // The engine never stops moving, so don't wait for the screen to become still.
         Configurator.getInstance().waitForIdleTimeout = 0
-        app = ActivityScenario.launch(MainActivity::class.java)
+        device.executeShellCommand("am start -W --activity-clear-task -n $app/${MainActivity::class.java.name}")
+        waitForFocus()
         find("Engine").click()
         find("Run")
     }
 
     @After
-    fun close() = app.close()
+    fun close() {
+        device.unfreezeRotation()
+        device.pressHome()
+    }
+
+    private fun focus() = device.executeShellCommand("dumpsys window").lines().filter { "mCurrentFocus" in it }
+
+    /** Keys go to the window in focus, which can come a moment after the app is on the screen. */
+    private fun waitForFocus() {
+        val end = SystemClock.uptimeMillis() + FOCUS_MILLIS
+        while (focus().none { app in it }) {
+            assertTrue("The app never got focus. ${whatIsThere()}", SystemClock.uptimeMillis() < end)
+            SystemClock.sleep(PAUSE_MILLIS)
+        }
+    }
+
+    private fun whatIsThere(): String {
+        val words = device.findObjects(By.text(Pattern.compile(".+"))).mapNotNull { it.text }
+        return "On the screen: $words. Focus: ${focus()}"
+    }
 
     private fun find(text: String, seconds: Int = 20): UiObject2 {
         val found = device.wait(Until.findObject(By.text(text)), seconds * 1000L)
-        assertNotNull("\"$text\" did not appear", found)
+        assertNotNull("\"$text\" did not appear. ${whatIsThere()}", found)
         return found
     }
 
@@ -70,15 +92,18 @@ class EngineOnAndroidTest {
     }
 
     @Test
-    fun theEngineKeepsRunningWhenTheScreenIsRebuilt() {
+    fun theEngineKeepsRunningWhenTheScreenTurns() {
         find("Hold rpm").click()
         find("Drag the graph to change the rpm")
-        app.recreate()
+        device.setOrientationLeft()
+        waitForFocus()
         find("Drag the graph to change the rpm")
         find("Stop").click()
     }
 
     private companion object {
+        const val FOCUS_MILLIS = 20_000L
+        const val PAUSE_MILLIS = 200L
         const val HOLD_MILLIS = 15_000L
     }
 }

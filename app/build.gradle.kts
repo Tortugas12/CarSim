@@ -19,6 +19,8 @@ android {
         versionCode = 1
         versionName = "0.7.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // A test that hangs fails after three minutes, instead of holding up the whole run.
+        testInstrumentationRunnerArguments["timeout_msec"] = "180000"
     }
     if (testKey.isPresent) {
         signingConfigs.getByName("debug") {
