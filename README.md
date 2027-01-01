@@ -11,7 +11,7 @@ It is a native Android app in Kotlin and Jetpack Compose, for Android 10 and lat
 **Check it:**
 
 ```bash
-./gradlew detekt test verifyRoborazziDebug lintDebug
+scripts/check.sh
 ```
 
 **Play the original:** open `reference/html-game/game/index.html` in a browser.
@@ -25,6 +25,8 @@ It is a native Android app in Kotlin and Jetpack Compose, for Android 10 and lat
 - `docs/testing.md`: every check, and how to install test builds
 - `docs/engineering/`: a record of each stage of work
 - `docs/decisions/`: why the big choices were made
+
+**Version:** written in `VERSION`. Branch names and version bumps follow `AGENTS.md`.
 - `CHANGELOG.md`: what changed
 - `docs/parts-and-rivals.md`: every part, price and rival
 

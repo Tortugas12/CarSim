@@ -11,13 +11,13 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
-// Every module gets the same code limits. They live in config/detekt/detekt.yml.
+// Every module gets the same code limits. They live in config/detekt.yml.
 subprojects {
     apply(plugin = "io.gitlab.arturbosch.detekt")
 
     extensions.configure<DetektExtension> {
         buildUponDefaultConfig = true
-        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+        config.setFrom(rootProject.file("config/detekt.yml"))
         source.setFrom(fileTree("src") { include("**/*.kt") })
     }
     tasks.withType<Detekt>().configureEach { jvmTarget = "17" }

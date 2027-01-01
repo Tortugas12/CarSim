@@ -2,11 +2,15 @@
 
 ## Run the checks on your computer
 
-Install Android Studio, which brings everything needed. Then run this from the project folder:
+Install Android Studio, which brings everything needed, plus Node and Python. Then run from the project folder:
 
 ```bash
-./gradlew detekt test verifyRoborazziDebug lintDebug
+scripts/check.sh
 ```
+
+That runs the rule-guard tests, the unit and screenshot tests, detekt, Android Lint, the original game's tests,
+the documentation check and both builds. With an emulator or phone connected, `scripts/emulator.sh` plays the app
+and reads the log for crashes and freezes. Its output goes to `test_artifacts/`.
 
 | Command | What it checks |
 |---|---|
@@ -15,23 +19,29 @@ Install Android Studio, which brings everything needed. Then run this from the p
 | `./gradlew verifyRoborazziDebug` | Screens still look like the saved pictures |
 | `./gradlew recordRoborazziDebug` | Saves new pictures after a deliberate visual change. Look at them before committing |
 | `./gradlew lintDebug` | Common Android mistakes |
-| `./gradlew connectedDebugAndroidTest` | Plays the app on a connected phone or emulator |
+| `scripts/emulator.sh` | Plays the app on a connected phone or emulator |
+| `python3 -m unittest discover -s scripts/guard` | The rule guard itself |
 
 Saved pictures are in `app/src/test/screenshots/`. Open screens with `showScreen` in tests. It turns off tap ripples, which Android animates in real time and which would make pictures differ on every run.
 
-## What GitHub runs on every push
+## What GitHub runs
 
-**Checks** runs everything above except the connected tests, then builds the app. It also confirms that code changes came with documentation.
-
-**Emulator** plays the app on three emulated devices:
-
-| Device | Android | Why |
+| Workflow | When | What it does |
 |---|---|---|
-| Small phone, 360 dp wide | 10 | The narrowest screen and oldest version supported |
-| Foldable | 16 | Stands in for the Z Fold 7 |
-| Tablet | 16 | Stands in for the Lenovo tablet |
+| CI (`verify`, `secrets`) | Every push | `scripts/check.sh`, and a scan for committed keys and passwords |
+| Emulator Tests (`emulator`) | Pull requests into `main`, or by hand | Plays the app on five emulated devices |
+| Rule guard (`guard`) | Pull requests into `main`, once it is on `main` | Branch name, version, documents, tests and protected files |
+| Release | Pushes to `main` | Tags `v<VERSION>` and publishes a GitHub release if that version is new |
 
-Each run keeps its screenshots, log and frame times as a download at the bottom of the run's page.
+The emulators are a small phone (Android 10, 360 dp), a phone (14), a foldable (16), a tablet (16) and a
+resizable desktop screen (14). Each run keeps its screenshot, log and frame times as a download.
+
+A push that only changes documentation, on top of a commit that passed, skips the long checks in `verify`.
+
+## Settings only the owner can change
+- Protect `main`: require a pull request, require the branch to be up to date, and require `verify`, `secrets`,
+  `guard` and `emulator`. Without this, nothing blocks a merge.
+- Create the labels `test-change-approved` and `guard-change-approved`. Only the owner adds them.
 
 ## Reading a failure
 
@@ -84,7 +94,7 @@ Compose tests hold the engine page's clock still, so each test calls `game.engin
 
 ## Installing a test build on your phone
 
-1. Open the newest green **Checks** run on GitHub and download **CarSim-test-app**.
+1. Open the newest green **CI** run on GitHub and download **CarSim-test-app**.
 2. Unzip it on the phone and open the APK. Android will ask you to allow installs from that app.
 
 ### Keeping your progress between test builds
@@ -120,3 +130,7 @@ Keep the key file somewhere safe outside this project, and never commit it. This
 
 - How the sound and the driving feel
 - Real devices: Z Fold 7, AYN Odin 3, Lenovo tablet
+
+## Signed releases
+A release is signed only if these repository secrets exist: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`
+and `KEY_PASSWORD`. Without them the release is published with no app file. Use a different key from the test key.

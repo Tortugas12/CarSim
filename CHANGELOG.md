@@ -2,6 +2,13 @@
 
 The newest changes come first.
 
+## Shared rules and checks
+- All coding agents now follow one stricter rule set in `AGENTS.md`: branch names, version numbers, tests,
+  interface polish and what must happen before a pull request.
+- GitHub now also scans for committed passwords, guards the rules on pull requests, publishes a release when a new
+  version reaches `main`, and plays the app on two more screen shapes.
+- The version number now lives in the `VERSION` file.
+
 ## 0.7.0, in progress: native Android app
 
 - Started the Android app in Kotlin and Jetpack Compose. It opens, shows the workshop frame and switches between the five pages.

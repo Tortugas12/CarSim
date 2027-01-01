@@ -7,6 +7,12 @@ plugins {
 // A fixed key lets a new test build install over the old one. See docs/testing.md.
 val testKey = providers.environmentVariable("CARSIM_TEST_KEYSTORE")
 val testKeyPassword = providers.environmentVariable("CARSIM_TEST_KEYSTORE_PASSWORD")
+// The signing key for published releases. The release workflow provides it.
+val releaseKey = providers.environmentVariable("RELEASE_KEYSTORE_PATH")
+
+// VERSION is the one place the version number is written.
+val appVersion = rootProject.file("VERSION").readText().trim()
+val (major, minor, patch) = appVersion.split(".").map { it.toInt() }
 
 android {
     namespace = "com.tortugas12.carsim.app"
@@ -16,8 +22,8 @@ android {
         applicationId = "com.tortugas12.carsim"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.7.0"
+        versionCode = major * 10_000 + minor * 100 + patch
+        versionName = appVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // A test that hangs fails after three minutes, instead of holding up the whole run.
         testInstrumentationRunnerArguments["timeout_msec"] = "180000"
@@ -30,8 +36,17 @@ android {
             keyPassword = testKeyPassword.get()
         }
     }
+    if (releaseKey.isPresent) {
+        signingConfigs.create("release") {
+            storeFile = file(releaseKey.get())
+            storePassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
+            keyAlias = providers.environmentVariable("RELEASE_KEY_ALIAS").get()
+            keyPassword = providers.environmentVariable("RELEASE_KEY_PASSWORD").get()
+        }
+    }
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

@@ -114,7 +114,7 @@ Coordinates inside an engine drawing are the original's. Coordinates in gauges a
 
 | Path | Contents |
 |---|---|
-| `config/detekt/detekt.yml` | Every code limit |
+| `config/detekt.yml` | Every code limit |
 | `gradle/libs.versions.toml` | The version of every tool and library |
 | `tools/reference/` | Records answers from the original game |
 | `scripts/` | The documentation check and the emulator run |

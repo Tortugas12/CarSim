@@ -1,16 +1,21 @@
-# Handoff: where the work stopped
+# Handoff
 
-Read this first when you pick the project up again. Keep it current: it should always describe where things stand now.
+Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Work stopped after stage 4, at the owner's request.
+Last green commit: none yet
 
-## State
-- Stages 1 to 4 of the Android app are built. Stage 5, the garage, has not been started.
-- Everything is on the branch `claude/friendly-einstein-86qtv8`, in [pull request 1](https://github.com/Tortugas12/CarSim/pull/1), which is a draft. Only the owner merges it.
-- `main` holds only the original game, license and readme.
-- All checks passed for stage 4, including all three emulators, on commit `5bcc25a`. Commits after it change only documentation.
+## Current branch
+`claude/friendly-einstein-86qtv8`, in draft [pull request 1](https://github.com/Tortugas12/CarSim/pull/1).
+Only the owner merges it. `main` holds only the original game, license and readme.
 
-## Next: stage 5, the garage
+## Done
+- Stages 1 to 4 of the Android app.
+- The owner's shared rules and checks (`AGENTS.md`, `docs/decisions/0004-shared-rules-and-checks.md`).
+
+## In progress
+- Getting the new checks to pass. Stage 5 has not been started.
+
+## Next step: stage 5, the garage
 **Done when:** a full buy, fit and tune loop works.
 
 **Port from:** `reference/html-game/game/ui-panels.js` and `views.js`. For part close-ups, see `BEST_VIEW` in `ui-panels.js` and `SPAN` in `ui-screens.js`.
@@ -39,6 +44,11 @@ Each stage ends with green checks, tests, screenshots that were looked at, emula
 - The repository is public. The license forbids reuse, but anyone can read the code.
 - Progress in the HTML game does not carry over to the app.
 - Keeping progress between test builds needs a signing key. `docs/testing.md` has the steps.
+
+## Known problems and what was not tested
+- Nothing has run on the owner's real devices.
+- The rule guard and the release workflow do not run until they are on `main`.
+- The shared rules ask for animated transitions. Stages 1 to 4 have not been reviewed against that rule.
 
 ## Lessons that save time
 - The engine screen never becomes idle. On a real device, `ActivityScenario` and Compose's test rule can wait forever, so `EngineOnAndroidTest` uses UiAutomator.
