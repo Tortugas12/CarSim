@@ -1,6 +1,7 @@
 package com.tortugas12.carsim.app
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,9 +51,15 @@ private fun Pages(game: GameViewModel) {
     val section = Section.withId(state.preferences.page)
     val isShort = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < SHORT
     Column(Modifier.fillMaxSize()) {
-        Header(game, isShort)
-        JobBanner(game, isShort)
-        if (!isShort) SavingBar(game)
+        // The story keeps to the engine page. The other pages need all of a small screen.
+        val isHome = section == Section.Engine
+        Header(game, isShort, showsStory = isShort && isHome)
+        AnimatedVisibility(isHome) {
+            Column {
+                JobBanner(game, isShort)
+                if (!isShort) SavingBar(game)
+            }
+        }
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             when (section) {
                 Section.Engine -> EnginePage(game)

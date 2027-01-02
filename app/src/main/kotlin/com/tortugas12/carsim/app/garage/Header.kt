@@ -25,7 +25,7 @@ import com.tortugas12.carsim.render.Palette
 
 /** The title, the money, and the two buttons that work from every page. */
 @Composable
-fun Header(game: GameViewModel, isShort: Boolean) {
+fun Header(game: GameViewModel, isShort: Boolean, showsStory: Boolean = false) {
     val state by game.state.collectAsStateWithLifecycle()
     val shop by game.garage.screen.collectAsStateWithLifecycle()
     val space = if (isShort) 0.dp else 4.dp
@@ -39,7 +39,7 @@ fun Header(game: GameViewModel, isShort: Boolean) {
         Settling(money, Modifier.weight(1f)) {
             Text(it, color = Palette.HeaderText, fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
-        if (isShort) {
+        if (showsStory) {
             SavingChip(game)
             GoalChip(game)
         }

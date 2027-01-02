@@ -51,4 +51,6 @@ In progress on the branch `feat-garage`.
 - A quarter-mile change under 0.05 s reads "Slightly quicker" or "Slightly slower". The original showed "0".
 - The buttons for a part open inside its card, not in a bar at the bottom.
 - Tuning is one menu behind a button, not on the Dyno, Gearbox and Suspension pages.
+- The story banner and savings show on the Engine page only. The original showed them everywhere, but on a small
+  phone they pushed the Dyno page's result off the screen. Revisit when the Dyno page is built (stage 6).
 - On a short screen the story goal and the savings sit in the header instead of on their own rows.

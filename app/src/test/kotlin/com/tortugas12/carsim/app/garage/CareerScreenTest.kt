@@ -68,6 +68,14 @@ class CareerScreenTest(private val device: String, private val qualifiers: Strin
     }
 
     @Test
+    fun theStoryKeepsToTheEnginePage() {
+        tap("Dyno")
+        compose.onNodeWithText(job.goal).assertDoesNotExist()
+        tap("Engine")
+        compose.onAllNodesWithText(job.goal).onFirst().assertExists()
+    }
+
+    @Test
     fun savingUpShowsHowFarThereIsToGo() {
         compose.runOnUiThread { game.garage.saveFor(PartChoice(AirParts.exhaust, 2)) }
         compose.onNodeWithText("\$300 of \$640").assertExists()
