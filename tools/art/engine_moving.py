@@ -4,6 +4,7 @@ import math
 from mathutils import Vector
 
 from shapes import boolean, box, cyl, helix, pipe, torus
+from tags import mark
 from layout import ANGLES, BORE, DECK, PHASES, ROD, THROW, XS
 
 LIFT = 0.12
@@ -27,6 +28,7 @@ def crank_train(m, turned):
             keep.location = Vector((x + dx, 0, 0)) + d * 0.62
             keep.rotation_euler = (math.atan2(-d.y, d.z), 0, 0)
             boolean(w, keep, 'INTERSECT')
+        mark('crank')
         # rod and piston
         wrist = pin.z + math.sqrt(ROD ** 2 - pin.y ** 2)
         top = Vector((x, 0, wrist))
@@ -38,6 +40,7 @@ def crank_train(m, turned):
         boss = cyl((x - 0.145, pin.y, pin.z), (x + 0.145, pin.y, pin.z), 0.135, bright, 0.004)
         for s in (-0.17, 0.17):
             cyl((x - 0.07, pin.y, pin.z + s), (x + 0.07, pin.y, pin.z + s), 0.035, dark)
+        mark('rods')
         cyl((x - 0.12, 0, wrist), (x + 0.12, 0, wrist), 0.13, alloy)
         crown = wrist + 0.30
         piston = cyl((x, 0, wrist - 0.20), (x, 0, crown), BORE - 0.008, alloy, 0.018)
@@ -47,6 +50,7 @@ def crank_train(m, turned):
             torus((x, 0, wrist + h), (0, 0, 1), BORE - 0.012, 0.016, dark if k else steel)
         for s in (-1, 1):
             cyl((x + s * 0.06, BORE - 0.05, wrist), (x + s * 0.06, BORE + 0.0, wrist), 0.07, bright)
+        mark('pistons')
 
 
 def lift_at(degrees, opens):
@@ -78,10 +82,11 @@ def valve_gear(m, turned):
             cap = base + up * 0.72
             cyl(cap, cap + up * 0.04, 0.13, steel, 0.006)
             cyl(cap + up * 0.04, cap + up * 0.17, 0.12, bright, 0.012)
+            mark('springs')
             # the cam turns once for every two turns of the crank
             lobe = math.radians((degrees - opens - 90) / 2 + 180)
             cam = y / abs(y) * 0.44
             cyl((x - 0.11, cam, 3.08), (x + 0.11, cam, 3.08), 0.14, bright, 0.02)
             nose = Vector((0, 0.075 * math.sin(lobe), 0.075 * math.cos(lobe)))
             cyl(Vector((x - 0.11, cam, 3.08)) + nose, Vector((x + 0.11, cam, 3.08)) + nose, 0.095, bright, 0.02)
-
+            mark('cams')

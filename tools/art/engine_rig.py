@@ -8,11 +8,11 @@ from mathutils import Vector
 def build():
     scene = bpy.context.scene
     # camera: looks from the front right corner, slightly above
-    cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = 7.6
+    cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = 9.0
     co = bpy.data.objects.new('c', cam); scene.collection.objects.link(co); scene.camera = co
     az, el = math.radians(52), math.radians(27)
     dirv = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
-    target = Vector((0.1, -0.2, 1.35))
+    target = Vector((0.15, -0.4, 1.4))
     co.location = target + dirv * 20
     co.rotation_mode = 'QUATERNION'; co.rotation_quaternion = dirv.to_track_quat('Z', 'Y')
 

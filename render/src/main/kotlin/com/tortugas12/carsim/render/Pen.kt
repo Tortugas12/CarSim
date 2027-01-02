@@ -25,6 +25,11 @@ class Pen(private val scope: DrawScope, private val text: CanvasText, private va
         if (only == null) draw()
     }
 
+    /** Only when [category] is drawn by itself, never as part of the whole picture. */
+    fun alone(category: Category<*>, draw: Pen.() -> Unit) {
+        if (only != null && category in only) draw()
+    }
+
     /** Draws with the origin moved to ([x], [y]), turned by [degrees] and resized by [scaleX] and [scaleY]. */
     fun at(x: Float, y: Float, degrees: Float = 0f, scaleX: Float = 1f, scaleY: Float = scaleX, draw: Pen.() -> Unit) {
         val pen = this

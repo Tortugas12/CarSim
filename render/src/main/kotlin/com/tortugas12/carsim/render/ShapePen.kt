@@ -55,11 +55,11 @@ open class ShapePen(private val scope: DrawScope) {
     fun line(x1: Float, y1: Float, x2: Float, y2: Float, color: Color, width: Float) =
         scope.drawLine(color, Offset(x1, y1), Offset(x2, y2), width, StrokeCap.Round)
 
-    /** A rendered picture, [side] wide, with its middle at ([x], [y]). */
+    /** A rendered picture, [side] wide, with its middle at ([x], [y]). Its height follows its shape. */
     fun picture(image: ImageBitmap, x: Float, y: Float, side: Float) {
         val size = side / image.width
         scope.withTransform({
-            translate(x - side / 2, y - side / 2)
+            translate(x - side / 2, y - side * image.height / image.width / 2)
             scale(size, size, Offset.Zero)
         }) { drawImage(image, filterQuality = FilterQuality.High) }
     }

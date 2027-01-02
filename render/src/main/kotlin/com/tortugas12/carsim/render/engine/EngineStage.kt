@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
@@ -35,6 +36,8 @@ import com.tortugas12.carsim.render.rememberCanvasText
 import com.tortugas12.carsim.render.rememberDialArt
 import com.tortugas12.carsim.sim.Category
 import kotlin.math.cos
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.math.sin
 
 /** How the engine screen is being looked at. */
@@ -75,6 +78,9 @@ fun EngineStage(
     // The last parts picked, so that the rest can fade back in around them once the choice is dropped.
     val picked = remember { LastPicked() }
     if (view.focus.isNotEmpty()) picked.parts = view.focus
+    // Read the rendered engine ahead, away from the screen's thread.
+    val isRendered = view.side == EngineSide.All && !view.showsCar
+    LaunchedEffect(isRendered) { if (isRendered) withContext(Dispatchers.Default) { EngineArt.preload() } }
     val description =
         if (view.showsCar) "The whole car" else "Engine, seen from the ${view.side.title.lowercase()}"
     val dim by animateFloatAsState(if (view.isPowered) 0f else UNPOWERED, label = "power")
