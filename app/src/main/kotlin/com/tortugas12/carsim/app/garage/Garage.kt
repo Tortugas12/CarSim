@@ -5,6 +5,7 @@ import com.tortugas12.carsim.game.garage.CarSlot
 import com.tortugas12.carsim.game.garage.PartChoice
 import com.tortugas12.carsim.game.garage.Shop
 import com.tortugas12.carsim.game.garage.UndoHistory
+import com.tortugas12.carsim.sim.Build
 import com.tortugas12.carsim.sim.Category
 import com.tortugas12.carsim.sim.PartSpec
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,6 +38,13 @@ class Garage(private val game: GameStore) {
         current.update { it.copy(category = category, option = category?.let(car.build::optionIn) ?: 0) }
 
     fun pick(option: Int) = current.update { it.copy(option = option) }
+
+    /** The car with the part being looked at on it, or null when there is nothing to try. */
+    fun previewBuild(): Build? {
+        val shown = current.value
+        val category = shown.category ?: return null
+        return car.build.fit(category, shown.option).takeIf { it != car.build }
+    }
 
     /** In the sandbox, everything is already yours. */
     fun owns(car: CarSlot, choice: PartChoice) = !game.state.value.isCareer || car.owns(choice)

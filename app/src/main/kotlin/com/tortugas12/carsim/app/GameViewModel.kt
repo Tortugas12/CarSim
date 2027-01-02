@@ -28,8 +28,8 @@ class GameViewModel(app: Application, random: Random) : AndroidViewModel(app), G
     private val current = MutableStateFlow(file.load())
     override val state: StateFlow<GameState> = current.asStateFlow()
 
-    val engine = EngineStation(this, random)
-    val garage = Garage(this)
+    val engine: EngineStation = EngineStation(this, random) { garage.previewBuild() }
+    val garage: Garage = Garage(this)
 
     override fun update(action: (GameState) -> GameState) = current.update(action)
 

@@ -6,6 +6,7 @@ import com.tortugas12.carsim.game.garage.PartChoice
 import com.tortugas12.carsim.sim.catalog.AirParts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,6 +28,20 @@ class GarageTest {
         assertEquals(5000 - exhaust.part.price, car.money)
         assertTrue(car.isFitted(exhaust))
         assertTrue(game.garage.screen.value.canUndo)
+    }
+
+    @Test
+    fun pickingAPartTriesItOnWithoutFittingIt() {
+        game.garage.open()
+        game.garage.show(AirParts.exhaust)
+        assertNull(game.garage.previewBuild())
+        game.garage.pick(1)
+        game.engine.frame(0.02)
+        assertEquals(car.build.fit(AirParts.exhaust, 1), game.engine.room.car.build)
+        assertFalse(car.isFitted(exhaust))
+        game.garage.close()
+        game.engine.frame(0.02)
+        assertEquals(car.build, game.engine.room.car.build)
     }
 
     @Test

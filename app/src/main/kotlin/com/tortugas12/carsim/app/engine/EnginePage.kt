@@ -2,6 +2,11 @@ package com.tortugas12.carsim.app.engine
 
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.Text
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -112,7 +117,11 @@ private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) 
     BackHandler { if (shop.category == null) game.closeMenu() else game.garage.show(null) }
     val engine: @Composable (Modifier) -> Unit = { place ->
         Column(place) {
-            Engine(game, showsGauges = false, Modifier.weight(1f).fillMaxWidth())
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                Engine(game, showsGauges = false, Modifier.fillMaxSize())
+                val option = shop.category?.let { state.car.build.optionIn(it) }
+                PreviewTag(option != null && option != shop.option, Modifier.align(Alignment.TopStart))
+            }
             Controls(game, screen)
         }
     }
@@ -135,6 +144,13 @@ private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) 
         }
     }
 }
+
+/** Says that the engine is showing a part that is not on the car. */
+@Composable
+private fun PreviewTag(isShown: Boolean, modifier: Modifier) =
+    AnimatedVisibility(isShown, modifier, enter = fadeIn(), exit = fadeOut()) {
+        Text("Preview", Modifier.padding(12.dp), Palette.Gold, fontWeight = FontWeight.Bold)
+    }
 
 /** The key, with room for [more] below it. A destroyed engine has nothing to control, so it shows the damage. */
 @Composable

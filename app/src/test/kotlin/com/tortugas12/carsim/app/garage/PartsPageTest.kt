@@ -3,6 +3,7 @@ package com.tortugas12.carsim.app.garage
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -15,6 +16,7 @@ import com.tortugas12.carsim.app.showScreen
 import com.tortugas12.carsim.app.takePicture
 import com.tortugas12.carsim.game.dollars
 import com.tortugas12.carsim.sim.catalog.AirParts
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -39,6 +41,8 @@ class PartsPageTest(private val device: String, private val qualifiers: String) 
         compose.onNodeWithText("Parts").performClick()
     }
 
+    private val car get() = game.state.value.car
+
     private fun check(name: String) {
         compose.assertLayoutRules()
         compose.takePicture("parts_${name}_$device")
@@ -56,6 +60,10 @@ class PartsPageTest(private val device: String, private val qualifiers: String) 
         compose.onNodeWithText("Exhaust").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Undo last change").assertIsNotEnabled()
         compose.onNodeWithText(exhaust.name).performScrollTo().performClick()
+        // The guess is worked out in the background.
+        compose.waitUntil(WAIT_MS) { compose.onAllNodesWithText(GUESS).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(car.build.fit(AirParts.exhaust, 1), game.garage.previewBuild())
+        compose.onNodeWithText("Preview").assertExists()
         check("shelf")
         compose.onNodeWithText("Buy for ${dollars(exhaust.price)}").performScrollTo().performClick()
         compose.onNodeWithText("Fitted").assertExists()
@@ -70,6 +78,9 @@ class PartsPageTest(private val device: String, private val qualifiers: String) 
     }
 
     companion object {
+        private const val GUESS = "Dot's guess on your car:"
+        private const val WAIT_MS = 10_000L
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun devices() = Devices.all.map { arrayOf(it.key, it.value) }

@@ -11,13 +11,19 @@ import com.tortugas12.carsim.game.engine.EngineRoom
 import com.tortugas12.carsim.game.garage.CarSlot
 import com.tortugas12.carsim.game.garage.Failure
 import com.tortugas12.carsim.game.garage.Repairs
+import com.tortugas12.carsim.sim.Build
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** Runs the engine on the engine page, and passes what happens to it on to the saved game. */
-class EngineStation(private val game: GameStore, random: Random = Random.Default) {
+class EngineStation(
+    private val game: GameStore,
+    random: Random = Random.Default,
+    /** A car to show in place of the player's own, while a part is being tried on. */
+    private val preview: () -> Build? = { null },
+) {
     val room = EngineRoom().apply {
         morning = game.state.value.morning
         timeSpeed = game.state.value.preferences.timeSpeed
@@ -42,7 +48,8 @@ class EngineStation(private val game: GameStore, random: Random = Random.Default
     /** Moves the engine on by one frame. */
     fun frame(elapsed: Double) {
         val car = game.state.value.car
-        room.show(car.build)
+        val trying = preview()
+        room.show(trying ?: car.build, isPreview = trying != null)
         room.wear = car.wear
         matchDamage(car.wear)
         val tick = loop.tick(minOf(LONGEST_FRAME, elapsed))

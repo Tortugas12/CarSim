@@ -16,6 +16,12 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.launch
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,8 +64,13 @@ internal fun PartPicker(game: GameViewModel, category: Category<PartSpec>, onClo
 private fun PartCard(game: GameViewModel, state: GameState, choice: PartChoice, isPicked: Boolean) {
     val edge by animateColorAsState(if (isPicked) Palette.Ink else Color.Transparent, label = "picked")
     val shape = RoundedCornerShape(6.dp)
+    val view = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(Palette.Raised).border(1.dp, edge, shape)
+        // The picked card grows as it opens, so keep scrolling until all of it shows.
+        Modifier.bringIntoViewRequester(view)
+            .onSizeChanged { if (isPicked) scope.launch { view.bringIntoView() } }
+            .fillMaxWidth().clip(shape).background(Palette.Raised).border(1.dp, edge, shape)
             .selectable(isPicked) { game.garage.pick(choice.option) }
             .padding(10.dp),
     ) {
@@ -100,7 +111,11 @@ private fun Small(words: String, color: Color) = Text(words, color = color, font
 private fun Actions(game: GameViewModel, state: GameState, choice: PartChoice) {
     val car = state.car
     Column(Modifier.padding(top = 6.dp)) {
-        if (car.isFitted(choice)) Note("This is on the car now.")
+        if (car.isFitted(choice)) {
+            Note("This is on the car now.")
+        } else {
+            GuessChips(choice, car.build, Modifier.padding(bottom = 4.dp))
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!game.garage.owns(car, choice)) {
                 Purchase(game, state, choice)
