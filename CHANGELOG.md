@@ -3,7 +3,10 @@
 The newest changes come first.
 
 ## 0.10.0
-- The gauges and the ignition key are now rendered pictures. This is the first part of replacing the drawings.
+- The 3D view, the gauges and the ignition key are now rendered pictures. This is the first part of replacing the drawings.
+
+## 0.9.1
+- A replay has its own Exit replay button, next to Play and Pause, to go back to the engine as it was.
 
 ## 0.9.0
 - The engine page is rebuilt around the engine: a car key with OFF, ACC and IGN positions (hold IGN to start), separate Run and Stop buttons, separate Play

@@ -5,9 +5,8 @@
 - `still` is the engine without its moving parts and without the extras that have to be bought.
 - `turn_NN` and `cycle_NN` are the moving parts, cut away wherever something still is in front of them.
 - `part_ID` is one part with nothing in front of it, for showing it through a see-through engine.
-- `places.json` says where each picture goes, and where each part is.
+- `places.txt` says where each picture goes, and where each part is.
 """
-import json
 import pathlib
 import sys
 
@@ -168,6 +167,26 @@ def moving_parts(m, places):
                 remove(shown)
 
 
+def trim(places, box):
+    """Makes [box], in pixels, the whole picture, so that the app shows no empty border around the engine."""
+    left, top, right, bottom = box
+    places['pictures'].setdefault('still', [0, 0])
+    for name in ('pictures', 'spots'):
+        places[name] = {key: [x - left, y - top] for key, (x, y) in places[name].items()}
+    places['cylinders'] = [[x - left, y - top] for x, y in places['cylinders']]
+    places['size'] = [right - left, bottom - top]
+
+
+def as_text(places):
+    """One line for each fact, which the app reads without needing a JSON library."""
+    lines = ['size %d %d' % tuple(places['size'])]
+    lines += ['frames %s %d' % pair for pair in places['frames'].items()]
+    lines += ['picture %s %d %d' % (name, *at) for name, at in places['pictures'].items()]
+    lines += ['spot %s %d %d' % (part, *at) for part, at in places['spots'].items()]
+    lines += ['cylinder%d %d %d' % (number, *at) for number, at in enumerate(places['cylinders'])]
+    return '\n'.join(lines) + '\n'
+
+
 def main(width=1100, samples=24):
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob('*.webp'):
@@ -177,9 +196,14 @@ def main(width=1100, samples=24):
     # Cylinder 1 first.
     places['cylinders'] = [pixel((x, 0, DECK)) for x in reversed(XS)]
     still = whole(m, places)
+    left, bottom, right, top = around([extent(still)])
+    size = bpy.context.scene.render
+    view = (int(left * size.resolution_x), int((1 - top) * size.resolution_y),
+            round(right * size.resolution_x), round((1 - bottom) * size.resolution_y))
     still_parts(still, places)
     moving_parts(m, places)
-    (OUT / 'places.json').write_text(json.dumps(places, separators=(',', ':')))
+    trim(places, view)
+    (OUT / 'places.txt').write_text(as_text(places))
 
 
 if __name__ == '__main__':

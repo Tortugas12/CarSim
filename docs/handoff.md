@@ -2,21 +2,21 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: 5172e3d
+Last green commit: 4dd2e51
 
 ## Current branch
 `feat-rendered-art`, version 0.10.0.
 
 ## Done
-- Stages 1 to 5 and the cockpit design (pull requests up to 8) are merged into `main`.
+- Stages 1 to 5, the cockpit design and the Exit replay button (pull requests up to 9) are merged into `main`.
 
 ## In progress
-- Blender artwork (decision 0007). The gauges and ignition key use pictures. Next is the 3D engine, then the other
-  views, the whole car, part pictures and the crate. The owner approved the look, including see-through parts.
-- `fix-exit-replay` (0.9.1) waits for its pull request.
+- Blender artwork (decision 0007). Gauges, ignition key and the 3D view use pictures. The 3D view shows the stock
+  engine only: the choices for each part and the worn look are still to be rendered, so do not merge yet.
+- After that: the other views, the whole car, part pictures and the crate.
 
 ## Next step
-Render the 3D engine. The draft engine script was not committed and may need writing again.
+Render each part's options and its worn look, and have the 3D view pick them from the build.
 
 ## The stages after that
 

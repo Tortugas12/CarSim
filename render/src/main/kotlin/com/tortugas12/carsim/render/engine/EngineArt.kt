@@ -5,8 +5,6 @@ import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
-import org.json.JSONArray
-import org.json.JSONObject
 
 /**
  * The rendered pictures of the 3D engine, and where they go. `tools/art/engine.py` makes both.
@@ -14,30 +12,37 @@ import org.json.JSONObject
  * Positions are in the pixels of the full picture. Pictures are read when first drawn and kept while there is room.
  */
 internal object EngineArt {
-    private val places by lazy { JSONObject(open("places.json").bufferedReader().use { it.readText() }) }
+    /** Each line of the positions file: what it is about, then its name if it has one, then numbers. */
+    private val places by lazy {
+        open("places.txt").bufferedReader().use { it.readLines() }.associate { line ->
+            val words = line.split(' ')
+            val named = words.takeWhile { it.toIntOrNull() == null }
+            val numbers = words.drop(named.size).map { it.toInt() }
+            named.joinToString(" ") to numbers
+        }
+    }
     private val cache = object : LruCache<String, Bitmap>(ROOM) {
         override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
     }
 
-    val width get() = places.getJSONArray("size").getInt(0).toFloat()
-    val height get() = places.getJSONArray("size").getInt(1).toFloat()
+    val width get() = places.getValue("size")[0].toFloat()
+    val height get() = places.getValue("size")[1].toFloat()
 
     /** Where to point for each cylinder, cylinder 1 first. */
     val cylinders by lazy {
-        val all = places.getJSONArray("cylinders")
-        List(all.length()) { all.getJSONArray(it).toOffset() }
+        List(ISO_CYLINDERS) { places.getValue("cylinder$it").toOffset() }
     }
 
     fun picture(name: String) = bitmap(name).asImageBitmap()
 
     /** The top left corner of a picture. */
-    fun corner(name: String) = places.getJSONObject("pictures").optJSONArray(name)?.toOffset() ?: Offset.Zero
+    fun corner(name: String) = places["picture $name"]?.toOffset() ?: Offset.Zero
 
     /** The middle of a part. */
-    fun spot(part: String) = places.getJSONObject("spots").getJSONArray(part).toOffset()
+    fun spot(part: String) = places.getValue("spot $part").toOffset()
 
     /** How many pictures a moving assembly has: "turn" or "cycle". */
-    fun frames(assembly: String) = places.getJSONObject("frames").getInt(assembly)
+    fun frames(assembly: String) = places.getValue("frames $assembly").first()
 
     /** Reads the running engine's pictures ahead, so that it does not stutter on its first turn. */
     fun preload() {
@@ -54,7 +59,7 @@ internal object EngineArt {
         "Missing engine picture $file"
     }
 
-    private fun JSONArray.toOffset() = Offset(getInt(0).toFloat(), getInt(1).toFloat())
+    private fun List<Int>.toOffset() = Offset(this[0].toFloat(), this[1].toFloat())
 
     private const val ROOM = 128 * 1024 * 1024
 }
