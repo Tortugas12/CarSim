@@ -32,7 +32,8 @@ It is built first for its creator, a car enthusiast, with release as an option. 
 ## Engine view
 
 - With no menu open, the whole engine is shown with its gauges and rpm graph.
-- Selecting a part zooms in and highlights the real part, with a live preview of the one being considered.
+- Choosing a part or changing a setting switches to the 3D view and raises that part, with a live preview of the one
+  being considered. Tapping a part opens its shop page.
 - **Run** does one full-speed pull from idle to the rev limit. The graph fills with power, torque and the rpm ranges where problems occur.
 - Each run is recorded. Dragging along the graph moves through it, and Replay plays it in slow motion.
 - The speed of time slider affects idling, starting, holding an rpm and replays. Runs, dyno pulls and races are always real time.

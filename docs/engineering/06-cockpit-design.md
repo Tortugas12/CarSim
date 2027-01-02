@@ -7,13 +7,26 @@ the dyno, gearbox and suspension pages, and later records are numbered after thi
 | Step | What | State |
 |---|---|---|
 | 1 | Colors, control sizes, corners, close button, segmented switch, slider, focus ring | Built |
-| 2 | Frame and engine page: side rail, Run button, drive panel, time chip, goal chip, gauges | Next |
-| 3 | Garage screens, with the worked-on part highlighted | Planned |
-| 4 | Animated 3D view, whole-car view, tap a part, before-change line | Planned |
-| 5 | Polish from the owner's notes | Planned |
+| 2 | Frame and engine page: side rail, Run button, drive panel, time chip, goal chip, gauges | Built |
+| 3 | Garage screens, with the worked-on part highlighted | Built |
+| 4 | Animated 3D view, whole-car view, tap a part, before-change line | Built |
+| 5 | Polish from the owner's notes | Waiting for the owner's notes |
 
 ## Step 1
 - Shared sizes are in `app/ui/Tokens.kt`. Every control is 48 dp high, checked by `ControlSizeTest`.
 - `focusRing` marks the focused control. It has not been tried with a real keyboard or gamepad.
 - The story banner, header and damage card took the new colors. Their layout changes in step 2.
 - Not tested: animations were not watched, and nothing ran on a real device.
+
+## Steps 2 to 4
+The owner asked for the remaining steps in one go, so they share one pull request.
+
+- `CarSimApp` chooses a rail or a bar. `engine/Controls.kt` holds the controls, and `engine/Around.kt` says what a
+  menu does to the drawing: the view, the part to raise, and whether the whole car is shown.
+- The 3D view is drawn by `IsoView` (`Iso*.kt` in `render`) and the whole car by `CarView`. Both are
+  `EngineDrawing`s, so problems, highlighting and taps work the same way in every view.
+- The saved id of the 3D view is still `all`.
+- The before-and-after graph in Tune uses `Dyno.pull`, the same function as the dyno.
+- `CockpitTest` keeps the closed engine page to eleven buttons on an upright tablet.
+- Not tested: animations were not watched, nothing ran on a real device, and no gamepad was tried.
+- Known gaps: the 3D and car drawings are simple shapes, and the engine is small on very short screens.

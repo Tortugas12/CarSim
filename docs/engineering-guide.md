@@ -74,6 +74,9 @@ Coordinates inside an engine drawing are the original's. Coordinates in gauges a
 
 ## How to add things
 
+**The 3D view:** draw each part with `piece(scene, category) { ... }` in `Iso*.kt` (or `CarView.kt`), which also
+raises it while it is being worked on, and add its place to `IsoView.places`.
+
 **A part's drawing:** draw it inside `part(category) { ... }` in each view where it can be seen, and add its place to `places`. `Build.colorOf(category)` gives the color of its level.
 
 **A part option:** add a `PartOption` at the end of its category in `sim/.../catalog/`. Never put it in between, because saves store positions. Then update `docs/parts-and-rivals.md`.

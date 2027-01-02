@@ -1,5 +1,6 @@
 package com.tortugas12.carsim.app
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -61,16 +62,18 @@ private fun Pages(game: GameViewModel) {
             // The story keeps to the engine page. The other pages need all of a small screen.
             val isHome = section == Section.Engine
             Header(game, isShort, showsGoal = isHome) {
-                if (isHome && isShort && isRail) ViewSwitch(game)
+                // A menu picks the view itself, so the switch makes way for it.
+                val screen by game.engine.screen.collectAsStateWithLifecycle()
+                AnimatedVisibility(isHome && isShort && isRail && !screen.isMenuOpen) { ViewSwitch(game) }
             }
-            Page(game, section, isShort, isRail, Modifier.weight(1f).fillMaxWidth())
+            Page(game, section, isShort, window.first > RAIL_FROM, Modifier.weight(1f).fillMaxWidth())
             if (!isRail) SectionBar(section, onSelect = game::open, isRail = false)
         }
     }
 }
 
 @Composable
-private fun Page(game: GameViewModel, section: Section, isShort: Boolean, isRail: Boolean, modifier: Modifier) =
+private fun Page(game: GameViewModel, section: Section, isShort: Boolean, isWide: Boolean, modifier: Modifier) =
     Box(modifier, contentAlignment = Alignment.Center) {
         when (section) {
             Section.Engine -> EnginePage(game)
@@ -78,7 +81,7 @@ private fun Page(game: GameViewModel, section: Section, isShort: Boolean, isRail
             else -> Text("${section.title} page is being built", color = Palette.Dim)
         }
         // The story drops over the page from the goal in the header. On a wide screen it lands over the instruments.
-        val corner = if (isRail) Alignment.TopEnd else Alignment.TopStart
+        val corner = if (isWide) Alignment.TopEnd else Alignment.TopStart
         if (section == Section.Engine) JobCard(game, isShort, Modifier.align(corner))
     }
 

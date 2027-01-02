@@ -45,11 +45,12 @@ internal fun Engine(game: GameViewModel, around: Around, modifier: Modifier) = B
     Settling(side to around.showsCar, Modifier.fillMaxSize()) {
         EngineStage(game.engine.room, view, game.engine.time, Modifier.fillMaxSize()) { game.openPart(it) }
     }
-    ResultsCard(game, Modifier.align(Alignment.TopCenter))
     if (screen.failure == null && screen.showing == null) {
         StatusLine(screen, Modifier.align(Alignment.BottomStart).background(Palette.Background.copy(alpha = 0.7f)))
         Replay(game.engine, screen.replay, Modifier.align(Alignment.BottomEnd))
     }
+    // Last, so that it covers the words under it.
+    ResultsCard(game, Modifier.align(Alignment.TopCenter))
 }
 
 /** Plays a finished run back. It is only there when there is something to play. */
