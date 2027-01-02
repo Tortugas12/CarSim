@@ -27,6 +27,8 @@ data class EngineScreen(
     val isFullSpeed: Boolean,
     val failure: Failure?,
     val isMenuOpen: Boolean,
+    /** The name of the fault being demonstrated, if one is. */
+    val showing: String?,
 )
 
 internal fun EngineRoom.readScreen(failure: Failure?, isMenuOpen: Boolean) = EngineScreen(
@@ -45,6 +47,7 @@ internal fun EngineRoom.readScreen(failure: Failure?, isMenuOpen: Boolean) = Eng
     isFullSpeed = fullRun != null,
     failure = failure,
     isMenuOpen = isMenuOpen,
+    showing = demonstration?.fault?.title,
 )
 
 /** The key as the player should see it, also when Run turned it for them. */

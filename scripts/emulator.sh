@@ -39,10 +39,7 @@ timeout 30 adb exec-out screencap -p >"$out/screen.png" || true
 adb shell dumpsys gfxinfo "$app" >"$out/frame-times.txt" || true
 grep -E "Total frames|Janky frames|percentile" "$out/frame-times.txt" | head -8 || true
 
-if grep -E "FATAL EXCEPTION|ANR in |Application is not responding" "$out/logcat.txt"; then
-  echo "AUDIT FAILED: crash or freeze in the log."
-  status=1
-fi
+if ! bash scripts/emulator_audit.sh "$out/logcat.txt"; then status=1; fi
 if [ "$status" -ne 0 ]; then tail -n 60 "$out/logcat.txt"; fi
 echo "Review the screenshot and log in $out before calling this clean."
 exit "$status"
