@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: f447f7b9f2e66680b3cdbd8cc4cbbbb5670bae3e
+Last green commit: c4ad509063a4cfa21a8234b11e8a833da508d808
 
 ## Current branch
 `chore-release-on-version-change`, pull request 2. Version 0.8.0; the garage (pull request 3) is merged and released.
@@ -50,3 +50,4 @@ Each stage ends with green checks, tests, screenshots that were looked at, emula
 - Emulator tests can't run on the cloud machine used so far. They run on GitHub, and the job log names each failing test.
 - After a deliberate visual change, record the screenshots again and look at them.
 - Emulators draw the engine slowly, without a graphics chip. Measure speed properly in stage 9, with a release build.
+- Emulator tests skip pull requests that do not touch the app (`chore-skip-emulators`).
