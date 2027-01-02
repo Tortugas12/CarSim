@@ -4,7 +4,10 @@ The newest changes come first.
 
 ## 0.8.2
 - A new dark cockpit look begins: new colors, rounder buttons that are all one height, a proper close button, a
-  switch for the Tune tabs, and a clear ring around whatever a keyboard or gamepad is on.
+  switch for the Tune tabs, round slider knobs with a red trail, and a clear ring around whatever a keyboard or gamepad is on.
+
+## 0.8.1
+- The speed of time and tuning sliders now move under your finger.
 
 ## 0.8.0
 - A parts shop for the engine: buy, fit, sell and save up for parts, each with its own drawing.
@@ -19,6 +22,7 @@ The newest changes come first.
 ## Shared rules and checks
 - All coding agents now follow one stricter rule set in `AGENTS.md`: branch names, version numbers, tests,
   interface polish and what must happen before a pull request.
+- Every pull request now builds a signed release app as well as a debug app to test with.
 - GitHub now also scans for committed passwords, guards the rules on pull requests, publishes a release when a
   `release-` branch is merged, and plays the app on two more screen shapes.
 - The version number now lives in the `VERSION` file.

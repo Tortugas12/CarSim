@@ -6,7 +6,7 @@ the dyno, gearbox and suspension pages, and later records are numbered after thi
 ## Steps
 | Step | What | State |
 |---|---|---|
-| 1 | Colors, control sizes, corners, close button, segmented switch, focus ring | Built |
+| 1 | Colors, control sizes, corners, close button, segmented switch, slider, focus ring | Built |
 | 2 | Frame and engine page: side rail, Run button, drive panel, time chip, goal chip, gauges | Next |
 | 3 | Garage screens, with the worked-on part highlighted | Planned |
 | 4 | Animated 3D view, whole-car view, tap a part, before-change line | Planned |

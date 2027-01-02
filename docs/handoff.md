@@ -2,21 +2,24 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: b57b08d576cd90e52861f4e26b3462876dc0d57a
+Last green commit: 78faba0
 
 ## Current branch
-`UI-cockpit-foundations`, version 0.8.2. Pull request 5 (`fix-speed-slider`, 0.8.1) is open and should merge first;
-then merge `main` into this branch. Step 1 does not touch `GameSlider`: restyle its thumb and track after that merge.
+`UI-cockpit-foundations`, version 0.8.2.
 
 ## Done
-- Stages 1 to 5 are merged into `main`.
+- Stages 1 to 5 and the slider fix (pull request 5) are merged into `main`.
 - The owner approved the cockpit mockups, including the 3D view.
 
 ## In progress
-- The cockpit design, step 1 of 5 (`docs/engineering/06-cockpit-design.md`).
+- The cockpit design, step 1 of 5 (`docs/engineering/06-cockpit-design.md`): built, in its pull request.
 
 ## Next step
-Finish the checks and pull request for step 1, then stop for the owner's feedback.
+The owner reviews and merges step 1 and says what to change. Then step 2, the frame and engine page.
+
+The pull request needs the label `test-change-approved`, because the screen pictures changed.
+Not reviewed: emulator screenshots and logcat files (this cloud session cannot download them). Animations were not
+watched.
 
 ## The stages after that
 
