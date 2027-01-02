@@ -71,6 +71,21 @@ class TransportTest(private val device: String, private val qualifiers: String) 
     }
 
     @Test
+    fun aReplayHasItsOwnWayOut() {
+        press("Run")
+        move(RUN_SECONDS)
+        node("Exit replay").assertDoesNotExist()
+        press("Play")
+        compose.assertLayoutRules()
+        compose.takePicture("transport_exit_$device")
+        press("Exit replay")
+        node("Exit replay").assertDoesNotExist()
+        node("Play").assertIsEnabled()
+        node("Stop").assertIsNotEnabled()
+        assertEquals(null, game.engine.room.replay)
+    }
+
+    @Test
     fun theKeyTurnsToAccessoriesAndBack() {
         press("ACC")
         assertEquals(Key.Acc, game.engine.screen.value.key)
