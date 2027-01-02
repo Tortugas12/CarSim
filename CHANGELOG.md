@@ -18,6 +18,7 @@ The newest changes come first.
 ## Shared rules and checks
 - All coding agents now follow one stricter rule set in `AGENTS.md`: branch names, version numbers, tests,
   interface polish and what must happen before a pull request.
+- Every pull request now builds a signed release app as well as a debug app to test with.
 - GitHub now also scans for committed passwords, guards the rules on pull requests, publishes a release when a
   `release-` branch is merged, and plays the app on two more screen shapes.
 - The version number now lives in the `VERSION` file.
