@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: ac33faa
+Last green commit: 09d6b11
 
 ## Current branch
 `feat-garage`, from `main`. Version 0.8.0. No pull request yet: create it only after the steps in `AGENTS.md`.
@@ -12,10 +12,13 @@ Last green commit: ac33faa
 - Stage 5, the garage, is built on `feat-garage` (`docs/engineering/05-garage.md`).
 
 ## In progress
-- The checks before the stage 5 pull request (`AGENTS.md`, "Before a pull request").
+- Nothing. Stage 5 passed `scripts/check.sh`, CI and all five emulators on the commit above.
 
 ## Next step
-Finish those checks, then ask the owner whether to open the pull request. Stage 6 waits for their feedback.
+Ask the owner whether to open the stage 5 pull request. Stage 6 waits for their feedback.
+
+Not reviewed: the emulator screenshots and logcat files, because this cloud session's network blocks the download.
+The job logs show no CarSim crash or freeze. Animations were not watched.
 
 ## The stages after that
 
@@ -36,8 +39,8 @@ Each stage ends with green checks, tests, screenshots that were looked at, emula
 
 ## Known problems and what was not tested
 - Nothing has run on the owner's real devices.
-- The pull request for this branch needs the owner's labels `test-change-approved` (the header changed the saved
-  screen pictures) and `guard-change-approved` (the emulator audit changed).
+- The pull request for this branch needs the owner's labels `test-change-approved` (the header, engine view and an emulator test
+  changed) and `guard-change-approved` (the emulator audit changed).
 - The shared rules ask for animated transitions. Stages 1 to 4 have not been reviewed against that rule.
 
 ## Lessons that save time
