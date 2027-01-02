@@ -145,3 +145,5 @@ and `KEY_PASSWORD`. Without them the release is published with no app file. Use 
 
 The **Test APK** check uploads `test-apk-pr-<number>` (debug) and `signed-apk-pr-<number>` (signed release, installs
 over a published release). The signed one needs the release signing secrets.
+
+Pull requests that only change docs, rules or other workflows skip the emulators, and `emulator` still passes.
