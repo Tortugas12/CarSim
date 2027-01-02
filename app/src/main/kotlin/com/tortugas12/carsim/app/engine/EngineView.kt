@@ -27,19 +27,24 @@ import com.tortugas12.carsim.app.garage.ResultsCard
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.Look
 import com.tortugas12.carsim.app.ui.Segmented
+import com.tortugas12.carsim.app.ui.Settling
+import com.tortugas12.carsim.game.garage.PartGroups
 import com.tortugas12.carsim.render.Palette
 import com.tortugas12.carsim.render.engine.EngineSide
 import com.tortugas12.carsim.render.engine.EngineStage
 import com.tortugas12.carsim.render.engine.StageView
+import com.tortugas12.carsim.sim.Category
 
 /** The engine itself, with what floats over it. */
 @Composable
 internal fun Engine(game: GameViewModel, around: Around, modifier: Modifier) = Box(modifier) {
     val state by game.state.collectAsStateWithLifecycle()
     val screen by game.engine.screen.collectAsStateWithLifecycle()
-    val side = EngineSide.withId(state.preferences.engineSide)
-    val view = StageView(side, around.showsGauges, isCalm = isCalm(), showsLamps = around.showsLamps)
-    EngineStage(game.engine.room, view, game.engine.time, Modifier.fillMaxSize())
+    val side = around.side ?: EngineSide.withId(state.preferences.engineSide)
+    val view = StageView(side, around.showsGauges, isCalm(), around.showsLamps, around.focus, around.showsCar)
+    Settling(side to around.showsCar, Modifier.fillMaxSize()) {
+        EngineStage(game.engine.room, view, game.engine.time, Modifier.fillMaxSize()) { game.openPart(it) }
+    }
     ResultsCard(game, Modifier.align(Alignment.TopCenter))
     if (screen.failure == null && screen.showing == null) {
         StatusLine(screen, Modifier.align(Alignment.BottomStart).background(Palette.Background.copy(alpha = 0.7f)))
@@ -68,6 +73,11 @@ fun ViewSwitch(game: GameViewModel, modifier: Modifier = Modifier) {
         EngineSide.entries, EngineSide.withId(state.preferences.engineSide),
         title = { it.title }, onChoose = game::lookFrom, modifier.width(240.dp),
     )
+}
+
+/** A tap on a part of the engine opens its shelf. */
+private fun GameViewModel.openPart(part: Category<*>) {
+    PartGroups.engine.flatMap { it.categories }.find { it == part }?.let(::openShelf)
 }
 
 private fun GameStore.lookFrom(side: EngineSide) = prefer { it.copy(engineSide = side.id) }

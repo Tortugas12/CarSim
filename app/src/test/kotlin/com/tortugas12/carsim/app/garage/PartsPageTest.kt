@@ -59,6 +59,8 @@ class PartsPageTest(private val device: String, private val qualifiers: String) 
     @Test
     fun aPartCanBeBoughtAndTakenBack() {
         val exhaust = AirParts.exhaust.options[1]
+        // The exhaust is on the Pipes tab.
+        compose.onNodeWithText("Pipes").performClick()
         compose.onNodeWithText("Exhaust").performScrollTo().performClick()
         more()
         compose.onNodeWithText("Undo last change").assertIsNotEnabled()

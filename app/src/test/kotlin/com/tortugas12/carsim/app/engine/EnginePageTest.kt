@@ -58,7 +58,7 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
 
     @Test
     fun everySideCanBeSeen() {
-        for (side in listOf("Side", "Top", "All")) {
+        for (side in listOf("Side", "Top", "3D")) {
             compose.onNodeWithText(side).performClick()
             compose.onNodeWithText(side).assertIsSelected()
             play(0.1)

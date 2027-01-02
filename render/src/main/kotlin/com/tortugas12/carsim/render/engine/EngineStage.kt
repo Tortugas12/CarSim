@@ -1,6 +1,11 @@
 package com.tortugas12.carsim.render.engine
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
@@ -38,37 +43,86 @@ data class StageView(
     /** True when the player asked Android to remove animations. */
     val isCalm: Boolean = false,
     val showsLamps: Boolean = showsGauges,
+    /** The parts to light up and raise. */
+    val focus: Set<Category<*>> = emptySet(),
+    /** Draws the whole car in place of the engine. */
+    val showsCar: Boolean = false,
 )
 
-/** The running engine with its gauges. [time] counts real seconds, and a change in it draws the next frame. */
+/**
+ * The running engine with its gauges. [time] counts real seconds, and a change in it draws the next frame. A tap on
+ * a part reports it to [onPart].
+ */
 @Composable
-fun EngineStage(room: EngineRoom, view: StageView, time: State<Float>, modifier: Modifier = Modifier) {
+fun EngineStage(
+    room: EngineRoom,
+    view: StageView,
+    time: State<Float>,
+    modifier: Modifier = Modifier,
+    onPart: (Category<*>) -> Unit = {},
+) {
     val text = rememberCanvasText()
     val outline = rememberGraphicsLayer()
     val tint = rememberGraphicsLayer()
-    val description = "Engine, seen from the ${view.side.title.lowercase()}"
-    Canvas(modifier.semantics { contentDescription = description }) {
-        val area = Size(size.width / density, size.height / density)
-        val layout = if (view.showsGauges) arrangeStage(area) else engineOnly(area, view.showsLamps)
-        val frame = StageFrame(room, view, layout, time.value)
+    val raised = if (view.focus.isEmpty()) 0f else 1f
+    val lift by animateFloatAsState(raised, spring(LIFT_BOUNCE, LIFT_STIFF), label = "lift")
+    val description =
+        if (view.showsCar) "The whole car" else "Engine, seen from the ${view.side.title.lowercase()}"
+    Canvas(modifier.tapsParts(room, view, onPart).semantics { contentDescription = description }) {
+        val layout = layoutOf(view, size.width / density, size.height / density)
+        val frame = StageFrame(room, view, layout, time.value, lift)
         inDp(text) {
             gauges(frame)
             drawEngine(frame)
         }
+        val light = Spotlight(outline, tint)
         val failing = room.failingParts()
-        if (failing.isNotEmpty() && view.side != EngineSide.All) {
-            spotlight(frame, text, failing, Spotlight(outline, tint))
-        }
+        // The 3D view keeps its colors, and shows the part by raising it.
+        if (failing.isNotEmpty()) spotlight(frame, text, failing, light)
         inDp(text) {
             cylinderLamps(frame)
-            pointAtProblem(frame, it)
+            if (view.focus.isEmpty()) pointAtProblem(frame, it)
         }
+        if (view.focus.isNotEmpty()) spotlight(frame, text, view.focus, light, Palette.Cool)
     }
 }
 
-internal class StageFrame(val room: EngineRoom, val view: StageView, val layout: StageLayout, time: Float) {
-    val scene = room.scene(view.isCalm)
-    val drawings = layout.place(view.side)
+private const val LIFT_BOUNCE = 0.6f
+private const val LIFT_STIFF = 220f
+
+private fun layoutOf(view: StageView, width: Float, height: Float): StageLayout {
+    val area = Size(width, height)
+    return if (view.showsGauges) arrangeStage(area) else engineOnly(area, view.showsLamps)
+}
+
+private fun StageView.drawings(layout: StageLayout) =
+    if (showsCar) listOf(PlacedDrawing(CarView, layout.engine)) else layout.place(side)
+
+private fun Modifier.tapsParts(room: EngineRoom, view: StageView, onPart: (Category<*>) -> Unit) =
+    pointerInput(view) {
+        detectTapGestures { tap ->
+            val layout = layoutOf(view, size.width / density, size.height / density)
+            val build = room.car.build
+            view.drawings(layout)
+                .flatMap { placed -> placed.drawing.places(build).map { it.key to placed.onScreen(it.value) } }
+                .minByOrNull { (_, place) -> (place - tap / density).getDistance() }
+                ?.takeIf { (_, place) -> (place - tap / density).getDistance() <= REACH }
+                ?.let { (part, _) -> onPart(part) }
+        }
+    }
+
+/** How far from a part, in dp, a tap still means it. */
+private const val REACH = 44f
+
+internal class StageFrame(
+    val room: EngineRoom,
+    val view: StageView,
+    val layout: StageLayout,
+    time: Float,
+    lift: Float = 0f,
+) {
+    val scene = room.scene(view.isCalm).copy(focus = view.focus, lift = lift)
+    val drawings = view.drawings(layout)
     val problem = room.problemInSight()
 
     /** A slow throb that draws the eye, from 0.4 to 1. */

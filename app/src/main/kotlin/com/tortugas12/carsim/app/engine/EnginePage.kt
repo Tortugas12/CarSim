@@ -23,10 +23,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tortugas12.carsim.app.GameViewModel
+import com.tortugas12.carsim.app.garage.MenuKind
 import com.tortugas12.carsim.app.garage.MenuSheet
 import com.tortugas12.carsim.app.garage.ReturnToProblems
 import com.tortugas12.carsim.app.ui.Settling
 import com.tortugas12.carsim.render.engine.GaugeCluster
+import com.tortugas12.carsim.game.garage.TuneGroup
+import com.tortugas12.carsim.render.engine.EngineSide
 import com.tortugas12.carsim.render.engine.RevGraph
 
 /** The running engine, its controls and the cold-start menu. */
@@ -128,7 +131,7 @@ private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) 
     val engine: @Composable (Modifier) -> Unit = { place ->
         Column(place) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                Engine(game, Around(showsGauges = false), Modifier.fillMaxSize())
+                Engine(game, aroundMenu(game, kind), Modifier.fillMaxSize())
                 val option = shop.category?.let { state.car.build.optionIn(it) }
                 PreviewTag(option != null && option != shop.option, Modifier.align(Alignment.TopStart))
             }
@@ -146,6 +149,21 @@ private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) 
             engine(Modifier.weight(1f).fillMaxWidth())
             menu(Modifier.height(room.height * state.preferences.menuHeight.toFloat()).fillMaxWidth())
         }
+    }
+}
+
+/** Choosing parts or tuning looks at the engine in 3D, with the part in hand raised. */
+@Composable
+private fun aroundMenu(game: GameViewModel, kind: MenuKind): Around {
+    val shop by game.garage.screen.collectAsStateWithLifecycle()
+    val group by game.garage.tuner.group.collectAsStateWithLifecycle()
+    val touched by game.garage.tuner.touched.collectAsStateWithLifecycle()
+    return when (kind) {
+        MenuKind.Parts -> Around(false, side = EngineSide.All, focus = setOfNotNull(shop.category))
+        MenuKind.Tune -> Around(
+            false, side = EngineSide.All, focus = setOfNotNull(touched), showsCar = group != TuneGroup.Engine,
+        )
+        else -> Around(showsGauges = false)
     }
 }
 
