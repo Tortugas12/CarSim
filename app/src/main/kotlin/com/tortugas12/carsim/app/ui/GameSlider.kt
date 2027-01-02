@@ -34,7 +34,11 @@ fun GameSlider(
     SideEffect { if (!state.isDragging) state.value = value }
     Slider(
         state = state,
-        onValueChange = onChange,
+        // A slider that is given a listener no longer moves its own thumb.
+        onValueChange = {
+            state.value = it
+            onChange(it)
+        },
         onValueChangeFinished = onDone,
         modifier = modifier.semantics { contentDescription = name },
         thumb = { Box(Modifier.size(18.dp, 30.dp).background(Palette.Ink, RoundedCornerShape(4.dp))) },

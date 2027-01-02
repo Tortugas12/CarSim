@@ -2,10 +2,10 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: f447f7b9f2e66680b3cdbd8cc4cbbbb5670bae3e
+Last green commit: bd20165
 
 ## Current branch
-`chore-release-on-version-change`, pull request 2. Version 0.8.0; the garage (pull request 3) is merged and released.
+`fix-speed-slider`, version 0.8.1. Pull requests 1 to 3 are merged.
 
 ## Done
 - Stages 1 to 4 and the shared rules are merged into `main`.
@@ -13,13 +13,14 @@ Last green commit: f447f7b9f2e66680b3cdbd8cc4cbbbb5670bae3e
 - Only merging a `release-` branch publishes a release (`chore-release-on-version-change`).
 
 ## In progress
-- Nothing. Stage 5 passed `scripts/check.sh`, CI and all five emulators on the commit above.
+- A UI overhaul before stage 6, approved by the owner. First this slider fix, then mockups for the owner to approve.
+  No app code for the new design until they do.
 
 ## Next step
-The owner merges pull request 2. Stage 6 waits for their feedback.
-
-Not reviewed: the emulator screenshots and logcat files, because this cloud session's network blocks the download.
-The job logs show no CarSim crash or freeze. Animations were not watched.
+The owner is reviewing the mockups (claude.ai artifact "CarSim cockpit redesign", private to the owner). They liked
+the layout and asked for: the worked-on part highlighted, an animated isometric view replacing "All" that opens when
+choosing parts or tuning, parts pulled out of a see-through engine, a whole-car view for chassis settings, tap a part
+to open it, and a before-change line on the graph. Build the new layout first, the 3D view as its own step.
 
 ## The stages after that
 

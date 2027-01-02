@@ -2,6 +2,9 @@
 
 The newest changes come first.
 
+## 0.8.1
+- The speed of time and tuning sliders now move under your finger.
+
 ## 0.8.0
 - A parts shop for the engine: buy, fit, sell and save up for parts, each with its own drawing.
 - Pick a part to see it on the engine and read a rough guess of what it would change, before paying.
