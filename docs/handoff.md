@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: b57b08d576cd90e52861f4e26b3462876dc0d57a
+Last green commit: 1f1d6e5
 
 ## Current branch
 `fix-speed-slider`, version 0.8.1. Pull requests 1 to 3 are merged.
@@ -17,7 +17,10 @@ Last green commit: b57b08d576cd90e52861f4e26b3462876dc0d57a
   No app code for the new design until they do.
 
 ## Next step
-Mockups: tablet first, then Fold, phone and handheld. Look: modern car cockpit. Layout: engine first.
+The owner is reviewing the mockups (claude.ai artifact "CarSim cockpit redesign", private to the owner). They liked
+the layout and asked for: the worked-on part highlighted, an animated isometric view replacing "All" that opens when
+choosing parts or tuning, parts pulled out of a see-through engine, a whole-car view for chassis settings, tap a part
+to open it, and a before-change line on the graph. Build the new layout first, the 3D view as its own step.
 
 ## The stages after that
 
