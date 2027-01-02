@@ -9,6 +9,7 @@ The newest changes come first.
   version reaches `main`, and plays the app on two more screen shapes.
 - The version number now lives in the `VERSION` file.
 - A release is now published only when a merge changes the version number, so tooling changes release nothing.
+- The emulator check fails only for CarSim's own crashes and freezes, not for other apps on the emulator.
 
 ## 0.7.0, in progress: native Android app
 
