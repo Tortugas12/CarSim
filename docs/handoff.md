@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: bb86079
+Last green commit: 7cbbc87
 
 ## Current branch
 `feat-cockpit-design`, version 0.9.0.
