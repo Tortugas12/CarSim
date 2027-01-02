@@ -8,6 +8,7 @@ The newest changes come first.
 - GitHub now also scans for committed passwords, guards the rules on pull requests, publishes a release when a new
   version reaches `main`, and plays the app on two more screen shapes.
 - The version number now lives in the `VERSION` file.
+- A release is now published only when a merge changes the version number, so tooling changes release nothing.
 
 ## 0.7.0, in progress: native Android app
 
