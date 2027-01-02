@@ -43,9 +43,17 @@ def gauge_body():
     studio.disc(0.0, 0.012, 0.955, m['face'])
 
 
-def gauge_needle():
+def needle(color):
     m = stage()
-    studio.plate([(-0.035, -0.22), (-0.007, 0.86), (0.007, 0.86), (0.035, -0.22)], 0.09, 0.11, m['amber'], 0.008)
+    studio.plate([(-0.035, -0.22), (-0.007, 0.86), (0.007, 0.86), (0.035, -0.22)], 0.09, 0.11, m[color], 0.008)
+
+
+def gauge_needle():
+    needle('amber')
+
+
+def gauge_needle_alarm():
+    needle('red')
 
 
 def gauge_cap():
@@ -72,17 +80,18 @@ def key():
     m = stage()
     studio.plate(box(0.05, -0.29, 0.29), 0.16, 0.175, m['black'], 0.004)
     studio.plate(box(0.04, -0.24, 0.24), 0.17, 0.50, m['chrome'], 0.012)
-    wide, high, corner = 0.15, 0.52, 0.08
+    wide, high, corner = 0.24, 0.72, 0.12
     grip = [(-wide + corner, -high), (wide - corner, -high), (wide, -high + corner), (wide, high - corner),
             (wide - corner, high), (-wide + corner, high), (-wide, high - corner), (-wide, -high + corner)]
     studio.plate(grip, 0.43, 0.72, m['plastic'], 0.075)
-    studio.plate(box(0.065, -0.30, -0.03), 0.72, 0.74, m['chrome'], 0.012)
-    studio.disc(0.72, 0.745, 0.06, m['red'], 0.01, at=(0, 0.30))
+    studio.plate(box(0.11, -0.42, -0.04), 0.72, 0.74, m['chrome'], 0.012)
+    studio.disc(0.72, 0.745, 0.11, m['red'], 0.01, at=(0, 0.42))
 
 
 PICTURES = {
     'art_gauge_body': gauge_body,
     'art_gauge_needle': gauge_needle,
+    'art_gauge_needle_alarm': gauge_needle_alarm,
     'art_gauge_cap': gauge_cap,
     'art_lock': lock,
     'art_key': key,

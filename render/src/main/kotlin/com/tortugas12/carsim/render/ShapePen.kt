@@ -5,6 +5,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
@@ -12,6 +14,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
 
 /** Draws simple shapes. Everything solid gets a dark edge unless told otherwise. */
 open class ShapePen(private val scope: DrawScope) {
@@ -51,6 +54,15 @@ open class ShapePen(private val scope: DrawScope) {
 
     fun line(x1: Float, y1: Float, x2: Float, y2: Float, color: Color, width: Float) =
         scope.drawLine(color, Offset(x1, y1), Offset(x2, y2), width, StrokeCap.Round)
+
+    /** A rendered picture, [side] wide, with its middle at ([x], [y]). */
+    fun picture(image: ImageBitmap, x: Float, y: Float, side: Float) {
+        val size = side / image.width
+        scope.withTransform({
+            translate(x - side / 2, y - side / 2)
+            scale(size, size, Offset.Zero)
+        }) { drawImage(image, filterQuality = FilterQuality.High) }
+    }
 
     /** A filled shape with a dark edge. */
     fun solid(path: Path, fill: Brush, edge: Float = EDGE) {

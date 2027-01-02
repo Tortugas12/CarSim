@@ -25,12 +25,14 @@ import com.tortugas12.carsim.game.engine.EngineRoom
 import com.tortugas12.carsim.game.engine.failingParts
 import com.tortugas12.carsim.game.engine.problemInSight
 import com.tortugas12.carsim.render.CanvasText
+import com.tortugas12.carsim.render.DialArt
 import com.tortugas12.carsim.render.Palette
 import com.tortugas12.carsim.render.Pen
 import com.tortugas12.carsim.render.TURN
 import com.tortugas12.carsim.render.dial
 import com.tortugas12.carsim.render.inDp
 import com.tortugas12.carsim.render.rememberCanvasText
+import com.tortugas12.carsim.render.rememberDialArt
 import com.tortugas12.carsim.sim.Category
 import kotlin.math.cos
 import kotlin.math.sin
@@ -64,6 +66,7 @@ fun EngineStage(
     onPart: (Category<*>) -> Unit = {},
 ) {
     val text = rememberCanvasText()
+    val art = rememberDialArt()
     val outline = rememberGraphicsLayer()
     val tint = rememberGraphicsLayer()
     val ghost = rememberGraphicsLayer()
@@ -79,7 +82,7 @@ fun EngineStage(
         val layout = layoutOf(view, size.width / density, size.height / density)
         val frame = StageFrame(room, view, layout, time.value)
         inDp(text) {
-            gauges(frame)
+            gauges(frame, art)
             shade(frame.layout, dim)
         }
         engine(frame, text, ghost, picked.parts, fade)
@@ -167,11 +170,11 @@ private fun Pen.shade(layout: StageLayout, dim: Float) {
 
 private const val UNPOWERED = 0.55f
 
-private fun Pen.gauges(frame: StageFrame) {
+private fun Pen.gauges(frame: StageFrame, art: DialArt) {
     val place = frame.layout.tachometer ?: return
     val gauges = gaugesOf(frame.room, place.radius)
-    dial(place, gauges.tachometer)
-    frame.layout.small.zip(gauges.small).forEach { (at, model) -> dial(at, model) }
+    dial(place, gauges.tachometer, art)
+    frame.layout.small.zip(gauges.small).forEach { (at, model) -> dial(at, model, art) }
 }
 
 private fun Pen.drawEngine(frame: StageFrame) = frame.drawings.forEach { placed ->

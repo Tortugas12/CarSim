@@ -13,17 +13,19 @@ import com.tortugas12.carsim.render.DialPlace
 import com.tortugas12.carsim.render.dial
 import com.tortugas12.carsim.render.inDp
 import com.tortugas12.carsim.render.rememberCanvasText
+import com.tortugas12.carsim.render.rememberDialArt
 
 /** The gauges on their own: a large rev counter over four small ones. */
 @Composable
 fun GaugeCluster(room: EngineRoom, time: State<Float>, modifier: Modifier = Modifier) {
     val text = rememberCanvasText()
+    val art = rememberDialArt()
     Canvas(modifier.semantics { contentDescription = "Gauges" }) {
         time.value
         inDp(text) { area ->
             val places = clusterPlaces(area)
             val gauges = gaugesOf(room, places.first().radius)
-            places.zip(listOf(gauges.tachometer) + gauges.small).forEach { (place, model) -> dial(place, model) }
+            places.zip(listOf(gauges.tachometer) + gauges.small).forEach { (place, model) -> dial(place, model, art) }
         }
     }
 }

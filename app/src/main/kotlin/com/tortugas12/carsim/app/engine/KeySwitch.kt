@@ -2,7 +2,9 @@ package com.tortugas12.carsim.app.engine
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,20 +14,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.unit.dp
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.HoldButton
 import com.tortugas12.carsim.app.ui.Look
 import com.tortugas12.carsim.game.engine.Key
 import com.tortugas12.carsim.render.Palette
+import com.tortugas12.carsim.render.R
 
 /**
  * The key, with Off, ACC and IGN around its barrel. IGN is held to crank and springs back when let go.
@@ -71,10 +70,9 @@ private fun EngineStation.crank() {
 @Composable
 private fun Barrel(key: Key) {
     val angle by animateFloatAsState(key.angle, spring(KEY_BOUNCE, KEY_STIFF), label = "key")
-    Canvas(Modifier.size(40.dp)) {
-        drawCircle(Palette.Raised)
-        drawCircle(Palette.Dim, style = Stroke(2.dp.toPx()))
-        rotate(angle) { key() }
+    Box(Modifier.size(BARREL)) {
+        Image(painterResource(R.drawable.art_lock), null, Modifier.fillMaxSize())
+        Image(painterResource(R.drawable.art_key), null, Modifier.fillMaxSize().graphicsLayer { rotationZ = angle })
     }
 }
 
@@ -90,14 +88,5 @@ private val Key.angle: Float
 private const val TURN = 70f
 private const val KEY_BOUNCE = 0.55f
 private const val KEY_STIFF = 320f
-private const val KEY_LENGTH = 0.72f
-private const val DOT = 0.4f
 private const val PAST = 105f
-
-private fun DrawScope.key() {
-    val wide = 8.dp.toPx()
-    val long = size.height * KEY_LENGTH
-    val corner = CornerRadius(wide / 2)
-    drawRoundRect(Palette.Ink, Offset(center.x - wide / 2, center.y - long / 2), Size(wide, long), corner)
-    drawCircle(Palette.Red, wide * DOT, Offset(center.x, center.y - long / 2 + wide / 2))
-}
+private val BARREL = 48.dp

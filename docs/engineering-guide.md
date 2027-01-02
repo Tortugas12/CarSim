@@ -1,5 +1,7 @@
 # CarSim Engineering Guide
 
+Rendered pictures live in `render/src/main/res/drawable-nodpi/`. The scripts in `tools/art/` make them.
+
 CarSim is a native Android game in Kotlin and Jetpack Compose. It is being rebuilt from the HTML version in `reference/html-game/`.
 
 ## Modules

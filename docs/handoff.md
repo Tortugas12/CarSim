@@ -5,25 +5,18 @@ Read this first. Keep it short and current: replace old content, do not pile it 
 Last green commit: 5172e3d
 
 ## Current branch
-`feat-cockpit-design`, version 0.9.0.
+`feat-rendered-art`, version 0.10.0.
 
 ## Done
-- Stages 1 to 5, the slider fix and design step 1 are merged into `main`.
-- Design steps 2 to 4 are built on this branch (`docs/engineering/06-cockpit-design.md`).
+- Stages 1 to 5 and the cockpit design (pull requests up to 8) are merged into `main`.
 
 ## In progress
-- The pull request for the cockpit design.
+- Blender artwork (decision 0007). The gauges and ignition key use pictures. Next is the 3D engine, then the other
+  views, the whole car, part pictures and the crate. The owner approved the look, including see-through parts.
+- `fix-exit-replay` (0.9.1) waits for its pull request.
 
 ## Next step
-The owner tries the test app on the tablet and merges pull request 8. Then, on a new branch, the Blender artwork.
-
-The owner asked that every drawing become a picture rendered in Blender: all engine views, the whole car, parts,
-the crate, gauges, and the ignition and key. Text, buttons and graphs stay in code. Draft renders were shown and the
-engine and dash drafts await the owner's answer. The draft scripts were not committed.
-
-The pull request needs the label `test-change-approved`, because screen pictures and tests changed.
-Not reviewed: emulator screenshots and logcat files (this cloud session cannot download them). Animations were not
-watched.
+Render the 3D engine. The draft engine script was not committed and may need writing again.
 
 ## The stages after that
 
