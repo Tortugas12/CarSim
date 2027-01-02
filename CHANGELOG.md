@@ -3,7 +3,7 @@
 The newest changes come first.
 
 ## 0.8.0
-- A parts shop for the engine: buy, fit, sell and save up for parts.
+- A parts shop for the engine: buy, fit, sell and save up for parts, each with its own drawing.
 - Money, Undo and the career or sandbox switch are at the top of every page.
 - The emulator check now fails only for CarSim's own crashes and freezes.
 

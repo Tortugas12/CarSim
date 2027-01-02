@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -34,6 +35,7 @@ import com.tortugas12.carsim.game.garage.PartChoice
 import com.tortugas12.carsim.game.garage.Shop
 import com.tortugas12.carsim.game.garage.specText
 import com.tortugas12.carsim.render.Palette
+import com.tortugas12.carsim.render.parts.PartPicture
 import com.tortugas12.carsim.render.tierOf
 import com.tortugas12.carsim.sim.Category
 import com.tortugas12.carsim.sim.PartSpec
@@ -61,7 +63,10 @@ private fun PartCard(game: GameViewModel, state: GameState, choice: PartChoice, 
             .selectable(isPicked) { game.garage.pick(choice.option) }
             .padding(10.dp),
     ) {
-        Facts(game, state, choice)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            PartPicture(choice.category, choice.option, Modifier.size(52.dp))
+            Column(Modifier.weight(1f)) { Facts(game, state, choice) }
+        }
         AnimatedVisibility(isPicked) { Actions(game, state, choice) }
     }
 }

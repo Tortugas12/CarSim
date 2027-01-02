@@ -14,7 +14,7 @@ Last green commit: f14cd23
 ## In progress
 - Stage 5, the garage.
 
-## Next step: part drawings, then previews and sliders
+## Next step: previews for parts not yet fitted, then tuning sliders
 **Done when:** a full buy, fit and tune loop works.
 
 **Port from:** `reference/html-game/game/ui-panels.js` and `views.js`. For part close-ups, see `BEST_VIEW` in `ui-panels.js` and `SPAN` in `ui-screens.js`.

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.material3.Text
@@ -33,6 +34,7 @@ import com.tortugas12.carsim.game.garage.PartChoice
 import com.tortugas12.carsim.game.garage.PartGroups
 import com.tortugas12.carsim.render.Palette
 import com.tortugas12.carsim.render.colorOf
+import com.tortugas12.carsim.render.parts.PartPicture
 import com.tortugas12.carsim.sim.Category
 import com.tortugas12.carsim.sim.PartSpec
 
@@ -62,6 +64,8 @@ private fun AllShelves(game: GameViewModel, onClose: () -> Unit) = Panel("Parts"
     }
 }
 
+private val PictureSize = 52.dp
+
 /** One shelf, with what is fitted from it. The stripe shows how good that part is. */
 @Composable
 private fun Shelf(game: GameViewModel, category: Category<PartSpec>, modifier: Modifier) {
@@ -77,6 +81,7 @@ private fun Shelf(game: GameViewModel, category: Category<PartSpec>, modifier: M
             .clickable(source, LocalIndication.current) { game.garage.show(category) }
             .padding(10.dp),
     ) {
+        PartPicture(category, choice.option, Modifier.size(PictureSize))
         Text(category.name, fontWeight = FontWeight.Bold)
         val words = if (isSavingUp) "Saving up" else choice.part.name
         Text(words, color = Palette.Dim, fontSize = 14.sp, lineHeight = 18.sp)

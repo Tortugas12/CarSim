@@ -89,7 +89,10 @@ Random numbers are replaced by one fixed value in both versions. To record it ag
 
 If you change how a part looks on purpose, the original is no longer right for that picture. Agree the change with the owner, then copy the new picture over the old one.
 
-To record the originals again, run `node tools/reference/export-pictures.js`. It needs Playwright and Chromium.
+To record the originals again, run `node tools/reference/export-pictures.js`.
+
+The part drawings are compared the same way, one square each, from `render/src/test/resources/parts/`. Record them
+with `node tools/reference/export-part-pictures.js`. It needs Playwright and Chromium.
 
 ## Tests of moving screens
 
