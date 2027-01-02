@@ -13,10 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,13 +38,15 @@ import com.tortugas12.carsim.game.garage.TuneGroup
 import com.tortugas12.carsim.game.garage.dialsFor
 import com.tortugas12.carsim.render.Palette
 import com.tortugas12.carsim.sim.Setting
+import com.tortugas12.carsim.sim.catalog.ChassisParts
 
 /** The settings of the engine, the gearbox and the suspension. A locked one leads to the part that opens it. */
 @Composable
 fun TuneMenu(game: GameViewModel, modifier: Modifier = Modifier) {
-    var group by rememberSaveable { mutableStateOf(TuneGroup.Engine) }
+    val group by game.garage.tuner.group.collectAsStateWithLifecycle()
     Panel("Tune", game::closeMenu, modifier) {
-        Segmented(TuneGroup.entries, group, title = { it.title }, onChoose = { group = it })
+        Segmented(TuneGroup.entries, group, title = { it.title }, onChoose = game.garage.tuner::look)
+        TunePreview(game)
         Settling(group) { Dials(game, it) }
     }
 }
@@ -93,7 +92,10 @@ private fun Adjustable(tuner: Tuner, dial: Dial) {
             GameSlider(
                 dial.name,
                 dial.value.toFloat(),
-                onChange = { tuner.set(dial.setting, dial.snap(it.toDouble())) },
+                onChange = {
+                    tuner.touched.value = dial.part
+                    tuner.set(dial.setting, dial.snap(it.toDouble()))
+                },
                 modifier = Modifier.weight(1f),
                 range = dial.low.toFloat()..dial.high.toFloat(),
                 onDone = tuner::letGo,
@@ -104,10 +106,14 @@ private fun Adjustable(tuner: Tuner, dial: Dial) {
     }
 }
 
+/** The part behind a setting. Tire pressures have no lock, and belong to the tires. */
+private val Dial.part get() = lock?.category ?: ChassisParts.tires
+
 /** One step down or up, for keys, gamepads and careful fingers. */
 @Composable
 private fun Nudge(tuner: Tuner, dial: Dial, sign: String, name: String, change: Double) {
     val nudge = {
+        tuner.touched.value = dial.part
         tuner.set(dial.setting, dial.snap(dial.value + change))
         tuner.letGo()
     }

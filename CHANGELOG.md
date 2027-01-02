@@ -2,6 +2,18 @@
 
 The newest changes come first.
 
+## 0.9.0
+- The engine page is rebuilt around the engine: a car key with OFF, ACC and IGN positions (hold IGN to start), separate Run and Stop buttons, separate Play
+  and Pause buttons for replays, a time button, a Drive
+  panel for holding rpm, free revving and starting, and the gauges and graph beside the engine on wide screens.
+- Pages are on a side rail or a bottom bar. Dot's message and your savings sit behind the goal button, and Undo,
+  Sandbox and restarting are in the menu at the top.
+- A new 3D view shows the whole engine and replaces All. It opens by itself while you choose parts or tune, and the
+  part you are working on stays solid while everything else turns see-through.
+- Tap a part on the engine to open its shop page.
+- Chassis settings show the whole car. Tuning draws wheel power before and after your change.
+- The parts shop has a tab for each part of the engine.
+
 ## 0.8.2
 - A new dark cockpit look begins: new colors, rounder buttons that are all one height, a proper close button, a
   switch for the Tune tabs, round slider knobs with a red trail, and a clear ring around whatever a keyboard or gamepad is on.

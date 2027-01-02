@@ -10,9 +10,11 @@ import com.tortugas12.carsim.game.roundHalfUp
 import com.tortugas12.carsim.game.roundToTens
 import com.tortugas12.carsim.sim.catalog.FuelParts
 
-enum class RunButton(val title: String) { Run("Run"), Stop("Stop"), Close("Close") }
+/** What is going on that Run and Stop act on: nothing, the engine working, or a replay. */
+enum class RunButton { Run, Stop, Close }
 
-enum class ReplayButton(val title: String) { Hidden(""), Replay("Replay"), Pause("Pause"), Play("Play") }
+/** Whether there is a run to play back, and what the playback is doing. */
+enum class ReplayButton { Hidden, Replay, Pause, Play }
 
 /** What the buttons and words on the engine page show. The drawing reads the engine itself. */
 data class EngineScreen(
@@ -53,8 +55,8 @@ internal fun EngineRoom.readScreen(failure: Failure?, isMenuOpen: Boolean) = Eng
 /** The key as the player should see it, also when Run turned it for them. */
 private fun EngineRoom.keyPosition() = when {
     ignition.key == Key.Start && !engine.isRunning -> Key.Start
-    engine.isRunning || ignition.key != Key.Off || ignition.isAutomatic -> Key.On
-    else -> Key.Off
+    engine.isRunning || ignition.key != Key.Off && ignition.key != Key.Acc || ignition.isAutomatic -> Key.On
+    else -> ignition.key
 }
 
 private fun EngineRoom.replayButton(): ReplayButton {

@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tortugas12.carsim.app.ui.Tokens
 import com.tortugas12.carsim.app.GameViewModel
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.Look
@@ -53,15 +53,15 @@ fun ResultsCard(game: GameViewModel, modifier: Modifier = Modifier) {
             (slideInVertically { -it } + fadeIn()) togetherWith (slideOutVertically { -it } + fadeOut())
         },
         label = "results",
-    ) { new -> if (new != null) Card(new, onClose = game.garage.delivery::dismiss) }
+    ) { new -> if (new != null) Card(new, onUndo = game.garage::undo, onClose = game.garage.delivery::dismiss) }
 }
 
 @Composable
-private fun Card(new: NewPart, onClose: () -> Unit) {
+private fun Card(new: NewPart, onUndo: () -> Unit, onClose: () -> Unit) {
     val results by produceState<Results?>(null, new) {
         value = withContext(Dispatchers.Default) { resultsOf(new.choice, new.before, new.after) }
     }
-    val shape = RoundedCornerShape(8.dp)
+    val shape = Tokens.CardCorner
     Column(
         Modifier.padding(10.dp).widthIn(max = 420.dp).fillMaxWidth().shadow(8.dp, shape)
             .background(Palette.Raised, shape)
@@ -72,6 +72,7 @@ private fun Card(new: NewPart, onClose: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PartPicture(new.choice.category, new.choice.option, Modifier.size(46.dp))
             Text("${new.choice.part.name} fitted", Modifier.weight(1f), fontWeight = FontWeight.Bold)
+            GameButton("Undo", Look.Plain, onUndo, isCompact = true)
             GameButton("OK", Look.Plain, onClose, isCompact = true)
         }
         results?.let { Found(it) } ?: Note("Trying it out…")

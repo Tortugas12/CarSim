@@ -2,7 +2,11 @@ package com.tortugas12.carsim.game.engine
 
 import com.tortugas12.carsim.sim.engine.StartUp
 
-enum class Key { Off, On, Start }
+/**
+ * The positions of the key. [Start] only lasts while it is held there. [Acc] is last because the recorded games of
+ * the original number the others.
+ */
+enum class Key { Off, On, Start, Acc }
 
 /** How the last start went. */
 data class LastStart(val seconds: Double, val crankingRpm: Double, val coolant: Double)
@@ -46,9 +50,9 @@ class Ignition {
 
     fun letGoOfStart() {
         note = if (caught > NEARLY) {
-            "So close. Hold Start a little longer."
+            "So close. Hold IGN a little longer."
         } else {
-            "Let go too early. Hold Start until it catches."
+            "Let go too early. Hold IGN until it catches."
         }
     }
 

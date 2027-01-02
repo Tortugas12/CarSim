@@ -19,7 +19,10 @@ private const val EDGE = 14f
 private const val WIDE_FROM = 400
 
 /** With a menu open, only the engine fits. */
-fun engineOnly(area: Size) = StageLayout(Rect(8f, 10f, area.width - 8, area.height - 10))
+fun engineOnly(area: Size, showsLamps: Boolean = false) = StageLayout(
+    Rect(8f, 10f, area.width - 8, area.height - 10),
+    lamps = Offset(8 + LAMP_GAP / 2, area.height - 40).takeIf { showsLamps },
+)
 
 /** Gauges stand beside the engine where there is room, and above it otherwise. */
 fun arrangeStage(area: Size) =
@@ -60,11 +63,12 @@ private fun arrangeWide(area: Size): StageLayout {
     )
 }
 
-enum class EngineSide(val id: String, val title: String, val drawing: EngineDrawing?) {
+enum class EngineSide(val id: String, val title: String, val drawing: EngineDrawing) {
     Front("front", "Front", FrontView),
     Side("side", "Side", SideView),
     Top("top", "Top", TopView),
-    All("all", "All", null),
+    /** The id stays "all", so that a saved choice of the old view of everything opens this one. */
+    All("all", "3D", IsoView),
     ;
 
     companion object {
@@ -84,25 +88,4 @@ data class PlacedDrawing(val drawing: EngineDrawing, val box: Rect) {
     fun onScreen(place: Offset) = corner + place * scale
 }
 
-fun StageLayout.place(side: EngineSide): List<PlacedDrawing> {
-    val drawing = side.drawing
-    return if (drawing != null) listOf(PlacedDrawing(drawing, engine)) else placeAll()
-}
-
-private fun StageLayout.placeAll(): List<PlacedDrawing> {
-    val (width, height) = engine.size
-    fun part(x: Float, y: Float, w: Float, h: Float) =
-        Rect(Offset(engine.left + width * x, engine.top + height * y), Size(width * w, height * h))
-    if (width <= height * 1.1f) {
-        return listOf(
-            PlacedDrawing(FrontView, part(0f, 0f, 1f, 0.42f)),
-            PlacedDrawing(SideView, part(0f, 0.44f, 0.49f, 0.54f)),
-            PlacedDrawing(TopView, part(0.51f, 0.44f, 0.49f, 0.54f)),
-        )
-    }
-    return listOf(
-        PlacedDrawing(FrontView, part(0f, 0f, 0.46f, 1f)),
-        PlacedDrawing(SideView, part(0.47f, 0f, 0.53f, 0.49f)),
-        PlacedDrawing(TopView, part(0.47f, 0.51f, 0.53f, 0.49f)),
-    )
-}
+fun StageLayout.place(side: EngineSide) = listOf(PlacedDrawing(side.drawing, engine))

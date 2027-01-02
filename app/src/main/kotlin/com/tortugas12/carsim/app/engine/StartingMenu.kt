@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -25,6 +26,7 @@ import com.tortugas12.carsim.app.ui.HoldButton
 import com.tortugas12.carsim.app.ui.Look
 import com.tortugas12.carsim.app.ui.Note
 import com.tortugas12.carsim.app.ui.Panel
+import com.tortugas12.carsim.app.ui.Tokens
 import com.tortugas12.carsim.game.Morning
 import com.tortugas12.carsim.render.Palette
 
@@ -42,7 +44,7 @@ fun StartingMenu(station: EngineStation, morning: Morning, onClose: () -> Unit, 
                 GameButton(it.title, look, onClick = { station.waitFor(it) })
             }
         }
-        Note("Picking a morning leaves the car outside overnight. Then hold Start.")
+        Note("Picking a morning leaves the car outside overnight. Then hold IGN.")
         FlowRow(horizontalArrangement = RowGap, verticalArrangement = RowGap) {
             GameButton("Leave it overnight again", Look.Plain, onClick = { station.waitFor(morning) })
             val skip = { station.doChore { skipWarmUp() } }
@@ -77,7 +79,7 @@ private fun Plug(number: Int, spark: PlugSpark, modifier: Modifier) {
         PlugSpark.Fair -> Palette.Gold
         PlugSpark.Weak -> Palette.Red
     }
-    Row(modifier.height(IntrinsicSize.Min).background(Palette.Raised)) {
+    Row(modifier.height(IntrinsicSize.Min).clip(Tokens.InnerCorner).background(Palette.Raised)) {
         Box(Modifier.width(4.dp).fillMaxHeight().background(color))
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
             Text("Cylinder $number", fontWeight = FontWeight.Bold)

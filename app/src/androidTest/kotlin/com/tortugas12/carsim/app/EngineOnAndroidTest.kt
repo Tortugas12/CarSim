@@ -63,22 +63,39 @@ class EngineOnAndroidTest {
         return found!!
     }
 
+    /** A button that can't be used is still on the screen, so being there says nothing. */
+    private fun waitUntilEnabled(text: String) {
+        val end = SystemClock.uptimeMillis() + FOCUS_MILLIS
+        while (!isEnabled(find(text))) {
+            if (SystemClock.uptimeMillis() >= end) fail("\"$text\" stayed disabled. ${whatIsThere()}")
+            SystemClock.sleep(PAUSE_MILLIS)
+        }
+    }
+
+    /** The words can sit on the button itself or just inside it. */
+    private fun isEnabled(words: UiObject2) = words.isEnabled && words.parent?.isEnabled != false
+
     @Test
     fun aRunFinishesAndReplays() {
         find("Run").click()
         find("Running at full speed")
-        find("Replay", seconds = 60).click()
-        find("Pause")
-        find("Close").click()
-        find("Run")
+        find("Play", seconds = 60).click()
+        waitUntilEnabled("Pause")
+        find("Pause").click()
+        waitUntilEnabled("Play")
+        find("Play").click()
+        waitUntilEnabled("Stop")
+        find("Stop").click()
+        waitUntilEnabled("Run")
     }
 
     @Test
     fun aColdEngineStartsWhileStartIsHeld() {
+        find("Drive").click()
         find("Starting").click()
         find("Freezing, −10°").click()
         find("Engine off and cold, −10°C")
-        find("Start").click(HOLD_MILLIS)
+        find("IGN").click(HOLD_MILLIS)
         assertTrue(device.wait(Until.hasObject(By.textStartsWith("Warming up")), 20_000L))
     }
 
@@ -87,15 +104,16 @@ class EngineOnAndroidTest {
         // Android keeps the first Space, Tab or arrow after a touch for itself, to switch to keyboard control.
         device.pressKeyCode(KeyEvent.KEYCODE_TAB)
         device.pressKeyCode(KeyEvent.KEYCODE_SPACE)
-        find("Stop")
+        waitUntilEnabled("Stop")
         device.pressKeyCode(KeyEvent.KEYCODE_BUTTON_R1)
         find("No runs yet")
         device.pressKeyCode(KeyEvent.KEYCODE_BUTTON_L1)
-        find("Hold rpm")
+        find("Drive")
     }
 
     @Test
     fun theEngineKeepsRunningWhenTheScreenTurns() {
+        find("Drive").click()
         find("Hold rpm").click()
         find("Drag the graph to change the rpm")
         device.setOrientationLeft()

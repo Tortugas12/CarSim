@@ -1,8 +1,10 @@
 package com.tortugas12.carsim.app.garage
 
+import androidx.compose.ui.test.filterToOne
+import androidx.compose.ui.test.hasAnySibling
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -57,13 +59,14 @@ class TuneMenuTest(private val device: String, private val qualifiers: String) {
 
     @Test
     fun aStepOnASliderCanBeTakenBack() {
-        // The page tabs have a Suspension too. The menu's button comes before them on the screen.
-        compose.onAllNodesWithText("Suspension").onFirst().performClick()
+        // The page tabs have a Suspension too. Theirs sits beside the Dyno tab.
+        compose.onAllNodesWithText("Suspension").filterToOne(!hasAnySibling(hasText("Dyno"))).performClick()
         tap("Raise Front pressure")
         assertEquals(32.5, tune[Setting.PressureFront], 0.0)
         compose.onNodeWithText("32.5 psi").assertExists()
         check("suspension")
-        compose.onNodeWithContentDescription("Undo last change").performClick()
+        compose.onNodeWithContentDescription("More").performClick()
+        compose.onNodeWithText("Undo last change").performClick()
         assertEquals(32.0, tune[Setting.PressureFront], 0.0)
     }
 

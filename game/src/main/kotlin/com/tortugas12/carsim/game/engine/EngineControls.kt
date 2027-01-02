@@ -20,7 +20,8 @@ class EngineControls(private val room: EngineRoom) {
         }
         ignition.key = to
         ignition.isAutomatic = false
-        if (to == Key.Off) {
+        // Turning back to the accessories stops the engine, as it does in a car.
+        if (to == Key.Off || to == Key.Acc) {
             room.letGo()
             engine.isRunning = false
             ignition.isFuelOff = false

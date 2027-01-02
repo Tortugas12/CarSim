@@ -1,6 +1,18 @@
 package com.tortugas12.carsim.app.garage
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.ui.draw.shadow
+import com.tortugas12.carsim.app.ui.Tokens
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.stateDescription
@@ -22,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tortugas12.carsim.app.GameViewModel
+import com.tortugas12.carsim.app.engine.RunButton
 import com.tortugas12.carsim.game.GameState
 import com.tortugas12.carsim.game.career.Story
 import com.tortugas12.carsim.render.Palette
@@ -32,47 +44,63 @@ private const val SANDBOX_WORDS = "Every part is free and nothing counts. Your c
 private const val TAPPED_OPEN = -2
 
 /** Who is talking, and what has to happen next. */
+/** Dot's message and the savings, dropping down from the goal in the header. */
 @Composable
-fun JobBanner(game: GameViewModel, isShort: Boolean, modifier: Modifier = Modifier) {
+fun JobCard(game: GameViewModel, isShort: Boolean, modifier: Modifier = Modifier) {
     val state by game.state.collectAsStateWithLifecycle()
-    val words = state.banner()
-    val isOpen = state.isOpen(isShort)
-    // A short screen has no row to spare, so there the goal sits in the header until it is tapped.
-    AnimatedVisibility(isOpen || !isShort) { Story(game, words, isOpen, isShort, modifier) }
+    val delivery by game.garage.delivery.state.collectAsStateWithLifecycle()
+    val screen by game.engine.screen.collectAsStateWithLifecycle()
+    // It stays out of the way of a results card, an open menu and a running engine.
+    val isQuiet = !screen.isRunning && screen.run == RunButton.Run && screen.failure == null
+    AnimatedVisibility(
+        state.isOpen(isShort) && isQuiet && delivery.fitted == null && !screen.isMenuOpen,
+        modifier.padding(8.dp).widthIn(max = 440.dp),
+        enter = slideInVertically(spring(Spring.DampingRatioLowBouncy)) { -it / 3 } + fadeIn(),
+        exit = slideOutVertically { -it / 3 } + fadeOut(),
+    ) { Story(game, state.banner(), isShort) }
 }
 
-/** The goal on its own, for the header of a short screen. A tap opens the story. */
+/** The goal, in the header. A tap opens the story. */
 @Composable
-fun GoalChip(game: GameViewModel, modifier: Modifier = Modifier) {
+fun GoalChip(game: GameViewModel, isShort: Boolean, modifier: Modifier = Modifier) {
     val state by game.state.collectAsStateWithLifecycle()
+    val isOpen = state.isOpen(isShort)
+    val toggle = { game.prefer { it.copy(jobSeen = nextSeen(state, isOpen)) } }
     Text(
         state.banner().goal,
         modifier
-            .clip(RoundedCornerShape(6.dp))
+            .heightIn(min = Tokens.ControlHeight)
+            .clip(Tokens.Corner)
             .background(Palette.Raised)
-            .clickable { game.prefer { it.copy(jobSeen = nextSeen(state, state.isOpen(isShort = true))) } }
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        color = Palette.Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 16.sp,
+            .clickable(onClick = toggle)
+            .semantics { stateDescription = if (isOpen) "Open" else "Closed" }
+            .wrapContentHeight()
+            .padding(horizontal = 12.dp),
+        color = Palette.Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2,
     )
 }
 
 @Composable
-private fun Story(game: GameViewModel, words: Banner, isOpen: Boolean, isShort: Boolean, modifier: Modifier) {
+private fun Story(game: GameViewModel, words: Banner, isShort: Boolean) {
     val state by game.state.collectAsStateWithLifecycle()
     Column(
-        modifier
+        Modifier
             .fillMaxWidth()
+            .shadow(16.dp, Tokens.CardCorner)
+            .clip(Tokens.CardCorner)
             .background(Palette.Raised)
-            .clickable { game.prefer { it.copy(jobSeen = nextSeen(state, isOpen)) } }
-            .semantics { stateDescription = if (isOpen) "Open" else "Closed" }
-            .animateContentSize()
-            .padding(horizontal = 14.dp, vertical = if (isShort) 3.dp else 6.dp),
+            .border(1.dp, Palette.Line, Tokens.CardCorner)
+            .clickable { game.prefer { it.copy(jobSeen = nextSeen(state, isOpen = true)) } }
+            .animateContentSize(),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Words(words.who, Modifier.weight(1f), isBold = true)
-            Text(words.goal, color = Palette.Red, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Column(Modifier.padding(horizontal = 14.dp, vertical = if (isShort) 6.dp else 10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Words(words.who, Modifier.weight(1f), isBold = true)
+                Text(words.goal, color = Palette.Red, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            }
+            Words(words.story)
         }
-        AnimatedVisibility(isOpen) { Words(words.story) }
+        SavingBar(game)
     }
 }
 
@@ -85,7 +113,7 @@ private fun GameState.banner(): Banner {
 }
 
 /** On a short screen the story stays closed until asked for, because the page needs the room. */
-private fun GameState.isOpen(isShort: Boolean): Boolean {
+internal fun GameState.isOpen(isShort: Boolean): Boolean {
     val seen = preferences.jobSeen
     if (seen == TAPPED_OPEN) return true
     return isCareer && !isShort && seen != career.job
