@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: b57b08d576cd90e52861f4e26b3462876dc0d57a
+Last green commit: f447f7b9f2e66680b3cdbd8cc4cbbbb5670bae3e
 
 ## Current branch
 `chore-release-on-version-change`, pull request 2. Version 0.8.0; the garage (pull request 3) is merged and released.
