@@ -9,6 +9,7 @@ Last green commit: 78faba0
 
 ## Done
 - Stages 1 to 5 and the slider fix (pull request 5) are merged into `main`.
+- Emulator tests skip pull requests that do not touch the app (pull request 6).
 - The owner approved the cockpit mockups, including the 3D view.
 
 ## In progress

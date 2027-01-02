@@ -22,8 +22,21 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       android: ${{ steps.find.outputs.android }}
+      app: ${{ steps.changes.outputs.app }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      # Pull requests that only change docs, rules or other workflows skip the emulators. Any doubt runs them.
+      - id: changes
+        run: |
+          app=true
+          skip='^(docs|scripts/guard)/|\.md$|^(VERSION|LICENSE|\.gitignore|\.gitleaksignore)$'
+          skip="$skip|^\.github/workflows/(ci|release|guard|test-apk)\.yml$"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && files="$(git diff --name-only --no-renames HEAD^1 HEAD)"; then
+            grep -qvE "$skip" <<<"$files" || app=false
+          fi
+          echo "app=$app" >> "$GITHUB_OUTPUT"
       - id: find
         run: |
           if [ -f gradlew ] && grep -rqsE 'com\.android|libs\.plugins\.android' --include='*.gradle*' --include='*.toml' .
@@ -34,7 +47,7 @@ jobs:
   instrumented:
     name: Emulator (${{ matrix.profile }})
     needs: detect
-    if: needs.detect.outputs.android == 'true'
+    if: needs.detect.outputs.android == 'true' && needs.detect.outputs.app == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -100,6 +113,7 @@ jobs:
           DETECT: ${{ needs.detect.result }}
           TESTS: ${{ needs.instrumented.result }}
           ANDROID: ${{ needs.detect.outputs.android }}
+          APP: ${{ needs.detect.outputs.app }}
         run: |
           [ "$DETECT" = success ] || exit 1
-          [ "$ANDROID" = false ] || [ "$TESTS" = success ]
+          [ "$ANDROID" = false ] || [ "$APP" = false ] || [ "$TESTS" = success ]
