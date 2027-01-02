@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: none yet
+Last green commit: f14cd23
 
 ## Current branch
 `feat-garage`, from `main`. Version 0.8.0. No pull request yet: create it only after the steps in `AGENTS.md`.
