@@ -2,21 +2,21 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: 09d6b11
+Last green commit: b57b08d576cd90e52861f4e26b3462876dc0d57a
 
 ## Current branch
-`feat-garage`, from `main`. Version 0.8.0. Pull request 3 is open.
+`chore-release-on-version-change`, pull request 2. Version 0.8.0; the garage (pull request 3) is merged and released.
 
 ## Done
 - Stages 1 to 4 and the shared rules are merged into `main`.
 - Stage 5, the garage, is built on `feat-garage` (`docs/engineering/05-garage.md`).
+- Only merging a `release-` branch publishes a release (`chore-release-on-version-change`).
 
 ## In progress
 - Nothing. Stage 5 passed `scripts/check.sh`, CI and all five emulators on the commit above.
 
 ## Next step
-The owner reviews pull request 3, adds the labels `test-change-approved` and `guard-change-approved`, and merges
-it. Stage 6 waits for their feedback.
+The owner merges pull request 2. Stage 6 waits for their feedback.
 
 Not reviewed: the emulator screenshots and logcat files, because this cloud session's network blocks the download.
 The job logs show no CarSim crash or freeze. Animations were not watched.

@@ -15,9 +15,11 @@ The newest changes come first.
 ## Shared rules and checks
 - All coding agents now follow one stricter rule set in `AGENTS.md`: branch names, version numbers, tests,
   interface polish and what must happen before a pull request.
-- GitHub now also scans for committed passwords, guards the rules on pull requests, publishes a release when a new
-  version reaches `main`, and plays the app on two more screen shapes.
+- GitHub now also scans for committed passwords, guards the rules on pull requests, publishes a release when a
+  `release-` branch is merged, and plays the app on two more screen shapes.
 - The version number now lives in the `VERSION` file.
+- A release is now published only by merging a `release-` branch. Pull requests build an app to test with.
+- The emulator check fails only for CarSim's own crashes and freezes, not for other apps on the emulator.
 
 ## 0.7.0, in progress: native Android app
 
