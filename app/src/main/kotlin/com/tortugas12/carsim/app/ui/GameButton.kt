@@ -1,15 +1,16 @@
 package com.tortugas12.carsim.app.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -34,11 +35,13 @@ fun GameButton(
 ) {
     // Android would surround narrow buttons with empty space to make them 48 dp wide.
     val minimum = if (isCompact) Dp.Unspecified else LocalMinimumInteractiveComponentSize.current
+    val source = remember { MutableInteractionSource() }
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides minimum) {
         Button(
             onClick = onClick,
             enabled = enabled,
-            shape = RoundedCornerShape(6.dp),
+            shape = Tokens.Corner,
+            interactionSource = source,
             border = BorderStroke(1.dp, look.border),
             colors = ButtonDefaults.buttonColors(
                 containerColor = look.background,
@@ -49,7 +52,9 @@ fun GameButton(
             ),
             contentPadding = PaddingValues(horizontal = if (isCompact) 7.dp else 14.dp, vertical = 4.dp),
             modifier = modifier
-                .defaultMinSize(minWidth = 42.dp, minHeight = if (isCompact) 44.dp else 48.dp)
+                .givesWhenPressed(source)
+                .defaultMinSize(minWidth = 44.dp, minHeight = Tokens.ControlHeight)
+                .focusRing(source)
                 .semantics { selected = look == Look.Chosen },
         ) {
             Text(

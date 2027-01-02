@@ -9,10 +9,11 @@ import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -53,10 +54,11 @@ fun HoldButton(
     val hold by rememberUpdatedState(onHold)
     val release by rememberUpdatedState(onRelease)
     val scope = rememberCoroutineScope()
-    val shape = RoundedCornerShape(6.dp)
+    val shape = Tokens.Corner
+    val source = remember { MutableInteractionSource() }
     Box(
         modifier
-            .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+            .defaultMinSize(minWidth = 44.dp, minHeight = Tokens.ControlHeight)
             .clip(shape)
             .background(look.background)
             .border(1.dp, outline ?: look.border, shape)
@@ -73,7 +75,8 @@ fun HoldButton(
                 if (event.type == KeyEventType.KeyUp) release() else if (event.isFirstPress()) hold()
                 true
             }
-            .focusable()
+            .focusRing(source)
+            .focusable(interactionSource = source)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 onClick {

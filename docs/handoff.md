@@ -2,26 +2,25 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: 16c25aced731f443ead0707c254d10b82c668ae2
+Last green commit: bb86079
 
 ## Current branch
-`fix-speed-slider`, version 0.8.1. Pull requests 1 to 3 are merged.
+`UI-cockpit-foundations`, version 0.8.2.
 
 ## Done
-- Stages 1 to 4 and the shared rules are merged into `main`.
-- Emulator tests skip pull requests that do not touch the app (`chore-skip-emulators`, pull request 6).
-- Stage 5, the garage, is built on `feat-garage` (`docs/engineering/05-garage.md`).
-- Only merging a `release-` branch publishes a release (`chore-release-on-version-change`).
+- Stages 1 to 5 and the slider fix (pull request 5) are merged into `main`.
+- Emulator tests skip pull requests that do not touch the app (pull request 6).
+- The owner approved the cockpit mockups, including the 3D view.
 
 ## In progress
-- A UI overhaul before stage 6, approved by the owner. First this slider fix, then mockups for the owner to approve.
-  No app code for the new design until they do.
+- The cockpit design, step 1 of 5 (`docs/engineering/06-cockpit-design.md`): built, in its pull request.
 
 ## Next step
-The owner is reviewing the mockups (claude.ai artifact "CarSim cockpit redesign", private to the owner). They liked
-the layout and asked for: the worked-on part highlighted, an animated isometric view replacing "All" that opens when
-choosing parts or tuning, parts pulled out of a see-through engine, a whole-car view for chassis settings, tap a part
-to open it, and a before-change line on the graph. Build the new layout first, the 3D view as its own step.
+The owner reviews and merges step 1 and says what to change. Then step 2, the frame and engine page.
+
+The pull request needs the label `test-change-approved`, because the screen pictures changed.
+Not reviewed: emulator screenshots and logcat files (this cloud session cannot download them). Animations were not
+watched.
 
 ## The stages after that
 

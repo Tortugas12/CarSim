@@ -2,6 +2,10 @@
 
 The newest changes come first.
 
+## 0.8.2
+- A new dark cockpit look begins: new colors, rounder buttons that are all one height, a proper close button, a
+  switch for the Tune tabs, round slider knobs with a red trail, and a clear ring around whatever a keyboard or gamepad is on.
+
 ## 0.8.1
 - The speed of time and tuning sliders now move under your finger.
 
