@@ -6,6 +6,7 @@ The newest changes come first.
 - The speed of time and tuning sliders now move under your finger.
 
 ## 0.8.0
+- Emulator tests are skipped on pull requests that do not touch the app.
 - A parts shop for the engine: buy, fit, sell and save up for parts, each with its own drawing.
 - Pick a part to see it on the engine and read a rough guess of what it would change, before paying.
 - The story so far, what you are saving for, restarting a career and ready-made sandbox cars.

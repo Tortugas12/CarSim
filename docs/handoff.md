@@ -2,13 +2,14 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: bd20165
+Last green commit: 16c25aced731f443ead0707c254d10b82c668ae2
 
 ## Current branch
 `fix-speed-slider`, version 0.8.1. Pull requests 1 to 3 are merged.
 
 ## Done
 - Stages 1 to 4 and the shared rules are merged into `main`.
+- Emulator tests skip pull requests that do not touch the app (`chore-skip-emulators`, pull request 6).
 - Stage 5, the garage, is built on `feat-garage` (`docs/engineering/05-garage.md`).
 - Only merging a `release-` branch publishes a release (`chore-release-on-version-change`).
 
