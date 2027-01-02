@@ -1,5 +1,6 @@
 package com.tortugas12.carsim.game.engine
 
+import com.tortugas12.carsim.game.faults.FoundFault
 import com.tortugas12.carsim.game.Morning
 import com.tortugas12.carsim.game.garage.CarSlot
 
@@ -196,6 +197,11 @@ class EngineChores(private val room: EngineRoom) {
         ignition.isFuelOff = false
         ignition.key = Key.Off
     }
+
+    /** "Show me": holds the engine where the fault happens. */
+    fun showFault(found: FoundFault) = demonstrations.start(found)
+
+    fun endDemonstration() = demonstrations.end()
 
     /** The player is going to another page. */
     fun leavePage() {

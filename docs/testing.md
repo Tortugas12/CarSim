@@ -36,6 +36,9 @@ Saved pictures are in `app/src/test/screenshots/`. Open screens with `showScreen
 The emulators are a small phone (Android 10, 360 dp), a phone (14), a foldable (16), a tablet (16) and a
 resizable desktop screen (14). Each run keeps its screenshot, log and frame times as a download.
 
+The log audit is `scripts/emulator_audit.sh`. It counts only CarSim's own crashes and freezes, because Google's
+apps sometimes stall on a slow emulator.
+
 A push that only changes documentation, on top of a commit that passed, skips the long checks in `verify`.
 
 ## Settings only the owner can change
@@ -86,7 +89,10 @@ Random numbers are replaced by one fixed value in both versions. To record it ag
 
 If you change how a part looks on purpose, the original is no longer right for that picture. Agree the change with the owner, then copy the new picture over the old one.
 
-To record the originals again, run `node tools/reference/export-pictures.js`. It needs Playwright and Chromium.
+To record the originals again, run `node tools/reference/export-pictures.js`.
+
+The part drawings are compared the same way, one square each, from `render/src/test/resources/parts/`. Record them
+with `node tools/reference/export-part-pictures.js`. It needs Playwright and Chromium.
 
 ## Tests of moving screens
 

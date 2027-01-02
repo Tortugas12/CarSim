@@ -5,29 +5,21 @@ Read this first. Keep it short and current: replace old content, do not pile it 
 Last green commit: 837ef6fa5c9caebf05d6d709b3c0145e5cf05b17
 
 ## Current branch
-`claude/friendly-einstein-86qtv8`, in draft [pull request 1](https://github.com/Tortugas12/CarSim/pull/1).
-Only the owner merges it. `main` holds only the original game, license and readme.
+`chore-release-on-version-change`, pull request 2. Version 0.8.0; the garage (pull request 3) is merged and released.
 
 ## Done
-- Stages 1 to 4 of the Android app.
-- The owner's shared rules and checks (`AGENTS.md`, `docs/decisions/0004-shared-rules-and-checks.md`).
+- Stages 1 to 4 and the shared rules are merged into `main`.
+- Stage 5, the garage, is built on `feat-garage` (`docs/engineering/05-garage.md`).
 - Only merging a `release-` branch publishes a release (`chore-release-on-version-change`).
 
 ## In progress
-- Getting the new checks to pass. Stage 5 has not been started.
+- Nothing. Stage 5 passed `scripts/check.sh`, CI and all five emulators on the commit above.
 
-## Next step: stage 5, the garage
-**Done when:** a full buy, fit and tune loop works.
+## Next step
+The owner merges pull request 2. Stage 6 waits for their feedback.
 
-**Port from:** `reference/html-game/game/ui-panels.js` and `views.js`. For part close-ups, see `BEST_VIEW` in `ui-panels.js` and `SPAN` in `ui-screens.js`.
-
-**To build:**
-- The parts picker, previews and tuning sliders
-- The problem list, and its demonstrations on the running engine
-- The delivery crate
-- The header: money, story job, undo, career or sandbox, and the menu
-
-**Already there in `game`:** `garage/` (money, parts, undo, repairs), `career/` (story, bonuses), `faults/FaultFinder`, and `engine/Demonstrations`. Part previews, results after fitting and slider limits still need writing.
+Not reviewed: the emulator screenshots and logcat files, because this cloud session's network blocks the download.
+The job logs show no CarSim crash or freeze. Animations were not watched.
 
 ## The stages after that
 
@@ -48,7 +40,8 @@ Each stage ends with green checks, tests, screenshots that were looked at, emula
 
 ## Known problems and what was not tested
 - Nothing has run on the owner's real devices.
-- The rule guard and the release workflow do not run until they are on `main`.
+- The pull request for this branch needs the owner's labels `test-change-approved` (the header, engine view and an emulator test
+  changed) and `guard-change-approved` (the emulator audit changed).
 - The shared rules ask for animated transitions. Stages 1 to 4 have not been reviewed against that rule.
 
 ## Lessons that save time

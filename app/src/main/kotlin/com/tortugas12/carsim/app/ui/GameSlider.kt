@@ -27,6 +27,7 @@ fun GameSlider(
     onChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
     range: ClosedFloatingPointRange<Float> = 0f..1f,
+    onDone: () -> Unit = {},
 ) {
     val state = remember(range) { SliderState(value, trackRange = range) }
     // The value can also change by other means, such as the buttons beside the slider.
@@ -34,6 +35,7 @@ fun GameSlider(
     Slider(
         state = state,
         onValueChange = onChange,
+        onValueChangeFinished = onDone,
         modifier = modifier.semantics { contentDescription = name },
         thumb = { Box(Modifier.size(18.dp, 30.dp).background(Palette.Ink, RoundedCornerShape(4.dp))) },
         track = { Box(Modifier.fillMaxWidth().height(6.dp).background(Palette.Track, RoundedCornerShape(3.dp))) },
