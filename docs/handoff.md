@@ -2,23 +2,26 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: bb86079
+Last green commit: 5172e3d
 
 ## Current branch
-`UI-cockpit-foundations`, version 0.8.2.
+`feat-cockpit-design`, version 0.9.0.
 
 ## Done
-- Stages 1 to 5 and the slider fix (pull request 5) are merged into `main`.
-- Emulator tests skip pull requests that do not touch the app (pull request 6).
-- The owner approved the cockpit mockups, including the 3D view.
+- Stages 1 to 5, the slider fix and design step 1 are merged into `main`.
+- Design steps 2 to 4 are built on this branch (`docs/engineering/06-cockpit-design.md`).
 
 ## In progress
-- The cockpit design, step 1 of 5 (`docs/engineering/06-cockpit-design.md`): built, in its pull request.
+- The pull request for the cockpit design.
 
 ## Next step
-The owner reviews and merges step 1 and says what to change. Then step 2, the frame and engine page.
+The owner tries the test app on the tablet and merges pull request 8. Then, on a new branch, the Blender artwork.
 
-The pull request needs the label `test-change-approved`, because the screen pictures changed.
+The owner asked that every drawing become a picture rendered in Blender: all engine views, the whole car, parts,
+the crate, gauges, and the ignition and key. Text, buttons and graphs stay in code. Draft renders were shown and the
+engine and dash drafts await the owner's answer. The draft scripts were not committed.
+
+The pull request needs the label `test-change-approved`, because screen pictures and tests changed.
 Not reviewed: emulator screenshots and logcat files (this cloud session cannot download them). Animations were not
 watched.
 
@@ -41,8 +44,6 @@ Each stage ends with green checks, tests, screenshots that were looked at, emula
 
 ## Known problems and what was not tested
 - Nothing has run on the owner's real devices.
-- The pull request for this branch needs the owner's labels `test-change-approved` (the header, engine view and an emulator test
-  changed) and `guard-change-approved` (the emulator audit changed).
 - The shared rules ask for animated transitions. Stages 1 to 4 have not been reviewed against that rule.
 
 ## Lessons that save time

@@ -91,7 +91,8 @@ fun HoldButton(
         contentAlignment = Alignment.Center,
     ) {
         val weight = if (look == Look.Plain) FontWeight.Medium else FontWeight.Bold
-        Text(label, Modifier.padding(horizontal = 8.dp), outline ?: look.text, fontSize = 14.sp, fontWeight = weight)
+        val words = Modifier.padding(horizontal = 8.dp)
+        Text(label, words, outline ?: look.text, fontSize = 14.sp, fontWeight = weight, maxLines = 1)
     }
 }
 

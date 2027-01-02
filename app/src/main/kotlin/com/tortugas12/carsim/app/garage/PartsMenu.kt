@@ -13,11 +13,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,9 +27,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tortugas12.carsim.app.ui.Tokens
 import com.tortugas12.carsim.app.GameViewModel
-import com.tortugas12.carsim.app.ui.Heading
 import com.tortugas12.carsim.app.ui.Panel
+import com.tortugas12.carsim.app.ui.Segmented
 import com.tortugas12.carsim.app.ui.Settling
 import com.tortugas12.carsim.app.ui.givesWhenPressed
 import com.tortugas12.carsim.game.garage.PartChoice
@@ -53,17 +56,24 @@ fun PartsMenu(game: GameViewModel, onClose: () -> Unit, modifier: Modifier = Mod
 
 @Composable
 private fun AllShelves(game: GameViewModel, onClose: () -> Unit) = Panel("Parts", onClose) {
-    PartGroups.engine.forEach { group ->
-        Heading(group.title)
-        group.categories.chunked(2).forEach { pair ->
-            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                pair.forEach { Shelf(game, it, Modifier.weight(1f).fillMaxHeight()) }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+    var tab by rememberSaveable { mutableStateOf(0) }
+    Segmented(PartGroups.engine.indices.toList(), tab, title = { TabNames[it] }, onChoose = { tab = it })
+    Settling(tab) { shown ->
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val group = PartGroups.engine[shown]
+            group.categories.chunked(2).forEach { pair ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pair.forEach { Shelf(game, it, Modifier.weight(1f).fillMaxHeight()) }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
             }
         }
     }
     CareerTools(game)
 }
+
+/** The groups of [PartGroups.engine] in a word each, short enough for a tab. */
+private val TabNames = listOf("Block", "Head", "Air", "Fuel", "Pipes")
 
 private val PictureSize = 52.dp
 
@@ -77,7 +87,7 @@ private fun Shelf(game: GameViewModel, category: Category<PartSpec>, modifier: M
     Column(
         modifier
             .givesWhenPressed(source)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(Tokens.CardCorner)
             .background(Palette.Raised)
             .clickable(source, LocalIndication.current) { game.garage.show(category) }
             .padding(10.dp),

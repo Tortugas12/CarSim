@@ -52,13 +52,13 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
         compose.onNodeWithText("Running at full speed").assertExists()
         check("running")
         play(12.0)
-        compose.onNodeWithText("Replay").assertExists()
+        compose.onNodeWithText("Play").assertExists()
         check("after_run")
     }
 
     @Test
     fun everySideCanBeSeen() {
-        for (side in listOf("Side", "Top", "All")) {
+        for (side in listOf("Side", "Top", "3D")) {
             compose.onNodeWithText(side).performClick()
             compose.onNodeWithText(side).assertIsSelected()
             play(0.1)
@@ -69,9 +69,10 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
     @Test
     fun theStartingMenuLeavesTheKeyInReach() {
         game.engine.waitFor(Morning.Cold)
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Starting").performClick()
         play(0.1)
-        compose.onNodeWithText("Start").assertExists()
+        compose.onNodeWithText("IGN").assertExists()
         check("starting")
     }
 
@@ -79,6 +80,7 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
     fun aFailingPartLightsUp() {
         game.change { state -> state.withCar { it.copy(build = Presets.bomb.build) } }
         compose.onNodeWithText("Side").performClick()
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Hold rpm").performClick()
         play(1.0)
         game.engine.use { dragTo(5500.0) }

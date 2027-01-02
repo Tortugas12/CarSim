@@ -2,8 +2,11 @@ package com.tortugas12.carsim.app
 
 import android.view.KeyEvent
 import android.view.ViewGroup
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.requestFocus
 import androidx.test.platform.app.InstrumentationRegistry
@@ -40,15 +43,33 @@ class KeyboardTest {
         compose.onNodeWithText("Top").requestFocus()
         compose.onNodeWithText("Top").assertIsFocused()
         press(KeyEvent.KEYCODE_SPACE)
-        compose.onNodeWithText("Stop").assertExists()
+        compose.onNodeWithText("Stop").assertIsEnabled()
         press(KeyEvent.KEYCODE_SPACE)
-        compose.onNodeWithText("Run").assertExists()
+        compose.onNodeWithText("Stop").assertIsNotEnabled()
     }
 
     @Test
     fun enterStillPressesTheFocusedButton() {
+        compose.onNodeWithText("Drive").requestFocus()
+        press(KeyEvent.KEYCODE_ENTER)
         compose.onNodeWithText("Hold rpm").requestFocus()
         press(KeyEvent.KEYCODE_ENTER)
-        compose.onNodeWithText("Stop").assertExists()
+        compose.onNodeWithText("Stop").assertIsEnabled()
+    }
+
+    @Test
+    fun theThingsThatMovedAreReachedByKeys() {
+        compose.onNodeWithContentDescription("More").requestFocus()
+        press(KeyEvent.KEYCODE_ENTER)
+        compose.onNodeWithText("Undo last change").assertExists()
+        press(KeyEvent.KEYCODE_BACK)
+        compose.onNodeWithContentDescription("Time controls").requestFocus()
+        press(KeyEvent.KEYCODE_ENTER)
+        compose.onNodeWithContentDescription("Slower").assertExists()
+        compose.onNodeWithText("Drive").requestFocus()
+        press(KeyEvent.KEYCODE_ENTER)
+        compose.onNodeWithText("Starting").requestFocus()
+        press(KeyEvent.KEYCODE_ENTER)
+        compose.onNodeWithText("Cold start").assertExists()
     }
 }

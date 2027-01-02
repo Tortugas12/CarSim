@@ -3,6 +3,7 @@ package com.tortugas12.carsim.app.garage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -49,6 +50,8 @@ class CareerScreenTest(private val device: String, private val qualifiers: Strin
     /** Under the shelves, which have to be scrolled. */
     private fun scrollAndTap(words: String) = compose.onNodeWithText(words).performScrollTo().performClick()
 
+    private fun more() = compose.onNodeWithContentDescription("More").performClick()
+
     private val isStoryShown get() = compose.onAllNodesWithText(job.text).fetchSemanticsNodes().isNotEmpty()
 
     private fun check(name: String) {
@@ -92,15 +95,16 @@ class CareerScreenTest(private val device: String, private val qualifiers: Strin
         game.change { state -> state.withCar { it.copy(money = exhaust.part.price) } }
         compose.runOnUiThread { game.garage.buy(exhaust) }
         compose.runOnUiThread { game.garage.delivery.dismiss() }
-        tap("Parts")
-        scrollAndTap("Restart career")
+        more()
+        tap("Restart career")
         assertEquals(1, car.build.optionIn(AirParts.exhaust))
-        scrollAndTap("Erase it all? Tap again")
+        tap("Erase it all? Tap again")
         assertEquals(CarSlot(), car)
     }
 
     @Test
     fun theSandboxStartsFromReadyMadeBuilds() {
+        more()
         tap("Sandbox")
         tap("Parts")
         scrollAndTap(Presets.na.name)

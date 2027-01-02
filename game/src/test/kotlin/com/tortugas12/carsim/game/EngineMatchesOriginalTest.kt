@@ -90,7 +90,9 @@ private class RecordedSession(private val recorded: JsonObject) {
         val engine = room.engine
         assertEquals("$moment: running", shot.flag("run"), engine.isRunning)
         assertEquals("$moment: key", shot.whole("key"), room.ignition.key.ordinal)
-        assertEquals("$moment: status", shot.text("line"), statusLine(room, isMenuOpen))
+        // The original's Start button became the IGN position of the key, at the owner's request.
+        val line = shot.text("line").replace("Hold Start", "Hold IGN")
+        assertEquals("$moment: status", line, statusLine(room, isMenuOpen))
         val numbers = with(engine) {
             listOf(rpm, coolant, spool, load, exhaustHeat, misfire, throttle, crankAngle, airFlow, clock)
         } + listOf(room.wear, room.ignition.caught, engine.warnings.shake) +

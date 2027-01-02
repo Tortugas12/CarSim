@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,6 +14,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tortugas12.carsim.app.ui.Tokens
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.Look
 import com.tortugas12.carsim.game.GameState
@@ -31,7 +31,7 @@ fun BrokenEngine(failure: Failure, game: GameState, onRebuild: () -> Unit, modif
     Column(
         modifier
             .fillMaxWidth()
-            .background(Palette.Paper, RoundedCornerShape(8.dp))
+            .background(Palette.Paper, Tokens.CardCorner)
             .padding(16.dp)
             .semantics { liveRegion = LiveRegionMode.Assertive },
         verticalArrangement = Arrangement.spacedBy(8.dp),

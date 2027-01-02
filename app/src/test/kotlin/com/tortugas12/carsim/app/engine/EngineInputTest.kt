@@ -60,17 +60,18 @@ class EngineInputTest {
 
     @Test
     fun startCranksOnlyWhileAFingerHoldsIt() {
-        compose.onNodeWithText("Start").performTouchInput { down(center) }
+        compose.onNodeWithText("IGN").performTouchInput { down(center) }
         play(0.2)
         assertEquals(Key.Start, engine.screen.value.key)
-        compose.onNodeWithText("Start").performTouchInput { up() }
+        compose.onNodeWithText("IGN").performTouchInput { up() }
         play(0.2)
         assertEquals(Key.On, engine.screen.value.key)
-        compose.onNodeWithText("Let go too early. Hold Start until it catches.").assertExists()
+        compose.onNodeWithText("Let go too early. Hold IGN until it catches.").assertExists()
     }
 
     @Test
     fun draggingTheGraphSetsTheHeldRpm() {
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Hold rpm").performClick()
         play(0.1)
         compose.onNodeWithContentDescription("Power and problems by engine speed").performTouchInput {
@@ -84,6 +85,7 @@ class EngineInputTest {
 
     @Test
     fun theSpeedOfTimeCanBeSteppedAndTyped() {
+        compose.onNodeWithContentDescription("Time controls").performClick()
         compose.onNodeWithContentDescription("Slower").performClick()
         assertEquals(75, engine.screen.value.timeSpeed)
         compose.onNodeWithContentDescription("Speed of time in percent").performClick()
@@ -96,6 +98,7 @@ class EngineInputTest {
 
     @Test
     fun theStartingMenuOpensAndCloses() {
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Starting").performClick()
         compose.onNodeWithText("Skip the warm-up").assertIsNotEnabled()
         compose.onNodeWithContentDescription("Close").performClick()

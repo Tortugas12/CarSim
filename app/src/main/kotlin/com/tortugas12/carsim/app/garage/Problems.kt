@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tortugas12.carsim.app.ui.Tokens
 import com.tortugas12.carsim.app.GameViewModel
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.Look
@@ -87,7 +87,7 @@ private fun Problem(game: GameViewModel, found: FoundFault) {
     val isExplained = found.fault in explained
     val tone = if (found.hurtsEngine) Palette.Red else Palette.Gold
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Palette.Raised)
+        Modifier.fillMaxWidth().clip(Tokens.CardCorner).background(Palette.Raised)
             .animateContentSize().padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {

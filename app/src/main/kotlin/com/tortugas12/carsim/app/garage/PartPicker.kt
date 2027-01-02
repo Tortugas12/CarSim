@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import kotlinx.coroutines.launch
@@ -30,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tortugas12.carsim.app.ui.Tokens
 import com.tortugas12.carsim.app.GameViewModel
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.Look
@@ -63,7 +63,7 @@ internal fun PartPicker(game: GameViewModel, category: Category<PartSpec>, onClo
 @Composable
 private fun PartCard(game: GameViewModel, state: GameState, choice: PartChoice, isPicked: Boolean) {
     val edge by animateColorAsState(if (isPicked) Palette.Ink else Color.Transparent, label = "picked")
-    val shape = RoundedCornerShape(6.dp)
+    val shape = Tokens.CardCorner
     val view = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
     Column(
