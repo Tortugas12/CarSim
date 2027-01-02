@@ -11,7 +11,7 @@ Only the owner merges it. `main` holds only the original game, license and readm
 ## Done
 - Stages 1 to 4 of the Android app.
 - The owner's shared rules and checks (`AGENTS.md`, `docs/decisions/0004-shared-rules-and-checks.md`).
-- Releases now start only when a merge changes `VERSION` (`chore-release-on-version-change`).
+- Only merging a `release-` branch publishes a release (`chore-release-on-version-change`).
 
 ## In progress
 - Getting the new checks to pass. Stage 5 has not been started.

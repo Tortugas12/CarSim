@@ -17,3 +17,5 @@ Adopt it, merged with what CarSim already had:
 ## Consequences
 - The rule guard judges pull requests only after it is on `main`.
 - Merging into `main` publishes a GitHub release when `VERSION` is new.
+
+Update, 2027-01-02: only merging a `release-` branch publishes a release. A version change alone no longer does.

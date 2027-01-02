@@ -31,7 +31,7 @@ Saved pictures are in `app/src/test/screenshots/`. Open screens with `showScreen
 | CI (`verify`, `secrets`) | Every push | `scripts/check.sh`, and a scan for committed keys and passwords |
 | Emulator Tests (`emulator`) | Pull requests into `main`, or by hand | Plays the app on five emulated devices |
 | Rule guard (`guard`) | Pull requests into `main`, once it is on `main` | Branch name, version, documents, tests and protected files |
-| Release | Pushes to `main` | Tags `v<VERSION>` and publishes a GitHub release if that version is new |
+| Release | A `release-` pull request is merged | Tags `v<VERSION>` and publishes a GitHub release |
 
 The emulators are a small phone (Android 10, 360 dp), a phone (14), a foldable (16), a tablet (16) and a
 resizable desktop screen (14). Each run keeps its screenshot, log and frame times as a download.

@@ -3,7 +3,7 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feat-*", "UI-*", "fix-*", "chore-*", "claude/**"]
+    branches: [main, "feat-*", "UI-*", "fix-*", "chore-*", "release-*", "claude/**"]
 
 permissions:
   contents: read
