@@ -140,3 +140,8 @@ Keep the key file somewhere safe outside this project, and never commit it. This
 ## Signed releases
 A release is signed only if these repository secrets exist: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`
 and `KEY_PASSWORD`. Without them the release is published with no app file. Use a different key from the test key.
+
+## Test builds on pull requests
+
+The **Test APK** check uploads `test-apk-pr-<number>` (debug) and `signed-apk-pr-<number>` (signed release, installs
+over a published release). The signed one needs the release signing secrets.
