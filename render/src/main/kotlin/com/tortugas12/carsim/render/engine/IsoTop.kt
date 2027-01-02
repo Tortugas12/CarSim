@@ -9,16 +9,16 @@ import kotlin.math.sin
 
 /** The head with its valve gear and plugs. */
 internal fun Pen.isoTopEnd(scene: EngineScene) {
-    piece(scene, TopEndParts.head) {
+    part(TopEndParts.head) {
         cuboid(IsoSpan(-210f, 210f), IsoSpan(-66f, 66f), IsoSpan(ISO_DECK, 286f), IsoPaint(IsoAlloy,
             scene.casing(0.45f)))
     }
-    piece(scene, TopEndParts.springs) { springs(scene) }
-    piece(scene, TopEndParts.cams) { cams(scene) }
-    piece(scene, TopEndParts.camGears) {
+    part(TopEndParts.springs) { springs(scene) }
+    part(TopEndParts.cams) { cams(scene) }
+    part(TopEndParts.camGears) {
         listOf(-34f, 34f).forEach { gear(scene, it) }
     }
-    piece(scene, FuelParts.ignition) {
+    part(FuelParts.ignition) {
         repeat(ISO_CYLINDERS) {
             val spark = if (scene.fire[it] > FAINTEST) Flame else IsoSteel
             tube(8f, spark, listOf(xyz(isoCylinderX(it), 0f, 318f), xyz(isoCylinderX(it), 0f, 358f)))

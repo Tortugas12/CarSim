@@ -4,7 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -43,7 +43,7 @@ data class StageView(
     /** True when the player asked Android to remove animations. */
     val isCalm: Boolean = false,
     val showsLamps: Boolean = showsGauges,
-    /** The parts to light up and raise. */
+    /** The parts to light up, drawn in front of everything else. */
     val focus: Set<Category<*>> = emptySet(),
     /** Draws the whole car in place of the engine. */
     val showsCar: Boolean = false,
@@ -65,7 +65,7 @@ fun EngineStage(
     val outline = rememberGraphicsLayer()
     val tint = rememberGraphicsLayer()
     val raised = if (view.focus.isEmpty()) 0f else 1f
-    val lift by animateFloatAsState(raised, spring(LIFT_BOUNCE, LIFT_STIFF), label = "lift")
+    val lift by animateFloatAsState(raised, tween(CLEARING), label = "lift")
     val description =
         if (view.showsCar) "The whole car" else "Engine, seen from the ${view.side.title.lowercase()}"
     Canvas(modifier.tapsParts(room, view, onPart).semantics { contentDescription = description }) {
@@ -77,7 +77,6 @@ fun EngineStage(
         }
         val light = Spotlight(outline, tint)
         val failing = room.failingParts()
-        // The 3D view keeps its colors, and shows the part by raising it.
         if (failing.isNotEmpty()) spotlight(frame, text, failing, light)
         inDp(text) {
             cylinderLamps(frame)
@@ -87,8 +86,7 @@ fun EngineStage(
     }
 }
 
-private const val LIFT_BOUNCE = 0.6f
-private const val LIFT_STIFF = 220f
+private const val CLEARING = 260
 
 private fun layoutOf(view: StageView, width: Float, height: Float): StageLayout {
     val area = Size(width, height)

@@ -21,10 +21,10 @@ object CarView : EngineDrawing {
     override val cylinders = List(ISO_CYLINDERS) { middle + iso(FRONT, 0f, 60f) }
 
     override fun draw(pen: Pen, scene: EngineScene) = pen.at(middle.x, middle.y) {
-        listOf(REAR, FRONT).forEach { corner(scene, it, -TRACK) }
-        driveline(scene)
-        listOf(REAR, FRONT).forEach { corner(scene, it, TRACK) }
-        bars(scene)
+        listOf(REAR, FRONT).forEach { corner(it, -TRACK) }
+        driveline()
+        listOf(REAR, FRONT).forEach { corner(it, TRACK) }
+        bars()
         rest { body() }
     }
 
@@ -39,8 +39,8 @@ object CarView : EngineDrawing {
     ).mapValues { it.value + middle }
 }
 
-private fun Pen.corner(scene: EngineScene, x: Float, y: Float) {
-    piece(scene, ChassisParts.tires) {
+private fun Pen.corner(x: Float, y: Float) {
+    part(ChassisParts.tires) {
         val center = iso(x, y, 0f)
         at(center.x, center.y, -30f, scaleX = 0.6f, scaleY = 1f) {
             dot(0f, 0f, 66f, IsoRubber, edge = 3f)
@@ -49,8 +49,8 @@ private fun Pen.corner(scene: EngineScene, x: Float, y: Float) {
         }
     }
     val inward = if (y > 0) y - 45 else y + 45
-    piece(scene, ChassisParts.alignment) { tube(7f, IsoSteel, listOf(xyz(x, y * 0.4f, -14f), xyz(x, inward, -14f))) }
-    piece(scene, ChassisParts.dampers) {
+    part(ChassisParts.alignment) { tube(7f, IsoSteel, listOf(xyz(x, y * 0.4f, -14f), xyz(x, inward, -14f))) }
+    part(ChassisParts.dampers) {
         tube(8f, IsoIron, listOf(xyz(x, inward, -14f), xyz(x, inward, 110f)))
         val coil = List(COILS) { xyz(x + if (it % 2 == 0) -16f else 16f, inward, it * 12f) }
         tube(4f, IsoHot, coil)
@@ -59,18 +59,18 @@ private fun Pen.corner(scene: EngineScene, x: Float, y: Float) {
 
 private const val COILS = 9
 
-private fun Pen.driveline(scene: EngineScene) {
+private fun Pen.driveline() {
     rest { cuboid(IsoSpan(130f, 260f), IsoSpan(-45f, 45f), IsoSpan(0f, 80f), IsoPaint(IsoIron, 0.8f)) }
-    piece(scene, DriveParts.gearbox) { cuboid(IsoSpan(20f, 130f), IsoSpan(-32f, 32f), IsoSpan(0f, 55f),
+    part(DriveParts.gearbox) { cuboid(IsoSpan(20f, 130f), IsoSpan(-32f, 32f), IsoSpan(0f, 55f),
         IsoPaint(IsoAlloy)) }
-    piece(scene, DriveParts.driveshaft) { tube(9f, IsoSteel, listOf(xyz(20f, 0f, 20f), xyz(REAR, 0f, 0f))) }
-    piece(scene, DriveParts.differential) {
+    part(DriveParts.driveshaft) { tube(9f, IsoSteel, listOf(xyz(20f, 0f, 20f), xyz(REAR, 0f, 0f))) }
+    part(DriveParts.differential) {
         drum(REAR, 0f, IsoSpan(-20f, 30f), 30f, IsoBrass)
         tube(8f, IsoSteel, listOf(xyz(REAR, -TRACK, 0f), xyz(REAR, TRACK, 0f)))
     }
 }
 
-private fun Pen.bars(scene: EngineScene) = piece(scene, ChassisParts.swayBars) {
+private fun Pen.bars() = part(ChassisParts.swayBars) {
     listOf(REAR, FRONT).forEach {
         val side = TRACK - 50
         tube(5f, IsoBlue, listOf(xyz(it, -side, 5f), xyz(it + 40, -side + 25, 30f), xyz(it + 40, side - 25, 30f),

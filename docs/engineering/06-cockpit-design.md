@@ -22,7 +22,7 @@ the dyno, gearbox and suspension pages, and later records are numbered after thi
 The owner asked for the remaining steps in one go, so they share one pull request.
 
 - `CarSimApp` chooses a rail or a bar. `engine/Controls.kt` holds the controls, and `engine/Around.kt` says what a
-  menu does to the drawing: the view, the part to raise, and whether the whole car is shown.
+  menu does to the drawing: the view, the part to light up, and whether the whole car is shown.
 - The 3D view is drawn by `IsoView` (`Iso*.kt` in `render`) and the whole car by `CarView`. Both are
   `EngineDrawing`s, so problems, highlighting and taps work the same way in every view.
 - The saved id of the 3D view is still `all`.

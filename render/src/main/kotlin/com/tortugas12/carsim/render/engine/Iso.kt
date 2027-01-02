@@ -7,7 +7,6 @@ import androidx.compose.ui.graphics.lerp
 import com.tortugas12.carsim.render.Line
 import com.tortugas12.carsim.render.Palette
 import com.tortugas12.carsim.render.Pen
-import com.tortugas12.carsim.sim.Category
 
 /**
  * A fixed corner view of things in space: x runs along the crankshaft towards the viewer's right, y towards the
@@ -84,11 +83,3 @@ internal fun Pen.tube(radius: Float, color: Color, points: List<Triple<Float, Fl
 }
 
 internal fun xyz(x: Float, y: Float, z: Float) = Triple(x, y, z)
-
-/** Draws a part, raised out of its place while it is the one being worked on. */
-internal fun Pen.piece(scene: EngineScene, category: Category<*>, draw: Pen.() -> Unit) = part(category) {
-    val rise = if (category in scene.focus) -RISE * scene.lift else 0f
-    at(0f, rise) { draw() }
-}
-
-private const val RISE = 56f

@@ -20,7 +20,7 @@ object IsoView : EngineDrawing {
     override val cylinders = List(ISO_CYLINDERS) { middle + iso(isoCylinderX(it), 0f, ISO_DECK) }
 
     override fun draw(pen: Pen, scene: EngineScene) = pen.at(middle.x + scene.shakeX, middle.y + scene.shakeY) {
-        isoIntake(scene)
+        isoIntake()
         isoBlockBack(scene)
         isoBottomEnd(scene)
         isoBlockFront(scene)
