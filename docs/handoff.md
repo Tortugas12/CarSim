@@ -2,28 +2,22 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: 5172e3d
+Last green commit: 4dd2e51
 
 ## Current branch
-`feat-cockpit-design`, version 0.9.0.
+`fix-exit-replay`, version 0.9.1.
 
 ## Done
-- Stages 1 to 5, the slider fix and design step 1 are merged into `main`.
-- Design steps 2 to 4 are built on this branch (`docs/engineering/06-cockpit-design.md`).
+- Stages 1 to 5 and the cockpit design (pull requests up to 8) are merged into `main`.
+- A replay has an Exit replay button (pull request open). On phones the replay buttons sit over the bottom of the engine.
 
 ## In progress
-- The pull request for the cockpit design.
+- Blender artwork on `feat-rendered-art`: gauges and ignition key first, then the 3D engine.
 
 ## Next step
-The owner tries the test app on the tablet and merges pull request 8. Then, on a new branch, the Blender artwork.
-
 The owner asked that every drawing become a picture rendered in Blender: all engine views, the whole car, parts,
 the crate, gauges, and the ignition and key. Text, buttons and graphs stay in code. Draft renders were shown and the
 engine and dash drafts await the owner's answer. The draft scripts were not committed.
-
-The pull request needs the label `test-change-approved`, because screen pictures and tests changed.
-Not reviewed: emulator screenshots and logcat files (this cloud session cannot download them). Animations were not
-watched.
 
 ## The stages after that
 

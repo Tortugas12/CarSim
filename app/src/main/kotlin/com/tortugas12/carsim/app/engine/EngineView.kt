@@ -76,6 +76,10 @@ private fun ReplayButtons(station: EngineStation, replay: ReplayButton, modifier
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             GameButton("Play", Look.Amber, toggle, isCompact = true, enabled = !isPlaying)
             GameButton("Pause", Look.Amber, toggle, isCompact = true, enabled = isPlaying)
+            // Only while the replay has the engine, as there is nothing to leave before that.
+            AnimatedVisibility(replay != ReplayButton.Replay) {
+                GameButton("Exit replay", Look.Plain, { station.use { stopReplay() } }, isCompact = true)
+            }
         }
     }
 }
