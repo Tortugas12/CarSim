@@ -2,6 +2,7 @@ package com.tortugas12.carsim.render.engine
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.animation.core.tween
@@ -10,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
@@ -66,19 +66,23 @@ fun EngineStage(
     val text = rememberCanvasText()
     val outline = rememberGraphicsLayer()
     val tint = rememberGraphicsLayer()
+    val ghost = rememberGraphicsLayer()
     val raised = if (view.focus.isEmpty()) 0f else 1f
-    val lift by animateFloatAsState(raised, tween(CLEARING), label = "lift")
+    val fade by animateFloatAsState(raised, tween(FADING), label = "see-through")
+    // The last parts picked, so that the rest can fade back in around them once the choice is dropped.
+    val picked = remember { LastPicked() }
+    if (view.focus.isNotEmpty()) picked.parts = view.focus
     val description =
         if (view.showsCar) "The whole car" else "Engine, seen from the ${view.side.title.lowercase()}"
     val dim by animateFloatAsState(if (view.isPowered) 0f else UNPOWERED, label = "power")
     Canvas(modifier.tapsParts(room, view, onPart).semantics { contentDescription = description }) {
         val layout = layoutOf(view, size.width / density, size.height / density)
-        val frame = StageFrame(room, view, layout, time.value, lift)
+        val frame = StageFrame(room, view, layout, time.value)
         inDp(text) {
             gauges(frame)
             shade(frame.layout, dim)
-            drawEngine(frame)
         }
+        engine(frame, text, ghost, picked.parts, fade)
         val light = Spotlight(outline, tint)
         val failing = room.failingParts()
         if (failing.isNotEmpty()) spotlight(frame, text, failing, light)
@@ -86,11 +90,35 @@ fun EngineStage(
             cylinderLamps(frame)
             if (view.focus.isEmpty()) pointAtProblem(frame, it)
         }
-        if (view.focus.isNotEmpty()) spotlight(frame, text, view.focus, light, Palette.Cool)
     }
 }
 
-private const val CLEARING = 260
+private const val FADING = 260
+
+/** How much of the other parts still shows while one is being worked on. */
+private const val GHOST = 0.3f
+
+private class LastPicked(var parts: Set<Category<*>> = emptySet())
+
+/** The engine. While [parts] are being worked on, [fade] turns everything else see-through. */
+private fun DrawScope.engine(
+    frame: StageFrame,
+    text: CanvasText,
+    ghost: GraphicsLayer,
+    parts: Set<Category<*>>,
+    fade: Float,
+) {
+    if (fade <= 0f) {
+        inDp(text) { drawEngine(frame) }
+        return
+    }
+    ghost.record(Density(density, fontScale), layoutDirection, size.toIntSize()) {
+        inDp(text) { drawEngine(frame) }
+    }
+    ghost.alpha = 1f - fade * (1f - GHOST)
+    drawLayer(ghost)
+    inDp(text, only = parts) { drawEngine(frame) }
+}
 
 private fun layoutOf(view: StageView, width: Float, height: Float): StageLayout {
     val area = Size(width, height)
@@ -121,9 +149,8 @@ internal class StageFrame(
     val view: StageView,
     val layout: StageLayout,
     time: Float,
-    lift: Float = 0f,
 ) {
-    val scene = room.scene(view.isCalm).copy(focus = view.focus, lift = lift)
+    val scene = room.scene(view.isCalm).copy(focus = view.focus)
     val drawings = view.drawings(layout)
     val problem = room.problemInSight()
 
@@ -159,13 +186,12 @@ private fun DrawScope.spotlight(
     text: CanvasText,
     parts: Set<Category<*>>,
     light: Spotlight,
-    color: Color = Palette.Red,
 ) {
     val measures = Density(density, fontScale)
     val paint: DrawScope.() -> Unit = { inDp(text, only = parts) { drawEngine(frame) } }
     for (layer in listOf(light.outline, light.tint)) {
         layer.record(measures, layoutDirection, size.toIntSize(), paint)
-        layer.colorFilter = ColorFilter.tint(color)
+        layer.colorFilter = ColorFilter.tint(Palette.Red)
     }
     light.outline.alpha = frame.pulse
     light.tint.alpha = 0.45f * frame.pulse

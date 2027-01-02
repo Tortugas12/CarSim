@@ -21,7 +21,7 @@ object IsoView : EngineDrawing {
 
     override fun draw(pen: Pen, scene: EngineScene) = pen.at(middle.x + scene.shakeX, middle.y + scene.shakeY) {
         isoIntake()
-        isoBlockBack(scene)
+        isoBlockBack()
         isoBottomEnd(scene)
         isoBlockFront(scene)
         isoTopEnd(scene)
@@ -72,8 +72,3 @@ internal val IsoBrass = Color(0xFFB9853A)
 internal val IsoRubber = Color(0xFF2B323C)
 internal val IsoBlue = Color(0xFF3F7FBF)
 internal val IsoHot = Palette.Red
-
-/** The casing fades while a part inside it is being worked on. */
-internal fun EngineScene.casing(solid: Float) = solid * (1 - lift * SEE_THROUGH)
-
-private const val SEE_THROUGH = 0.65f

@@ -75,7 +75,8 @@ Coordinates inside an engine drawing are the original's. Coordinates in gauges a
 ## How to add things
 
 **The 3D view:** draw each part inside `part(category) { ... }` in `Iso*.kt` (or `CarView.kt`) and add its place to
-`IsoView.places`. The part being worked on is drawn again on top, with an outline.
+`IsoView.places`. While a part is worked on, the rest fades
+and that part is drawn again at full strength.
 
 **A part's drawing:** draw it inside `part(category) { ... }` in each view where it can be seen, and add its place to `places`. `Build.colorOf(category)` gives the color of its level.
 

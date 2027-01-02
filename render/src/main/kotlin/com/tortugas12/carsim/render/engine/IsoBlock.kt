@@ -13,12 +13,12 @@ private const val ROD_3D = 130f
 private const val PISTON = 30f
 
 /** The oil pan and the far wall, behind the moving parts. */
-internal fun Pen.isoBlockBack(scene: EngineScene) {
+internal fun Pen.isoBlockBack() {
     part(BlockParts.oiling) {
         cuboid(IsoSpan(-205f, 205f), IsoSpan(-62f, 62f), IsoSpan(-90f, -50f), IsoPaint(IsoBrass))
     }
     rest { cuboid(IsoSpan(-210f, 210f), IsoSpan(-68f, -62f), IsoSpan(-50f, ISO_DECK - 6), IsoPaint(IsoIron,
-        scene.casing(0.7f))) }
+        0.7f)) }
 }
 
 /** Crankshaft, rods and pistons, each cylinder where its own cycle puts it. */
@@ -45,7 +45,7 @@ internal fun Pen.isoBottomEnd(scene: EngineScene) = repeat(ISO_CYLINDERS) { inde
 /** The near walls, thin enough to see through, and the head gasket on the deck. */
 internal fun Pen.isoBlockFront(scene: EngineScene) {
     rest { cuboid(IsoSpan(-210f, 210f), IsoSpan(62f, 68f), IsoSpan(-50f, ISO_DECK - 6), IsoPaint(IsoIron,
-        scene.casing(0.28f))) }
+        0.28f)) }
     rest { nearEdge(-210f, 210f, ISO_DECK - 6) }
     part(BlockParts.gasket) {
         val color = if (scene.trouble.isGasketLifting) Palette.Red else Color(0xFF6E5A44)

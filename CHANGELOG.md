@@ -9,7 +9,7 @@ The newest changes come first.
 - Pages are on a side rail or a bottom bar. Dot's message and your savings sit behind the goal button, and Undo,
   Sandbox and restarting are in the menu at the top.
 - A new 3D view shows the whole engine and replaces All. It opens by itself while you choose parts or tune, and the
-  part you are working on lights up in front of a see-through engine.
+  part you are working on stays solid while everything else turns see-through.
 - Tap a part on the engine to open its shop page.
 - Chassis settings show the whole car. Tuning draws wheel power before and after your change.
 - The parts shop has a tab for each part of the engine.

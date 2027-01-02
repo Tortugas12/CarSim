@@ -38,9 +38,8 @@ data class EngineScene(
     val fire: List<Float> = List(FIRING_ANGLES.size) { 0f },
     val missed: List<Float> = List(FIRING_ANGLES.size) { 0f },
     val puffs: List<Puff> = emptyList(),
-    /** The parts being worked on, and how far the casing has cleared away from them, 0 to 1. */
+    /** The parts being worked on. A drawing shows them even when they are not fitted. */
     val focus: Set<Category<*>> = emptySet(),
-    val lift: Float = 0f,
 ) {
     /** How far cylinder [index] is through its own cycle, in degrees after it fires. */
     fun cycleOf(index: Int) =

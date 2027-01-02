@@ -11,7 +11,7 @@ import kotlin.math.sin
 internal fun Pen.isoTopEnd(scene: EngineScene) {
     part(TopEndParts.head) {
         cuboid(IsoSpan(-210f, 210f), IsoSpan(-66f, 66f), IsoSpan(ISO_DECK, 286f), IsoPaint(IsoAlloy,
-            scene.casing(0.45f)))
+            0.45f))
     }
     part(TopEndParts.springs) { springs(scene) }
     part(TopEndParts.cams) { cams(scene) }

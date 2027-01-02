@@ -32,4 +32,6 @@ The owner asked for the remaining steps in one go, so they share one pull reques
 - After trying it, the owner asked that the part in hand light up without moving, that Run, Stop, Play and Pause
   be separate buttons, and that the key have OFF, ACC and IGN positions. `engine/KeySwitch.kt` draws the key.
   `Key.Acc` stops the engine like Off and powers the gauges, which are dim when the key is off.
+- The owner then asked for see-through instead of highlighting: while a part is chosen, the drawing is shown faintly
+  and the chosen part is drawn again at full strength (`engine` in `EngineStage.kt`).
 - Known gaps: the 3D and car drawings are simple shapes, and the engine is small on very short screens.
