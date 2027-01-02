@@ -34,7 +34,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tortugas12.carsim.app.GameStore
 import com.tortugas12.carsim.app.GameViewModel
-import com.tortugas12.carsim.app.garage.PartsMenu
+import com.tortugas12.carsim.app.garage.DemonstrationBar
+import com.tortugas12.carsim.app.garage.MenuKind
+import com.tortugas12.carsim.app.garage.MenuSheet
+import com.tortugas12.carsim.app.garage.ProblemsButton
+import com.tortugas12.carsim.app.garage.ReturnToProblems
 import com.tortugas12.carsim.app.ui.Settling
 import com.tortugas12.carsim.app.ui.GameButton
 import com.tortugas12.carsim.app.ui.Look
@@ -49,6 +53,7 @@ import com.tortugas12.carsim.render.engine.StageView
 fun EnginePage(game: GameViewModel, modifier: Modifier = Modifier) {
     val screen by game.engine.screen.collectAsStateWithLifecycle()
     RunFrames(game.engine)
+    ReturnToProblems(game, screen.showing)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val room = PageRoom(maxWidth, maxHeight)
         Settling(screen.isMenuOpen) { isMenuOpen ->
@@ -112,8 +117,8 @@ private fun SideBySide(game: GameViewModel, screen: EngineScreen, room: PageRoom
 private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) {
     val state by game.state.collectAsStateWithLifecycle()
     val shop by game.garage.screen.collectAsStateWithLifecycle()
-    // Kept while the menu fades away, so that it does not turn into the other menu on its way out.
-    val isShop = remember { shop.isOpen }
+    // Kept while the menu fades away, so that it does not turn into another menu on its way out.
+    val kind = remember { MenuKind.of(shop) }
     BackHandler { if (shop.category == null) game.closeMenu() else game.garage.show(null) }
     val engine: @Composable (Modifier) -> Unit = { place ->
         Column(place) {
@@ -125,13 +130,7 @@ private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) 
             Controls(game, screen)
         }
     }
-    val menu: @Composable (Modifier) -> Unit = {
-        if (isShop) {
-            PartsMenu(game, onClose = game::closeMenu, it)
-        } else {
-            StartingMenu(game.engine, state.morning, onClose = game::closeMenu, it)
-        }
-    }
+    val menu: @Composable (Modifier) -> Unit = { MenuSheet(game, kind, it) }
     if (room.isWide) {
         Row {
             engine(Modifier.weight(1f).fillMaxHeight())
@@ -163,7 +162,9 @@ private fun Controls(
     Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
     verticalArrangement = Arrangement.spacedBy(4.dp),
 ) {
-    if (screen.failure == null) {
+    if (screen.showing != null) {
+        DemonstrationBar(screen.showing, onDone = { game.engine.doChore { endDemonstration() } })
+    } else if (screen.failure == null) {
         if (hasStatus) StatusLine(screen)
         KeyRow(screen, game.engine)
         more()
@@ -197,6 +198,11 @@ private fun Engine(game: GameViewModel, showsGauges: Boolean, modifier: Modifier
     val side = EngineSide.withId(state.preferences.engineSide)
     val view = StageView(side, showsGauges, isCalm = isCalm())
     EngineStage(game.engine.room, view, game.engine.time, Modifier.fillMaxSize())
+    // Left off while a menu is open, which has no gauges either, and while a problem is on show.
+    val screen by game.engine.screen.collectAsStateWithLifecycle()
+    if (showsGauges && screen.showing == null) {
+        ProblemsButton(state.car.build, game::openProblems, Modifier.align(Alignment.BottomEnd).padding(8.dp))
+    }
 }
 
 private fun GameStore.lookFrom(side: EngineSide) = prefer { it.copy(engineSide = side.id) }

@@ -1,6 +1,7 @@
 package com.tortugas12.carsim.app.garage
 
 import com.tortugas12.carsim.app.GameStore
+import com.tortugas12.carsim.game.faults.Fault
 import com.tortugas12.carsim.game.garage.CarSlot
 import com.tortugas12.carsim.game.garage.PartChoice
 import com.tortugas12.carsim.game.garage.Shop
@@ -19,6 +20,7 @@ data class GarageScreen(
     val category: Category<PartSpec>? = null,
     val option: Int = 0,
     val canUndo: Boolean = false,
+    val isListingProblems: Boolean = false,
 )
 
 /** The parts shop: what is open in it, and buying, fitting and selling. */
@@ -29,9 +31,14 @@ class Garage(private val game: GameStore) {
 
     private val car get() = game.state.value.car
 
-    fun open() = current.update { it.copy(isOpen = true, category = null) }
+    /** The problems that the player has asked Dot to explain. */
+    val explained = MutableStateFlow(emptySet<Fault>())
 
-    fun close() = current.update { it.copy(isOpen = false, category = null) }
+    fun open() = current.update { it.copy(isOpen = true, category = null, isListingProblems = false) }
+
+    fun listProblems() = current.update { it.copy(isOpen = false, category = null, isListingProblems = true) }
+
+    fun close() = current.update { it.copy(isOpen = false, category = null, isListingProblems = false) }
 
     /** Opens the shelf for [category], or goes back to all of them. */
     fun show(category: Category<PartSpec>?) =

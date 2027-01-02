@@ -1,5 +1,6 @@
 package com.tortugas12.carsim.game.engine
 
+import com.tortugas12.carsim.game.faults.Fault
 import com.tortugas12.carsim.game.faults.FoundFault
 
 /** "Show me": holds the engine where a fault happens, in slow motion and without wearing it. */
@@ -43,13 +44,21 @@ class Demonstrations(private val room: EngineRoom) {
         room.timeSpeed = demo.timeSpeedBefore
     }
 
-    private companion object {
-        const val PAST_THE_START = 350
-        const val LIMITER_MARGIN = 150
-        const val USUAL_RPM = 5200.0
-        const val SLOW_MOTION = 3
-        const val LONG_AGO = 9.0
-        const val LOWEST_RPM = 1500.0
-        const val RUN_UP_RPM = 700
+    companion object {
+        /** The faults that can be seen or heard while the engine is held. */
+        private val SHOWABLE = setOf(
+            Fault.Misfire, Fault.Knock, Fault.RunningLean, Fault.Overloaded,
+            Fault.GasketLeak, Fault.ValveFloat, Fault.ClutchSlip, Fault.Overheating,
+        )
+
+        fun canShow(fault: Fault) = fault in SHOWABLE
+
+        private const val PAST_THE_START = 350
+        private const val LIMITER_MARGIN = 150
+        private const val USUAL_RPM = 5200.0
+        private const val SLOW_MOTION = 3
+        private const val LONG_AGO = 9.0
+        private const val LOWEST_RPM = 1500.0
+        private const val RUN_UP_RPM = 700
     }
 }

@@ -9,6 +9,9 @@ In progress on the branch `feat-garage`.
 - **Part drawings** on every shelf and card, ported from the original into `render/parts/`.
 - **Previews:** picking a part shows it on the running engine, marked **Preview**, without wearing it. Under it,
   Dot's guess says roughly what it would change. The guess is worked out off the main thread (`game/garage/Guess.kt`).
+- **Problems:** a button in the corner of the engine view counts what is wrong and opens the list. Each problem
+  says what you notice, and Dot explains why when asked, with the shelves that would cure it. **Show me** holds the
+  engine where it happens, slowed down and harmless, then returns to the list.
 - **Header:** money, **Undo** and the career or sandbox switch, on every page.
 - **Shared motion** in `app/ui/Motion.kt`: content settles in, and shelves give when pressed.
 
@@ -19,7 +22,6 @@ In progress on the branch `feat-garage`.
 
 ## Still to build
 - Tuning sliders
-- The problem list and its demonstrations
 - The delivery crate and the results after fitting
 - The story job banner, the saving-up bar and restarting a career
 
@@ -30,6 +32,9 @@ In progress on the branch `feat-garage`.
 - Not tested: the animations have not been watched, and nothing has run on a real device.
 
 ## Changed from the original
+- The problem button does not change to "Why? ..." while a fault is happening.
+- Opening a shelf from a problem and going back leads to all shelves, not back to the list.
+- "Tune timing" is not offered on a problem until the tuning sliders exist.
 - A quarter-mile change under 0.05 s reads "Slightly quicker" or "Slightly slower". The original showed "0".
 - The buttons for a part open inside its card, not in a bar at the bottom.
 - Big parts are fitted at once until the delivery crate is built.

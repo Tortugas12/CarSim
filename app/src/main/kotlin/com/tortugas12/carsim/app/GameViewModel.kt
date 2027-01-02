@@ -1,5 +1,8 @@
 package com.tortugas12.carsim.app
 
+import com.tortugas12.carsim.sim.PartSpec
+import com.tortugas12.carsim.sim.Category
+import com.tortugas12.carsim.game.faults.FoundFault
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -48,6 +51,23 @@ class GameViewModel(app: Application, random: Random) : AndroidViewModel(app), G
     fun openShop() {
         garage.open()
         engine.openMenu(true)
+    }
+
+    fun openProblems() {
+        garage.listProblems()
+        engine.openMenu(true)
+    }
+
+    /** Opens the shelf that cures a problem. */
+    fun openShelf(category: Category<PartSpec>) {
+        openShop()
+        garage.show(category)
+    }
+
+    /** Gets the menu out of the way and holds the engine where the problem happens. */
+    fun showProblem(found: FoundFault) {
+        closeMenu()
+        engine.doChore { showFault(found) }
     }
 
     fun closeMenu() {
