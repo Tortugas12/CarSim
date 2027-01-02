@@ -83,7 +83,7 @@ private fun TrayRow(isOpen: Boolean, content: @Composable () -> Unit) = Animated
 @Composable
 private fun DriveTray(game: GameViewModel, screen: EngineScreen, isFull: Boolean = true) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = RowGap, verticalArrangement = RowGap) {
-        if (!isFull) IgnitionKey(screen, game.engine)
+        if (!isFull) KeySwitch(screen, game.engine, hasBarrel = false)
         HandControls(screen, game.engine)
         if (isFull) {
             GameButton("Starting", Look.Plain, onClick = { game.engine.openMenu(true) }, isCompact = true)

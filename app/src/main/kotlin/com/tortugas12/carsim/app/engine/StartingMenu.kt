@@ -44,7 +44,7 @@ fun StartingMenu(station: EngineStation, morning: Morning, onClose: () -> Unit, 
                 GameButton(it.title, look, onClick = { station.waitFor(it) })
             }
         }
-        Note("Picking a morning leaves the car outside overnight. Then hold Start.")
+        Note("Picking a morning leaves the car outside overnight. Then hold IGN.")
         FlowRow(horizontalArrangement = RowGap, verticalArrangement = RowGap) {
             GameButton("Leave it overnight again", Look.Plain, onClick = { station.waitFor(morning) })
             val skip = { station.doChore { skipWarmUp() } }

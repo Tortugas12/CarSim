@@ -51,7 +51,7 @@ class CockpitTest {
     private companion object {
         const val UPRIGHT_TABLET = "w800dp-h1280dp-port-mdpi"
 
-        /** Goal, more, three ignition positions, Run, time, Drive, Parts, Tune and Problems. */
-        const val MOST_BUTTONS = 11
+        /** Goal, more, three key positions, Run, Stop, time, Drive, Parts, Tune and Problems. */
+        const val MOST_BUTTONS = 12
     }
 }

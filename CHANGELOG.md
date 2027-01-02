@@ -3,7 +3,8 @@
 The newest changes come first.
 
 ## 0.9.0
-- The engine page is rebuilt around the engine: an ignition switch, one big Run button, a time button, a Drive
+- The engine page is rebuilt around the engine: a car key with OFF, ACC and IGN positions (hold IGN to start), separate Run and Stop buttons, separate Play
+  and Pause buttons for replays, a time button, a Drive
   panel for holding rpm, free revving and starting, and the gauges and graph beside the engine on wide screens.
 - Pages are on a side rail or a bottom bar. Dot's message and your savings sit behind the goal button, and Undo,
   Sandbox and restarting are in the menu at the top.

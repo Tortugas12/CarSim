@@ -14,12 +14,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tortugas12.carsim.app.ui.GameButton
-import com.tortugas12.carsim.app.ui.HoldButton
 import com.tortugas12.carsim.app.ui.Look
 import com.tortugas12.carsim.app.ui.RoundButton
 import com.tortugas12.carsim.app.ui.chosenIf
-import com.tortugas12.carsim.game.engine.Key
-import com.tortugas12.carsim.render.Palette
 
 internal val RowGap = Arrangement.spacedBy(4.dp)
 
@@ -29,7 +26,7 @@ fun StatusLine(screen: EngineScreen, modifier: Modifier = Modifier) {
     if (screen.status.isNotEmpty()) Text(screen.status, modifier.padding(horizontal = 8.dp), fontSize = 14.sp)
 }
 
-/** The ignition, the one big Run button and the speed of time. */
+/** The key, Run and Stop, and the speed of time. */
 @Composable
 fun KeyRow(
     screen: EngineScreen,
@@ -40,31 +37,31 @@ fun KeyRow(
     modifier: Modifier = Modifier,
 ) {
     Row(modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        IgnitionKey(screen, station)
-        val look = if (screen.run == RunButton.Stop) Look.Chosen else Look.Primary
-        RoundButton(screen.run.title, look, runSize, { station.use { toggleRun() } })
+        KeySwitch(screen, station, hasBarrel = runSize >= FULL_RUN_SIZE)
+        RunAndStop(screen.run, station, runSize)
         val name = Modifier.semantics { contentDescription = "Time controls" }
         GameButton("${screen.timeSpeed}%", chosenIf(isTimeOpen), onTime, name, isCompact = true)
     }
 }
 
+/** Below this the screen is short, and the key loses its barrel to save height. */
+private val FULL_RUN_SIZE = 72.dp
+
 @Composable
-fun IgnitionKey(screen: EngineScreen, station: EngineStation, modifier: Modifier = Modifier) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(1.dp)) {
-        GameButton("Off", chosenIf(screen.key == Key.Off), { station.use { turnKey(Key.Off) } }, isCompact = true)
-        GameButton("On", chosenIf(screen.key == Key.On), { station.turnKeyOn(screen) }, isCompact = true)
-        HoldButton(
-            "Start", if (screen.key == Key.Start) Look.Active else Look.Plain,
-            onHold = { station.use { turnKey(Key.Start) } },
-            onRelease = { station.use { releaseStart() } },
-            outline = Palette.Good.takeIf { screen.isRunning },
-        )
+private fun RunAndStop(state: RunButton, station: EngineStation, runSize: Dp) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        RoundButton("Run", Look.Primary, runSize, { station.startNewRun() }, enabled = state != RunButton.Stop)
+        val look = if (state == RunButton.Run) Look.Plain else Look.Chosen
+        RoundButton("Stop", look, STOP_SIZE, { station.use { toggleRun() } }, enabled = state != RunButton.Run)
     }
 }
 
-/** Turning the key to On does nothing to an engine that already runs. */
-private fun EngineStation.turnKeyOn(screen: EngineScreen) {
-    if (!screen.isRunning || room.ignition.isAutomatic) use { turnKey(Key.On) }
+private val STOP_SIZE = 52.dp
+
+/** Run from a replay leaves it first, so that the button always does the same thing. */
+private fun EngineStation.startNewRun() = use {
+    stopReplay()
+    toggleRun()
 }
 
 /** The ways to rev the engine by hand. */

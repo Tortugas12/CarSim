@@ -1,5 +1,9 @@
 package com.tortugas12.carsim.app.engine
 
+import com.tortugas12.carsim.game.engine.Key
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -41,28 +45,38 @@ internal fun Engine(game: GameViewModel, around: Around, modifier: Modifier) = B
     val state by game.state.collectAsStateWithLifecycle()
     val screen by game.engine.screen.collectAsStateWithLifecycle()
     val side = around.side ?: EngineSide.withId(state.preferences.engineSide)
-    val view = StageView(side, around.showsGauges, isCalm(), around.showsLamps, around.focus, around.showsCar)
+    val view = StageView(
+        side, around.showsGauges, isCalm(), around.showsLamps, around.focus, around.showsCar,
+        isPowered = screen.key != Key.Off,
+    )
     Settling(side to around.showsCar, Modifier.fillMaxSize()) {
         EngineStage(game.engine.room, view, game.engine.time, Modifier.fillMaxSize()) { game.openPart(it) }
     }
     if (screen.failure == null && screen.showing == null) {
-        StatusLine(screen, Modifier.align(Alignment.BottomStart).background(Palette.Background.copy(alpha = 0.7f)))
-        Replay(game.engine, screen.replay, Modifier.align(Alignment.BottomEnd))
+        Row(Modifier.align(Alignment.BottomStart).fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+            Box(Modifier.weight(1f)) { StatusLine(screen, Modifier.background(Palette.Background.copy(alpha = 0.7f))) }
+            ReplayButtons(game.engine, screen.replay)
+        }
     }
     // Last, so that it covers the words under it.
     ResultsCard(game, Modifier.align(Alignment.TopCenter))
 }
 
-/** Plays a finished run back. It is only there when there is something to play. */
+/** Plays a finished run back, as often as wanted. It is only there when there is something to play. */
 @Composable
-private fun Replay(station: EngineStation, replay: ReplayButton, modifier: Modifier) {
+private fun ReplayButtons(station: EngineStation, replay: ReplayButton, modifier: Modifier = Modifier) {
     AnimatedVisibility(
         replay != ReplayButton.Hidden,
         modifier.padding(8.dp),
         enter = scaleIn() + fadeIn(),
         exit = scaleOut() + fadeOut(),
     ) {
-        GameButton(replay.title, Look.Amber, { station.use { toggleReplay() } }, isCompact = true)
+        val toggle = { station.use { toggleReplay() } }
+        val isPlaying = replay == ReplayButton.Pause
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            GameButton("Play", Look.Amber, toggle, isCompact = true, enabled = !isPlaying)
+            GameButton("Pause", Look.Amber, toggle, isCompact = true, enabled = isPlaying)
+        }
     }
 }
 

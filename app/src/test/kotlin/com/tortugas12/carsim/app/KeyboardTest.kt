@@ -2,7 +2,9 @@ package com.tortugas12.carsim.app
 
 import android.view.KeyEvent
 import android.view.ViewGroup
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -41,9 +43,9 @@ class KeyboardTest {
         compose.onNodeWithText("Top").requestFocus()
         compose.onNodeWithText("Top").assertIsFocused()
         press(KeyEvent.KEYCODE_SPACE)
-        compose.onNodeWithText("Stop").assertExists()
+        compose.onNodeWithText("Stop").assertIsEnabled()
         press(KeyEvent.KEYCODE_SPACE)
-        compose.onNodeWithText("Run").assertExists()
+        compose.onNodeWithText("Stop").assertIsNotEnabled()
     }
 
     @Test
@@ -52,7 +54,7 @@ class KeyboardTest {
         press(KeyEvent.KEYCODE_ENTER)
         compose.onNodeWithText("Hold rpm").requestFocus()
         press(KeyEvent.KEYCODE_ENTER)
-        compose.onNodeWithText("Stop").assertExists()
+        compose.onNodeWithText("Stop").assertIsEnabled()
     }
 
     @Test

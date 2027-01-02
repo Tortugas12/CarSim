@@ -1,5 +1,8 @@
 package com.tortugas12.carsim.app.engine
 
+import com.tortugas12.carsim.game.engine.Key
+import androidx.compose.ui.draw.alpha
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.layout.Arrangement
@@ -103,6 +106,8 @@ private fun SideBySide(game: GameViewModel, screen: EngineScreen, room: PageRoom
 /** A short screen has room for the gauges or the graph, so the graph takes their place for a run. */
 @Composable
 private fun Instruments(game: GameViewModel, screen: EngineScreen, room: PageRoom, modifier: Modifier) {
+    // The dash is dim until the key gives it power.
+    val power by animateFloatAsState(if (screen.key == Key.Off) UNPOWERED else 1f, label = "dash power")
     val isGraphWanted = screen.run != RunButton.Run || screen.replay != ReplayButton.Hidden
     Column(modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (room.isShort) {
@@ -110,11 +115,11 @@ private fun Instruments(game: GameViewModel, screen: EngineScreen, room: PageRoo
                 if (showsGraph) {
                     Graph(game.engine, Modifier.fillMaxSize())
                 } else {
-                    GaugeCluster(game.engine.room, game.engine.time, Modifier.fillMaxSize())
+                    GaugeCluster(game.engine.room, game.engine.time, Modifier.fillMaxSize().alpha(power))
                 }
             }
         } else {
-            GaugeCluster(game.engine.room, game.engine.time, Modifier.weight(1f).fillMaxWidth())
+            GaugeCluster(game.engine.room, game.engine.time, Modifier.weight(1f).fillMaxWidth().alpha(power))
             Graph(game.engine, Modifier.weight(1f).fillMaxWidth())
         }
     }
@@ -166,6 +171,8 @@ private fun aroundMenu(game: GameViewModel, kind: MenuKind): Around {
         else -> Around(showsGauges = false)
     }
 }
+
+private const val UNPOWERED = 0.45f
 
 @Composable
 private fun Graph(station: EngineStation, modifier: Modifier) = Box(modifier) {

@@ -46,8 +46,8 @@ class GameInput(private val game: GameViewModel) {
             KeyEvent.KEYCODE_SPACE -> engine.use { toggleRun() }
             KeyEvent.KEYCODE_K, KeyEvent.KEYCODE_BUTTON_START -> engine.use { turnKey(Key.Start) }
             KeyEvent.KEYCODE_O, KeyEvent.KEYCODE_BUTTON_SELECT -> {
-                val isOff = engine.screen.value.key == Key.Off
-                engine.use { turnKey(if (isOff) Key.On else Key.Off) }
+                val isOn = engine.screen.value.key == Key.On
+                engine.use { turnKey(if (isOn) Key.Off else Key.On) }
             }
             else -> return false
         }

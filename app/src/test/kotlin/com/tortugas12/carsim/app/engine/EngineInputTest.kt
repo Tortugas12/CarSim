@@ -60,13 +60,13 @@ class EngineInputTest {
 
     @Test
     fun startCranksOnlyWhileAFingerHoldsIt() {
-        compose.onNodeWithText("Start").performTouchInput { down(center) }
+        compose.onNodeWithText("IGN").performTouchInput { down(center) }
         play(0.2)
         assertEquals(Key.Start, engine.screen.value.key)
-        compose.onNodeWithText("Start").performTouchInput { up() }
+        compose.onNodeWithText("IGN").performTouchInput { up() }
         play(0.2)
         assertEquals(Key.On, engine.screen.value.key)
-        compose.onNodeWithText("Let go too early. Hold Start until it catches.").assertExists()
+        compose.onNodeWithText("Let go too early. Hold IGN until it catches.").assertExists()
     }
 
     @Test

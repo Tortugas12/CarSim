@@ -32,7 +32,8 @@ private fun restingLine(room: EngineRoom, isMenuOpen: Boolean): String {
     return when {
         engine.isRunning && engine.coolant < WARMING_UP ->
             "Warming up, ${celsius(engine.coolant)}. High idle until it is ready."
-        !engine.isRunning && room.ignition.key == Key.On -> "Ignition on. Hold Start."
+        !engine.isRunning && room.ignition.key == Key.On -> "Ignition on. Hold IGN."
+        !engine.isRunning && room.ignition.key == Key.Acc -> "Accessories on. Hold IGN to start."
         room.heldRpm != null -> "Drag the graph to change the rpm"
         room.currentGraph?.playable != null && !isMenuOpen -> "Run recorded. Drag the graph to look back."
         engine.isRunning -> ""

@@ -29,4 +29,7 @@ The owner asked for the remaining steps in one go, so they share one pull reques
 - The before-and-after graph in Tune uses `Dyno.pull`, the same function as the dyno.
 - `CockpitTest` keeps the closed engine page to eleven buttons on an upright tablet.
 - Not tested: animations were not watched, nothing ran on a real device, and no gamepad was tried.
+- After trying it, the owner asked that the part in hand light up without moving, that Run, Stop, Play and Pause
+  be separate buttons, and that the key have OFF, ACC and IGN positions. `engine/KeySwitch.kt` draws the key.
+  `Key.Acc` stops the engine like Off and powers the gauges, which are dim when the key is off.
 - Known gaps: the 3D and car drawings are simple shapes, and the engine is small on very short screens.

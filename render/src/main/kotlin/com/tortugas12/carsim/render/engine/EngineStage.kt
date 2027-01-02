@@ -47,6 +47,8 @@ data class StageView(
     val focus: Set<Category<*>> = emptySet(),
     /** Draws the whole car in place of the engine. */
     val showsCar: Boolean = false,
+    /** Whether the key gives the gauges power. Without it they are dim. */
+    val isPowered: Boolean = true,
 )
 
 /**
@@ -68,11 +70,13 @@ fun EngineStage(
     val lift by animateFloatAsState(raised, tween(CLEARING), label = "lift")
     val description =
         if (view.showsCar) "The whole car" else "Engine, seen from the ${view.side.title.lowercase()}"
+    val dim by animateFloatAsState(if (view.isPowered) 0f else UNPOWERED, label = "power")
     Canvas(modifier.tapsParts(room, view, onPart).semantics { contentDescription = description }) {
         val layout = layoutOf(view, size.width / density, size.height / density)
         val frame = StageFrame(room, view, layout, time.value, lift)
         inDp(text) {
             gauges(frame)
+            shade(frame.layout, dim)
             drawEngine(frame)
         }
         val light = Spotlight(outline, tint)
@@ -126,6 +130,15 @@ internal class StageFrame(
     /** A slow throb that draws the eye, from 0.4 to 1. */
     val pulse = if (view.isCalm) 0.8f else 0.7f + 0.3f * sin(time * 3.85f)
 }
+
+private fun Pen.shade(layout: StageLayout, dim: Float) {
+    if (dim <= 0f) return
+    (listOfNotNull(layout.tachometer) + layout.small).forEach {
+        dot(it.center.x, it.center.y, it.radius + 2, Palette.Background.copy(alpha = dim))
+    }
+}
+
+private const val UNPOWERED = 0.55f
 
 private fun Pen.gauges(frame: StageFrame) {
     val place = frame.layout.tachometer ?: return

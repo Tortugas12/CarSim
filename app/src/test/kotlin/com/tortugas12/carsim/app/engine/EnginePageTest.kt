@@ -52,7 +52,7 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
         compose.onNodeWithText("Running at full speed").assertExists()
         check("running")
         play(12.0)
-        compose.onNodeWithText("Replay").assertExists()
+        compose.onNodeWithText("Play").assertExists()
         check("after_run")
     }
 
@@ -72,7 +72,7 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
         compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Starting").performClick()
         play(0.1)
-        compose.onNodeWithText("Start").assertExists()
+        compose.onNodeWithText("IGN").assertExists()
         check("starting")
     }
 
