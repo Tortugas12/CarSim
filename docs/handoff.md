@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: 7cbbc87
+Last green commit: 5172e3d
 
 ## Current branch
 `feat-cockpit-design`, version 0.9.0.
@@ -15,7 +15,11 @@ Last green commit: 7cbbc87
 - The pull request for the cockpit design.
 
 ## Next step
-The owner tries the test app on the tablet, judges the motion and says what to polish (step 5). Then stage 6.
+The owner tries the test app on the tablet and merges pull request 8. Then, on a new branch, the Blender artwork.
+
+The owner asked that every drawing become a picture rendered in Blender: all engine views, the whole car, parts,
+the crate, gauges, and the ignition and key. Text, buttons and graphs stay in code. Draft renders were shown and the
+engine and dash drafts await the owner's answer. The draft scripts were not committed.
 
 The pull request needs the label `test-change-approved`, because screen pictures and tests changed.
 Not reviewed: emulator screenshots and logcat files (this cloud session cannot download them). Animations were not
