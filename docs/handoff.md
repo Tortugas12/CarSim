@@ -2,14 +2,14 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: b9acea5
+Last green commit: 4dd2e51
 
 ## Current branch
 `fix-exit-replay`, version 0.9.1.
 
 ## Done
 - Stages 1 to 5 and the cockpit design (pull requests up to 8) are merged into `main`.
-- A replay has an Exit replay button.
+- A replay has an Exit replay button (pull request open). On phones the replay buttons sit over the bottom of the engine.
 
 ## In progress
 - Blender artwork on `feat-rendered-art`: gauges and ignition key first, then the 3D engine.
