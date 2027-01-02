@@ -107,12 +107,14 @@ class Studio:
         """Adds and refinishes shapes until [part] looks like [choice]. Returns its shapes and the added ones."""
         before = set(bpy.context.scene.collection.objects)
         own = [o for o in self.still if o['part'] == part]
+        for o in own:  # an extra that has to be bought was hidden by the reset
+            o.hide_render = False
         if part in MOVING:
             ASSEMBLIES[MOVING[part]](self.m, turned)
-            own = [o for o in bpy.context.scene.collection.objects if o not in before and o.get('part') == part]
+            # The hidden ones are cutting tools, which must stay hidden.
+            own = [o for o in bpy.context.scene.collection.objects
+                   if o not in before and o.get('part') == part and not o.hide_render]
         others = [o for o in bpy.context.scene.collection.objects if o not in before and o not in own]
-        for o in own:
-            o.hide_render = False
         finish, extra, replaces = LOOKS[part][choice - 1] if choice else (KEEP, KEEP, False)
         for o in own:
             for slot in o.material_slots:
