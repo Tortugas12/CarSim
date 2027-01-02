@@ -1,5 +1,6 @@
 package com.tortugas12.carsim.app
 
+import com.tortugas12.carsim.app.garage.MenuKind
 import com.tortugas12.carsim.sim.PartSpec
 import com.tortugas12.carsim.sim.Category
 import com.tortugas12.carsim.game.faults.FoundFault
@@ -54,7 +55,12 @@ class GameViewModel(app: Application, random: Random) : AndroidViewModel(app), G
     }
 
     fun openProblems() {
-        garage.listProblems()
+        garage.open(MenuKind.Problems)
+        engine.openMenu(true)
+    }
+
+    fun openTuning() {
+        garage.open(MenuKind.Tune)
         engine.openMenu(true)
     }
 

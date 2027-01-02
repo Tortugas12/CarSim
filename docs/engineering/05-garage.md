@@ -12,6 +12,9 @@ In progress on the branch `feat-garage`.
 - **Problems:** a button in the corner of the engine view counts what is wrong and opens the list. Each problem
   says what you notice, and Dot explains why when asked, with the shelves that would cure it. **Show me** holds the
   engine where it happens, slowed down and harmless, then returns to the list.
+- **Tune:** a button on the engine view opens every tuning slider, in Engine, Gearbox and Suspension groups. A
+  locked one says which part it needs and opens that shelf. A drag counts as one change to undo. See
+  `docs/decisions/0005-tune-button.md`.
 - **Header:** money, **Undo** and the career or sandbox switch, on every page.
 - **Shared motion** in `app/ui/Motion.kt`: content settles in, and shelves give when pressed.
 
@@ -21,7 +24,6 @@ In progress on the branch `feat-garage`.
 - `app/garage/`: `Garage` (what the shop shows and does), `Header`, `PartsMenu`, `PartPicker`.
 
 ## Still to build
-- Tuning sliders
 - The delivery crate and the results after fitting
 - The story job banner, the saving-up bar and restarting a career
 
@@ -34,7 +36,7 @@ In progress on the branch `feat-garage`.
 ## Changed from the original
 - The problem button does not change to "Why? ..." while a fault is happening.
 - Opening a shelf from a problem and going back leads to all shelves, not back to the list.
-- "Tune timing" is not offered on a problem until the tuning sliders exist.
+- A problem has no "Tune timing" button yet.
 - A quarter-mile change under 0.05 s reads "Slightly quicker" or "Slightly slower". The original showed "0".
 - The buttons for a part open inside its card, not in a bar at the bottom.
 - Big parts are fitted at once until the delivery crate is built.

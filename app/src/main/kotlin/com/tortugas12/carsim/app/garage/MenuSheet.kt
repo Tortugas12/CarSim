@@ -13,6 +13,7 @@ fun MenuSheet(game: GameViewModel, kind: MenuKind, modifier: Modifier = Modifier
     when (kind) {
         MenuKind.Parts -> PartsMenu(game, onClose = game::closeMenu, modifier)
         MenuKind.Problems -> ProblemsMenu(game, modifier)
+        MenuKind.Tune -> TuneMenu(game, modifier)
         MenuKind.Starting -> StartingMenu(game.engine, state.morning, onClose = game::closeMenu, modifier)
     }
 }

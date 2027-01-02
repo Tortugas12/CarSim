@@ -14,7 +14,7 @@ Last green commit: f14cd23
 ## In progress
 - Stage 5, the garage.
 
-## Next step: tuning sliders
+## Next step: the delivery crate and results after fitting, then the story banner and restarting a career
 **Done when:** a full buy, fit and tune loop works.
 
 **Port from:** `reference/html-game/game/ui-panels.js` and `views.js`. For part close-ups, see `BEST_VIEW` in `ui-panels.js` and `SPAN` in `ui-screens.js`.

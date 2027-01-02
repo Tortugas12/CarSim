@@ -9,8 +9,8 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import org.junit.After
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import java.util.regex.Pattern
@@ -46,7 +46,8 @@ class EngineOnAndroidTest {
     private fun waitForFocus() {
         val end = SystemClock.uptimeMillis() + FOCUS_MILLIS
         while (focus().none { app in it }) {
-            assertTrue("The app never got focus. ${whatIsThere()}", SystemClock.uptimeMillis() < end)
+            // The screen is only read on failure. Reading it while it changes can itself throw.
+            if (SystemClock.uptimeMillis() >= end) fail("The app never got focus. ${whatIsThere()}")
             SystemClock.sleep(PAUSE_MILLIS)
         }
     }
@@ -58,8 +59,8 @@ class EngineOnAndroidTest {
 
     private fun find(text: String, seconds: Int = 20): UiObject2 {
         val found = device.wait(Until.findObject(By.text(text)), seconds * 1000L)
-        assertNotNull("\"$text\" did not appear. ${whatIsThere()}", found)
-        return found
+        if (found == null) fail("\"$text\" did not appear. ${whatIsThere()}")
+        return found!!
     }
 
     @Test

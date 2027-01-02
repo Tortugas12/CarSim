@@ -16,12 +16,14 @@ import kotlinx.coroutines.flow.update
 
 /** What the shop is showing. [category] is the shelf being looked at, and [option] the part picked on it. */
 data class GarageScreen(
-    val isOpen: Boolean = false,
+    /** Which menu is open beside the engine, or the last one that was. */
+    val menu: MenuKind = MenuKind.Starting,
     val category: Category<PartSpec>? = null,
     val option: Int = 0,
     val canUndo: Boolean = false,
-    val isListingProblems: Boolean = false,
-)
+) {
+    val isOpen get() = menu == MenuKind.Parts
+}
 
 /** The parts shop: what is open in it, and buying, fitting and selling. */
 class Garage(private val game: GameStore) {
@@ -34,11 +36,15 @@ class Garage(private val game: GameStore) {
     /** The problems that the player has asked Dot to explain. */
     val explained = MutableStateFlow(emptySet<Fault>())
 
-    fun open() = current.update { it.copy(isOpen = true, category = null, isListingProblems = false) }
+    /** The tuning sliders. */
+    val tuner = Tuner(game, history, ::refresh)
 
-    fun listProblems() = current.update { it.copy(isOpen = false, category = null, isListingProblems = true) }
+    fun open(menu: MenuKind = MenuKind.Parts) {
+        tuner.letGo()
+        current.update { it.copy(menu = menu, category = null) }
+    }
 
-    fun close() = current.update { it.copy(isOpen = false, category = null, isListingProblems = false) }
+    fun close() = open(MenuKind.Starting)
 
     /** Opens the shelf for [category], or goes back to all of them. */
     fun show(category: Category<PartSpec>?) =
@@ -72,6 +78,7 @@ class Garage(private val game: GameStore) {
     fun saveFor(choice: PartChoice) = game.change { state -> state.withCar { Shop.saveFor(it, choice) } }
 
     fun undo() {
+        tuner.letGo()
         val earlier = history.takeLast() ?: return
         val isCareer = game.state.value.isCareer
         game.change { state -> state.withCar { Shop.restore(it, earlier, isCareer) } }

@@ -4,14 +4,6 @@ package com.tortugas12.carsim.app.garage
 enum class MenuKind {
     Parts,
     Problems,
+    Tune,
     Starting,
-    ;
-
-    companion object {
-        fun of(shop: GarageScreen) = when {
-            shop.isOpen -> Parts
-            shop.isListingProblems -> Problems
-            else -> Starting
-        }
-    }
 }

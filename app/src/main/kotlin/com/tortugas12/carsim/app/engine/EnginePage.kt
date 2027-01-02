@@ -35,7 +35,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tortugas12.carsim.app.GameStore
 import com.tortugas12.carsim.app.GameViewModel
 import com.tortugas12.carsim.app.garage.DemonstrationBar
-import com.tortugas12.carsim.app.garage.MenuKind
 import com.tortugas12.carsim.app.garage.MenuSheet
 import com.tortugas12.carsim.app.garage.ProblemsButton
 import com.tortugas12.carsim.app.garage.ReturnToProblems
@@ -118,7 +117,7 @@ private fun WithMenu(game: GameViewModel, screen: EngineScreen, room: PageRoom) 
     val state by game.state.collectAsStateWithLifecycle()
     val shop by game.garage.screen.collectAsStateWithLifecycle()
     // Kept while the menu fades away, so that it does not turn into another menu on its way out.
-    val kind = remember { MenuKind.of(shop) }
+    val kind = remember { shop.menu }
     BackHandler { if (shop.category == null) game.closeMenu() else game.garage.show(null) }
     val engine: @Composable (Modifier) -> Unit = { place ->
         Column(place) {
@@ -201,7 +200,10 @@ private fun Engine(game: GameViewModel, showsGauges: Boolean, modifier: Modifier
     // Left off while a menu is open, which has no gauges either, and while a problem is on show.
     val screen by game.engine.screen.collectAsStateWithLifecycle()
     if (showsGauges && screen.showing == null) {
-        ProblemsButton(state.car.build, game::openProblems, Modifier.align(Alignment.BottomEnd).padding(8.dp))
+        Row(Modifier.align(Alignment.BottomEnd).padding(8.dp), horizontalArrangement = RowGap) {
+            GameButton("Tune", Look.Plain, onClick = game::openTuning, isCompact = true)
+            ProblemsButton(state.car.build, game::openProblems)
+        }
     }
 }
 
