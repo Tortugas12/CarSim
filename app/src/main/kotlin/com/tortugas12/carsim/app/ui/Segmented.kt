@@ -1,5 +1,6 @@
 package com.tortugas12.carsim.app.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,6 +16,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +53,8 @@ fun <T> Segmented(
 @Composable
 private fun Segment(words: String, isChosen: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val source = remember { MutableInteractionSource() }
+    val fill by animateColorAsState(if (isChosen) Palette.Ink else Palette.Background, label = "segment")
+    val text by animateColorAsState(if (isChosen) Palette.Background else Palette.Dim, label = "segment words")
     Box(
         modifier
             .fillMaxHeight()
@@ -61,13 +65,13 @@ private fun Segment(words: String, isChosen: Boolean, onClick: () -> Unit, modif
             Modifier
                 .fillMaxSize()
                 .clip(Tokens.InnerCorner)
-                .background(if (isChosen) Palette.Ink else Palette.Background)
+                .background(fill)
                 .focusRing(source, Tokens.InnerCorner),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 words,
-                color = if (isChosen) Palette.Background else Palette.Dim,
+                color = text,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
