@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: 78faba0
+Last green commit: bb86079
 
 ## Current branch
 `UI-cockpit-foundations`, version 0.8.2.
