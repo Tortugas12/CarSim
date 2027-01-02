@@ -5,21 +5,18 @@ Read this first. Keep it short and current: replace old content, do not pile it 
 Last green commit: b57b08d576cd90e52861f4e26b3462876dc0d57a
 
 ## Current branch
-`chore-release-on-version-change`, pull request 2. Version 0.8.0; the garage (pull request 3) is merged and released.
+`UI-cockpit-foundations`, version 0.8.2. Pull request 5 (`fix-speed-slider`, 0.8.1) is open and should merge first;
+then merge `main` into this branch. Step 1 does not touch `GameSlider`: restyle its thumb and track after that merge.
 
 ## Done
-- Stages 1 to 4 and the shared rules are merged into `main`.
-- Stage 5, the garage, is built on `feat-garage` (`docs/engineering/05-garage.md`).
-- Only merging a `release-` branch publishes a release (`chore-release-on-version-change`).
+- Stages 1 to 5 are merged into `main`.
+- The owner approved the cockpit mockups, including the 3D view.
 
 ## In progress
-- Nothing. Stage 5 passed `scripts/check.sh`, CI and all five emulators on the commit above.
+- The cockpit design, step 1 of 5 (`docs/engineering/06-cockpit-design.md`).
 
 ## Next step
-The owner merges pull request 2. Stage 6 waits for their feedback.
-
-Not reviewed: the emulator screenshots and logcat files, because this cloud session's network blocks the download.
-The job logs show no CarSim crash or freeze. Animations were not watched.
+Finish the checks and pull request for step 1, then stop for the owner's feedback.
 
 ## The stages after that
 

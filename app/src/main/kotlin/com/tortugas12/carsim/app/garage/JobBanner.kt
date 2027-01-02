@@ -49,10 +49,10 @@ fun GoalChip(game: GameViewModel, modifier: Modifier = Modifier) {
         state.banner().goal,
         modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(Palette.Ink)
+            .background(Palette.Raised)
             .clickable { game.prefer { it.copy(jobSeen = nextSeen(state, state.isOpen(isShort = true))) } }
             .padding(horizontal = 10.dp, vertical = 6.dp),
-        color = Palette.Header, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 16.sp,
+        color = Palette.Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 16.sp,
     )
 }
 
@@ -62,7 +62,7 @@ private fun Story(game: GameViewModel, words: Banner, isOpen: Boolean, isShort: 
     Column(
         modifier
             .fillMaxWidth()
-            .background(Palette.Ink)
+            .background(Palette.Raised)
             .clickable { game.prefer { it.copy(jobSeen = nextSeen(state, isOpen)) } }
             .semantics { stateDescription = if (isOpen) "Open" else "Closed" }
             .animateContentSize()
@@ -70,7 +70,7 @@ private fun Story(game: GameViewModel, words: Banner, isOpen: Boolean, isShort: 
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Words(words.who, Modifier.weight(1f), isBold = true)
-            Text(words.goal, color = Palette.Header, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Text(words.goal, color = Palette.Red, fontWeight = FontWeight.Bold, fontSize = 14.sp)
         }
         AnimatedVisibility(isOpen) { Words(words.story) }
     }
@@ -95,6 +95,6 @@ private fun nextSeen(state: GameState, isOpen: Boolean) = if (isOpen) state.care
 
 @Composable
 private fun Words(words: String, modifier: Modifier = Modifier, isBold: Boolean = false) = Text(
-    words, modifier, Palette.Background,
+    words, modifier, Palette.Ink,
     fontSize = 14.sp, lineHeight = 19.sp, fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
 )

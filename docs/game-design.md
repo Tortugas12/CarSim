@@ -82,7 +82,7 @@ Cars are generic for now: an engine type, a body and a drivetrain. Recognizable 
 
 ## Look and sound
 
-- Dark graphite workshop, oxblood header, warm off-white text and analog gauges
+- A modern car cockpit: near-black, one red accent, large crisp gauges (`docs/decisions/0006-cockpit-design.md`)
 - Saira Semi Condensed for all text
 - Red means damage or danger, amber means a preview or warning, and blue-green means cooling, air or torque
 - Engine sound follows firing pulses, so misfires, slow motion and cranking are audible

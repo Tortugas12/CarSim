@@ -30,6 +30,7 @@ Rebuild everything listed under "Already built" in Kotlin, in stages. Each stage
 | 3 | Game logic and saving | Done |
 | 4 | Engine view | Done |
 | 5 | Garage: parts, tuning and problems | Built, waiting for your review |
+| - | New cockpit design (before stage 6) | In progress: step 1 of 5 |
 | 6 | Dyno, gearbox and suspension | Planned |
 | 7 | Racing | Planned |
 | 8 | Sound | Planned |

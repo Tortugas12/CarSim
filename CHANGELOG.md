@@ -2,6 +2,10 @@
 
 The newest changes come first.
 
+## 0.8.2
+- A new dark cockpit look begins: new colors, rounder buttons that are all one height, a proper close button, a
+  switch for the Tune tabs, and a clear ring around whatever a keyboard or gamepad is on.
+
 ## 0.8.0
 - A parts shop for the engine: buy, fit, sell and save up for parts, each with its own drawing.
 - Pick a part to see it on the engine and read a rough guess of what it would change, before paying.
