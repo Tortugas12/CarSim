@@ -36,9 +36,9 @@ import com.tortugas12.carsim.render.rememberCanvasText
 import com.tortugas12.carsim.render.rememberDialArt
 import com.tortugas12.carsim.sim.Category
 import kotlin.math.cos
+import kotlin.math.sin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.math.sin
 
 /** How the engine screen is being looked at. */
 data class StageView(
@@ -80,7 +80,8 @@ fun EngineStage(
     if (view.focus.isNotEmpty()) picked.parts = view.focus
     // Read the rendered engine ahead, away from the screen's thread.
     val isRendered = view.side == EngineSide.All && !view.showsCar
-    LaunchedEffect(isRendered) { if (isRendered) withContext(Dispatchers.Default) { EngineArt.preload() } }
+    val build = room.car.build
+    LaunchedEffect(isRendered, build) { if (isRendered) withContext(Dispatchers.Default) { IsoView.preload(build) } }
     val description =
         if (view.showsCar) "The whole car" else "Engine, seen from the ${view.side.title.lowercase()}"
     val dim by animateFloatAsState(if (view.isPowered) 0f else UNPOWERED, label = "power")

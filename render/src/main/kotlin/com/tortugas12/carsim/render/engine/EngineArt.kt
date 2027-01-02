@@ -44,12 +44,6 @@ internal object EngineArt {
     /** How many pictures a moving assembly has: "turn" or "cycle". */
     fun frames(assembly: String) = places.getValue("frames $assembly").first()
 
-    /** Reads the running engine's pictures ahead, so that it does not stutter on its first turn. */
-    fun preload() {
-        bitmap("still")
-        listOf("turn", "cycle").forEach { assembly -> repeat(frames(assembly)) { bitmap(frame(assembly, it)) } }
-    }
-
     fun frame(name: String, index: Int) = "${name}_${index.toString().padStart(2, '0')}"
 
     private fun bitmap(name: String): Bitmap = cache[name]
