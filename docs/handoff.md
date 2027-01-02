@@ -2,7 +2,7 @@
 
 Read this first. Keep it short and current: replace old content, do not pile it up.
 
-Last green commit: 1f1d6e5
+Last green commit: bd20165
 
 ## Current branch
 `fix-speed-slider`, version 0.8.1. Pull requests 1 to 3 are merged.
