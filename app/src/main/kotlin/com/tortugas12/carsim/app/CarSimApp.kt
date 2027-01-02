@@ -1,5 +1,10 @@
 package com.tortugas12.carsim.app
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,16 +22,32 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tortugas12.carsim.app.dyno.DynoPage
 import com.tortugas12.carsim.app.engine.EnginePage
+import com.tortugas12.carsim.app.garage.CrateScreen
 import com.tortugas12.carsim.app.garage.Header
 import com.tortugas12.carsim.render.Palette
 
-/** The frame around every page: header, the page itself and the bottom bar. */
+/** The frame around every page: header, the page itself and the bottom bar. A delivery takes its place. */
 @Composable
 fun CarSimApp(game: GameViewModel, modifier: Modifier = Modifier) {
+    val delivery by game.garage.delivery.state.collectAsStateWithLifecycle()
+    AnimatedContent(
+        delivery.crate,
+        modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding(),
+        transitionSpec = { fadeIn(tween(FADE)) togetherWith fadeOut(tween(FADE)) },
+        label = "app",
+    ) { crate ->
+        if (crate == null) Pages(game) else CrateScreen(game, crate)
+    }
+}
+
+private const val FADE = 220
+
+@Composable
+private fun Pages(game: GameViewModel) {
     val state by game.state.collectAsStateWithLifecycle()
     val section = Section.withId(state.preferences.page)
     val isShort = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < SHORT
-    Column(modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize()) {
         Header(game, isShort)
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             when (section) {

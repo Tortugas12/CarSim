@@ -15,6 +15,9 @@ In progress on the branch `feat-garage`.
 - **Tune:** a button on the engine view opens every tuning slider, in Engine, Gearbox and Suspension groups. A
   locked one says which part it needs and opens that shelf. A drag counts as one change to undo. See
   `docs/decisions/0005-tune-button.md`.
+- **Delivery and results:** a part from $700 up arrives in a crate, which takes the place of the page until it is
+  bolted in. Every purchase then shows what really changed, and for a big engine part, how much of it is still held
+  back and by what (`game/garage/Results.kt`, worked out off the main thread).
 - **Header:** money, **Undo** and the career or sandbox switch, on every page.
 - **Shared motion** in `app/ui/Motion.kt`: content settles in, and shelves give when pressed.
 
@@ -24,7 +27,6 @@ In progress on the branch `feat-garage`.
 - `app/garage/`: `Garage` (what the shop shows and does), `Header`, `PartsMenu`, `PartPicker`.
 
 ## Still to build
-- The delivery crate and the results after fitting
 - The story job banner, the saving-up bar and restarting a career
 
 ## Tested
@@ -34,6 +36,8 @@ In progress on the branch `feat-garage`.
 - Not tested: the animations have not been watched, and nothing has run on a real device.
 
 ## Changed from the original
+- The results stay until closed with OK, and show for small parts too. The original's small notice left after
+  five seconds, and a big part went to the dyno to run a pull, which waits for the dyno page.
 - The problem button does not change to "Why? ..." while a fault is happening.
 - Opening a shelf from a problem and going back leads to all shelves, not back to the list.
 - A problem has no "Tune timing" button yet.

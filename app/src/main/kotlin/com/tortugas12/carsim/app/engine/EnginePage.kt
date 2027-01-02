@@ -37,6 +37,7 @@ import com.tortugas12.carsim.app.GameViewModel
 import com.tortugas12.carsim.app.garage.DemonstrationBar
 import com.tortugas12.carsim.app.garage.MenuSheet
 import com.tortugas12.carsim.app.garage.ProblemsButton
+import com.tortugas12.carsim.app.garage.ResultsCard
 import com.tortugas12.carsim.app.garage.ReturnToProblems
 import com.tortugas12.carsim.app.ui.Settling
 import com.tortugas12.carsim.app.ui.GameButton
@@ -197,6 +198,8 @@ private fun Engine(game: GameViewModel, showsGauges: Boolean, modifier: Modifier
     val side = EngineSide.withId(state.preferences.engineSide)
     val view = StageView(side, showsGauges, isCalm = isCalm())
     EngineStage(game.engine.room, view, game.engine.time, Modifier.fillMaxSize())
+    // Kept clear of the buttons along the bottom.
+    ResultsCard(game, Modifier.align(Alignment.TopCenter).padding(bottom = if (showsGauges) 56.dp else 0.dp))
     // Left off while a menu is open, which has no gauges either, and while a problem is on show.
     val screen by game.engine.screen.collectAsStateWithLifecycle()
     if (showsGauges && screen.showing == null) {

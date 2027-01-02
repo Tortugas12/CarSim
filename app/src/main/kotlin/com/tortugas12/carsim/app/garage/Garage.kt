@@ -36,6 +36,9 @@ class Garage(private val game: GameStore) {
     /** The problems that the player has asked Dot to explain. */
     val explained = MutableStateFlow(emptySet<Fault>())
 
+    /** Crates on the way, and what new parts did. */
+    val delivery = Delivery()
+
     /** The tuning sliders. */
     val tuner = Tuner(game, history, ::refresh)
 
@@ -62,9 +65,25 @@ class Garage(private val game: GameStore) {
     /** In the sandbox, everything is already yours. */
     fun owns(car: CarSlot, choice: PartChoice) = !game.state.value.isCareer || car.owns(choice)
 
-    /** Pays for a part and fits it. */
+    /** Pays for a part. A small one goes straight on, and a big one is delivered in a crate. */
     fun buy(choice: PartChoice) {
-        if (Shop.canBuy(car, choice)) change { Shop.fit(Shop.buy(it, choice), choice) }
+        if (!Shop.canBuy(car, choice)) return
+        val before = car.build
+        if (choice.part.price >= Shop.BIG_PART) {
+            change { Shop.buy(it, choice) }
+            delivery.arrive(choice)
+        } else {
+            change { Shop.fit(Shop.buy(it, choice), choice) }
+            delivery.report(choice, before, car.build)
+        }
+    }
+
+    /** Fits what came in the crate. */
+    fun boltIn() {
+        val choice = delivery.open() ?: return
+        val before = car.build
+        fit(choice)
+        delivery.report(choice, before, car.build)
     }
 
     fun fit(choice: PartChoice) {
@@ -79,6 +98,7 @@ class Garage(private val game: GameStore) {
 
     fun undo() {
         tuner.letGo()
+        delivery.clear()
         val earlier = history.takeLast() ?: return
         val isCareer = game.state.value.isCareer
         game.change { state -> state.withCar { Shop.restore(it, earlier, isCareer) } }
@@ -88,6 +108,7 @@ class Garage(private val game: GameStore) {
     /** Swaps between career and sandbox. Each has its own car, so there is nothing left to undo. */
     fun switchMode() {
         history.clear()
+        delivery.clear()
         game.change { it.switchMode() }
         current.update { it.copy(category = null) }
         refresh()

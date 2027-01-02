@@ -3,6 +3,7 @@ package com.tortugas12.carsim.render.parts
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.tortugas12.carsim.render.CanvasText
 import com.tortugas12.carsim.render.Pen
@@ -24,11 +25,17 @@ fun PartPicture(category: Category<PartSpec>, option: Int, modifier: Modifier = 
     Canvas(modifier) { drawPart(category, option, text, size.minDimension / (DRAWING_SPAN * ROOM)) }
 }
 
-/** Draws the part in the middle of the drawing area, [scale] pixels to each of the drawing's units. */
-internal fun DrawScope.drawPart(category: Category<PartSpec>, option: Int, text: CanvasText, scale: Float) {
+/** Draws the part around [middle], [scale] pixels to each of the drawing's units. */
+internal fun DrawScope.drawPart(
+    category: Category<PartSpec>,
+    option: Int,
+    text: CanvasText,
+    scale: Float,
+    middle: Offset = center,
+) {
     val piece = Piece(category, option)
     val pen = Pen(this, text)
-    pen.at(size.width / 2, size.height / 2, scaleX = scale) { drawing(piece) }
+    pen.at(middle.x, middle.y, scaleX = scale) { drawing(piece) }
 }
 
 private val shapes: Map<String, Pen.(Piece) -> Unit> = mapOf(
