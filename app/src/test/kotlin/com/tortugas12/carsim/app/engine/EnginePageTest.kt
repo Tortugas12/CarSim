@@ -69,6 +69,7 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
     @Test
     fun theStartingMenuLeavesTheKeyInReach() {
         game.engine.waitFor(Morning.Cold)
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Starting").performClick()
         play(0.1)
         compose.onNodeWithText("Start").assertExists()
@@ -79,6 +80,7 @@ class EnginePageTest(private val device: String, private val qualifiers: String)
     fun aFailingPartLightsUp() {
         game.change { state -> state.withCar { it.copy(build = Presets.bomb.build) } }
         compose.onNodeWithText("Side").performClick()
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Hold rpm").performClick()
         play(1.0)
         game.engine.use { dragTo(5500.0) }

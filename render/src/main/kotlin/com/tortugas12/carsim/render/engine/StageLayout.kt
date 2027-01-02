@@ -19,7 +19,10 @@ private const val EDGE = 14f
 private const val WIDE_FROM = 400
 
 /** With a menu open, only the engine fits. */
-fun engineOnly(area: Size) = StageLayout(Rect(8f, 10f, area.width - 8, area.height - 10))
+fun engineOnly(area: Size, showsLamps: Boolean = false) = StageLayout(
+    Rect(8f, 10f, area.width - 8, area.height - 10),
+    lamps = Offset(8 + LAMP_GAP / 2, area.height - 40).takeIf { showsLamps },
+)
 
 /** Gauges stand beside the engine where there is room, and above it otherwise. */
 fun arrangeStage(area: Size) =

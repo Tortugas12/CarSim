@@ -37,6 +37,7 @@ data class StageView(
     val showsGauges: Boolean = true,
     /** True when the player asked Android to remove animations. */
     val isCalm: Boolean = false,
+    val showsLamps: Boolean = showsGauges,
 )
 
 /** The running engine with its gauges. [time] counts real seconds, and a change in it draws the next frame. */
@@ -48,7 +49,8 @@ fun EngineStage(room: EngineRoom, view: StageView, time: State<Float>, modifier:
     val description = "Engine, seen from the ${view.side.title.lowercase()}"
     Canvas(modifier.semantics { contentDescription = description }) {
         val area = Size(size.width / density, size.height / density)
-        val frame = StageFrame(room, view, if (view.showsGauges) arrangeStage(area) else engineOnly(area), time.value)
+        val layout = if (view.showsGauges) arrangeStage(area) else engineOnly(area, view.showsLamps)
+        val frame = StageFrame(room, view, layout, time.value)
         inDp(text) {
             gauges(frame)
             drawEngine(frame)

@@ -48,6 +48,8 @@ class PartsPageTest(private val device: String, private val qualifiers: String) 
         compose.takePicture("parts_${name}_$device")
     }
 
+    private fun more() = compose.onNodeWithContentDescription("More").performClick()
+
     @Test
     fun theShelvesAreListed() {
         compose.onNodeWithText("Block").assertExists()
@@ -58,7 +60,9 @@ class PartsPageTest(private val device: String, private val qualifiers: String) 
     fun aPartCanBeBoughtAndTakenBack() {
         val exhaust = AirParts.exhaust.options[1]
         compose.onNodeWithText("Exhaust").performScrollTo().performClick()
-        compose.onNodeWithContentDescription("Undo last change").assertIsNotEnabled()
+        more()
+        compose.onNodeWithText("Undo last change").assertIsNotEnabled()
+        more()
         compose.onNodeWithText(exhaust.name).performScrollTo().performClick()
         // The guess is worked out in the background.
         compose.waitUntil(WAIT_MS) { compose.onAllNodesWithText(GUESS).fetchSemanticsNodes().isNotEmpty() }
@@ -67,14 +71,15 @@ class PartsPageTest(private val device: String, private val qualifiers: String) 
         check("shelf")
         compose.onNodeWithText("Buy for ${dollars(exhaust.price)}").performScrollTo().performClick()
         compose.onNodeWithText("Fitted").assertExists()
-        compose.onNodeWithContentDescription("Undo last change").assertIsEnabled().performClick()
+        more()
+        compose.onNodeWithText("Undo last change").assertIsEnabled().performClick()
         compose.onNodeWithText("Fit it").assertExists()
     }
 
     @Test
     fun closingTheShopBringsTheEngineControlsBack() {
         compose.onNodeWithContentDescription("Close").performClick()
-        compose.onNodeWithText("Starting").assertExists()
+        compose.onNodeWithText("Drive").assertExists()
     }
 
     companion object {

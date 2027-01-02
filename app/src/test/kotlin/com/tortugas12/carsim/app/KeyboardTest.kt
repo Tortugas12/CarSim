@@ -47,6 +47,8 @@ class KeyboardTest {
 
     @Test
     fun enterStillPressesTheFocusedButton() {
+        compose.onNodeWithText("Drive").requestFocus()
+        press(KeyEvent.KEYCODE_ENTER)
         compose.onNodeWithText("Hold rpm").requestFocus()
         press(KeyEvent.KEYCODE_ENTER)
         compose.onNodeWithText("Stop").assertExists()

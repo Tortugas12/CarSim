@@ -71,6 +71,7 @@ class EngineInputTest {
 
     @Test
     fun draggingTheGraphSetsTheHeldRpm() {
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Hold rpm").performClick()
         play(0.1)
         compose.onNodeWithContentDescription("Power and problems by engine speed").performTouchInput {
@@ -84,6 +85,7 @@ class EngineInputTest {
 
     @Test
     fun theSpeedOfTimeCanBeSteppedAndTyped() {
+        compose.onNodeWithContentDescription("Time controls").performClick()
         compose.onNodeWithContentDescription("Slower").performClick()
         assertEquals(75, engine.screen.value.timeSpeed)
         compose.onNodeWithContentDescription("Speed of time in percent").performClick()
@@ -96,6 +98,7 @@ class EngineInputTest {
 
     @Test
     fun theStartingMenuOpensAndCloses() {
+        compose.onNodeWithText("Drive").performClick()
         compose.onNodeWithText("Starting").performClick()
         compose.onNodeWithText("Skip the warm-up").assertIsNotEnabled()
         compose.onNodeWithContentDescription("Close").performClick()

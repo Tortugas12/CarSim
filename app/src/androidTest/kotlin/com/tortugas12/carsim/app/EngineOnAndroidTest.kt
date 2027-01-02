@@ -75,6 +75,7 @@ class EngineOnAndroidTest {
 
     @Test
     fun aColdEngineStartsWhileStartIsHeld() {
+        find("Drive").click()
         find("Starting").click()
         find("Freezing, −10°").click()
         find("Engine off and cold, −10°C")
@@ -91,11 +92,12 @@ class EngineOnAndroidTest {
         device.pressKeyCode(KeyEvent.KEYCODE_BUTTON_R1)
         find("No runs yet")
         device.pressKeyCode(KeyEvent.KEYCODE_BUTTON_L1)
-        find("Hold rpm")
+        find("Drive")
     }
 
     @Test
     fun theEngineKeepsRunningWhenTheScreenTurns() {
+        find("Drive").click()
         find("Hold rpm").click()
         find("Drag the graph to change the rpm")
         device.setOrientationLeft()
