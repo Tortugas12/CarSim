@@ -24,6 +24,8 @@ import com.tortugas12.carsim.app.dyno.DynoPage
 import com.tortugas12.carsim.app.engine.EnginePage
 import com.tortugas12.carsim.app.garage.CrateScreen
 import com.tortugas12.carsim.app.garage.Header
+import com.tortugas12.carsim.app.garage.JobBanner
+import com.tortugas12.carsim.app.garage.SavingBar
 import com.tortugas12.carsim.render.Palette
 
 /** The frame around every page: header, the page itself and the bottom bar. A delivery takes its place. */
@@ -49,6 +51,8 @@ private fun Pages(game: GameViewModel) {
     val isShort = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < SHORT
     Column(Modifier.fillMaxSize()) {
         Header(game, isShort)
+        JobBanner(game, isShort)
+        if (!isShort) SavingBar(game)
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             when (section) {
                 Section.Engine -> EnginePage(game)

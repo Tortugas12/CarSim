@@ -39,6 +39,10 @@ fun Header(game: GameViewModel, isShort: Boolean) {
         Settling(money, Modifier.weight(1f)) {
             Text(it, color = Palette.HeaderText, fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
+        if (isShort) {
+            SavingChip(game)
+            GoalChip(game)
+        }
         val undo = Modifier.semantics { contentDescription = "Undo last change" }
         GameButton("Undo", Look.Plain, game.garage::undo, undo, enabled = shop.canUndo, isCompact = true)
         val other = if (state.isCareer) "Sandbox" else "Career"

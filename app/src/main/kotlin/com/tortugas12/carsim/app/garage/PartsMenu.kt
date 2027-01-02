@@ -62,6 +62,7 @@ private fun AllShelves(game: GameViewModel, onClose: () -> Unit) = Panel("Parts"
             }
         }
     }
+    CareerTools(game)
 }
 
 private val PictureSize = 52.dp

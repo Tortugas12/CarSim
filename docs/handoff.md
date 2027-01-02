@@ -9,19 +9,13 @@ Last green commit: ac33faa
 
 ## Done
 - Stages 1 to 4 and the shared rules are merged into `main`.
-- Stage 5, first step: the parts shop (`docs/engineering/05-garage.md` lists what is left).
+- Stage 5, the garage, is built on `feat-garage` (`docs/engineering/05-garage.md`).
 
 ## In progress
-- Stage 5, the garage.
+- The checks before the stage 5 pull request (`AGENTS.md`, "Before a pull request").
 
-## Next step: the story job banner, saving-up bar and restarting a career
-**Done when:** a full buy, fit and tune loop works.
-
-**Port from:** `reference/html-game/game/ui-panels.js` and `views.js`. For part close-ups, see `BEST_VIEW` in `ui-panels.js` and `SPAN` in `ui-screens.js`.
-
-**To build:** see "Still to build" in `docs/engineering/05-garage.md`.
-
-**Already there in `game`:** `career/` (story, bonuses), `faults/FaultFinder` and `engine/Demonstrations`.
+## Next step
+Finish those checks, then ask the owner whether to open the pull request. Stage 6 waits for their feedback.
 
 ## The stages after that
 

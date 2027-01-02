@@ -51,7 +51,7 @@ Inside `sim`: `catalog` holds parts, rivals, presets and tracks. `engine`, `chas
 
 **The engine page.** `EngineStation` in `app/engine` owns the engine. Each frame it moves the engine on, adds the wear to the car and updates `EngineScreen`, which holds what the buttons show. `GameInput` handles the keyboard and gamepad.
 
-**The parts shop.** `Garage` in `app/garage` holds what the shop shows and makes every purchase. `PartsMenu` and `PartPicker` draw it beside the running engine, so a fitted part shows at once.
+**The parts shop.** `Garage` in `app/garage` holds what the shop shows and makes every purchase. `PartsMenu` and `PartPicker` draw it beside the running engine, so a fitted part shows at once. The same place holds the problem list, the tuning sliders (`Tuner`), deliveries (`Delivery`) and starting over (`Restarts`). `MenuKind` says which menu is open beside the engine.
 
 **Saves.** The file is `career.json` in the app's private storage, with the original game's names and part numbers. Loading replaces anything missing or impossible and keeps the rest. A file that can't be read at all is kept as `career.unreadable.json`.
 

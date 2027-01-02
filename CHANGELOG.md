@@ -5,6 +5,7 @@ The newest changes come first.
 ## 0.8.0
 - A parts shop for the engine: buy, fit, sell and save up for parts, each with its own drawing.
 - Pick a part to see it on the engine and read a rough guess of what it would change, before paying.
+- The story so far, what you are saving for, restarting a career and ready-made sandbox cars.
 - Big parts arrive in a crate, and every new part shows what it really changed.
 - Tune the engine, gearbox and suspension with sliders, from the new Tune button on the engine page.
 - See what is wrong with the car, ask Dot why, and have the engine show you the problem in slow motion.

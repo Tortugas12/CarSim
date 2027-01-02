@@ -18,6 +18,9 @@ In progress on the branch `feat-garage`.
 - **Delivery and results:** a part from $700 up arrives in a crate, which takes the place of the page until it is
   bolted in. Every purchase then shows what really changed, and for a big engine part, how much of it is still held
   back and by what (`game/garage/Results.kt`, worked out off the main thread).
+- **Story and money:** the job banner shows who is talking and the goal. A new job starts open. The saving-up
+  bar fills as money comes in. The shop ends with restarting the career (asked twice), or in the sandbox, ready-made
+  cars to start from.
 - **Header:** money, **Undo** and the career or sandbox switch, on every page.
 - **Shared motion** in `app/ui/Motion.kt`: content settles in, and shelves give when pressed.
 
@@ -26,13 +29,17 @@ In progress on the branch `feat-garage`.
 - `render/parts/`: `PartPicture` draws any part of any shelf, including the driveline and chassis ones not sold yet.
 - `app/garage/`: `Garage` (what the shop shows and does), `Header`, `PartsMenu`, `PartPicker`.
 
-## Still to build
-- The story job banner, the saving-up bar and restarting a career
+## Waiting for later stages
+- The results after a big part do not run a dyno pull (dyno page, stage 6).
+- The 150 and 225 whp story jobs need a dyno pull on the player's car, so the story stops there until stage 6.
+- Rival races, which the story asks for, arrive in stage 7.
 
 ## Tested
 - `PartsMatchOriginalTest` compares all 476 part drawings with the original's, made by
   `tools/reference/export-part-pictures.js`. It fails when a drawing is changed on purpose.
-- `SpecTextTest`, `GarageTest` and `PartsPageTest` (four screen shapes, pictures looked at).
+- `SpecTextTest`, `GarageTest`, `GuessTest`, `TuningTest` and `ResultsTest` for the rules.
+- `PartsPageTest`, `ProblemsPageTest`, `TuneMenuTest`, `DeliveryTest` and `CareerScreenTest` on four screen shapes,
+  with pictures looked at.
 - Not tested: the animations have not been watched, and nothing has run on a real device.
 
 ## Changed from the original
@@ -43,4 +50,5 @@ In progress on the branch `feat-garage`.
 - A problem has no "Tune timing" button yet.
 - A quarter-mile change under 0.05 s reads "Slightly quicker" or "Slightly slower". The original showed "0".
 - The buttons for a part open inside its card, not in a bar at the bottom.
-- Big parts are fitted at once until the delivery crate is built.
+- Tuning is one menu behind a button, not on the Dyno, Gearbox and Suspension pages.
+- On a short screen the story goal and the savings sit in the header instead of on their own rows.

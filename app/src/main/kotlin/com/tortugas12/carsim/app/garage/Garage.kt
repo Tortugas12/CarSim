@@ -39,6 +39,12 @@ class Garage(private val game: GameStore) {
     /** Crates on the way, and what new parts did. */
     val delivery = Delivery()
 
+    /** Starting over. */
+    val restarts = Restarts(game, history) {
+        delivery.clear()
+        refresh()
+    }
+
     /** The tuning sliders. */
     val tuner = Tuner(game, history, ::refresh)
 
