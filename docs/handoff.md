@@ -5,7 +5,7 @@ Read this first. Keep it short and current: replace old content, do not pile it 
 Last green commit: 09d6b11
 
 ## Current branch
-`feat-garage`, from `main`. Version 0.8.0. No pull request yet: create it only after the steps in `AGENTS.md`.
+`feat-garage`, from `main`. Version 0.8.0. Pull request 3 is open.
 
 ## Done
 - Stages 1 to 4 and the shared rules are merged into `main`.
@@ -15,7 +15,8 @@ Last green commit: 09d6b11
 - Nothing. Stage 5 passed `scripts/check.sh`, CI and all five emulators on the commit above.
 
 ## Next step
-Ask the owner whether to open the stage 5 pull request. Stage 6 waits for their feedback.
+The owner reviews pull request 3, adds the labels `test-change-approved` and `guard-change-approved`, and merges
+it. Stage 6 waits for their feedback.
 
 Not reviewed: the emulator screenshots and logcat files, because this cloud session's network blocks the download.
 The job logs show no CarSim crash or freeze. Animations were not watched.
